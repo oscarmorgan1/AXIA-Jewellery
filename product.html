@@ -344,9 +344,9 @@
 
       <div class="deliv" id="deliv">
         <ol class="deliv__steps">
-          <li><b>Made for you</b><span>20&ndash;30 business days</span></li>
+          <li><b>Made for you</b><span>Hand-set after you order</span></li>
           <li><b>Dispatched</b><span>Tracking emailed</span></li>
-          <li><b>Free AU shipping</b><span>3&ndash;6 business days after dispatch</span></li>
+          <li><b>Delivered</b><span>Free AU shipping, 20&ndash;30 business days from order</span></li>
         </ol>
         <p class="deliv__eta"><span>Estimated arrival</span><b id="etaRange"></b></p>
       </div>
@@ -372,7 +372,7 @@
 
       <!-- accordions: long-form only -->
       <div class="acc">
-        <div class="acc__item"><button class="acc__h">Shipping <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Every piece is hand-set and made to order. Allow 20&ndash;30 business days for production before dispatch. Shipping starts after dispatch: free standard shipping in Australia (3&ndash;6 business days) or express for A$25 (1&ndash;2 business days). Express speeds up delivery after dispatch, not production. Tracking is emailed when your order ships.</div></div></div>
+        <div class="acc__item"><button class="acc__h">Shipping <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Every piece is hand-set and made to order, and arrives within 20&ndash;30 business days of your order. Standard shipping in Australia is free. Express is A$25 and speeds up the final delivery once your piece ships. Tracking is emailed when your order ships.</div></div></div>
         <div class="acc__item"><button class="acc__h">Warranty &amp; returns <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Lifetime warranty against manufacturing defects. 30-day exchanges or returns on unworn pieces in original condition. Wrong size is a simple swap. Custom-engraved pieces can't be returned unless faulty, since they're made for you. Our goods come with guarantees that cannot be excluded under the Australian Consumer Law: you are entitled to a replacement or refund for a major failure, and to have goods repaired or replaced if they fail to be of acceptable quality.</div></div></div>
         <div class="acc__item"><button class="acc__h">What&rsquo;s in the box <span class="pm"></span></button><div class="acc__p"><div class="acc__pi"><img class="inbox__img" src="assets/img/packaging/travel-case-open-2-600.webp" alt="The AXIA travel case, open" loading="lazy" width="600" height="450"><ul class="inbox"><li>Your piece, in the AXIA travel case</li><li>Polishing cloth</li><li>GRA certificate of authentication for the moissanite</li></ul></div></div></div>
         <div class="acc__item"><button class="acc__h">Care <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Wipe with the included cloth. Remove before swimming, showering or the gym to preserve the finish. Store flat in the pouch. Care card included.</div></div></div>
@@ -697,7 +697,7 @@
     rows.push(['Colours',cols().join(', ')]);
     rows.push(['Finish','White-gold plated']);
     rows.push(['Passes diamond tester','Yes']);
-    rows.push(['Made to order','Yes \u00b7 20-30 business days']);
+    rows.push(['Made to order','Yes \u00b7 delivered in 20-30 business days']);
     rows.push(['Packaging','Ships in an AXIA box']);
     return rows.map(r=>'<div><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join('');
   }
@@ -784,13 +784,13 @@
     if(WIDTHS) $$('[data-wi]').forEach(b=>{ const w=WIDTHS[+b.dataset.wi]; if(!w||w.hidden) return; const m=minPrice(w.variants); put(b, isFinite(m)?'from '+fmtA(AXIA_SALE.price(m,p)):''); });
     if(!p.singlePrice) $$('[data-vi]').forEach(b=>{ const v=variantsList()[+b.dataset.vi]; put(b, v&&v.priceAUD?fmtA(AXIA_SALE.price(v.priceAUD,p)):''); });
   }
-  // Estimated arrival: 20-30 business days to make, then 3-6 business days of free standard shipping
+  // Estimated arrival: 20-30 business days from the order, shipping included
   // (server/checkout.js SHIPPING). Weekends and national public holidays are skipped.
   const HOLIDAYS=new Set(['2026-12-25','2026-12-28','2027-01-01','2027-01-26','2027-03-26','2027-03-29','2027-04-26','2027-06-14','2027-12-27','2027-12-28','2028-01-03','2028-01-26','2028-04-14','2028-04-17','2028-04-25','2028-06-12','2028-12-25','2028-12-26']);
   const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const addBiz=(d,n)=>{ const x=new Date(d); while(n>0){ x.setDate(x.getDate()+1); const k=x.getDay(); if(k!==0&&k!==6&&!HOLIDAYS.has(iso(x))) n--; } return x; };
   function etaText(){
-    const now=new Date(), a=addBiz(now,20+3), b=addBiz(now,30+6);
+    const now=new Date(), a=addBiz(now,20), b=addBiz(now,30);
     // "13 Jan – 2 Feb", with the year once at the end when the range isn't this year, or on both dates when it spans two
     const f=(d,y)=>d.toLocaleDateString('en-AU',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
     const span=a.getFullYear()!==b.getFullYear(), later=b.getFullYear()!==now.getFullYear();
@@ -800,7 +800,7 @@
     $('#pEyebrow').textContent=eyebrow();
     $('#pName').textContent=fullName();
     $('#pDesc').textContent=p.desc;
-    $('#mtoNote').textContent='Hand-set and made to order \u00b7 allow 20-30 business days \u00b7 every order ships in an AXIA box.';
+    $('#mtoNote').textContent='Hand-set and made to order \u00b7 delivered in 20-30 business days \u00b7 every order ships in an AXIA box.';
     $('#cfg').textContent=optString();
     const pr=SET?setPriceNow():(variant()||{}).priceAUD||0;
     // During a store discount (Website > Store discount) the price shown is the sale price, with the

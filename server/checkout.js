@@ -8,10 +8,10 @@ import { rateLimit, clientIp } from './limit.js';
 const tooManyQuotes = rateLimit({ windowMs: 60 * 1000, max: 30 });
 
 export const SHIPPING = [
-  // Pieces are made to order, so transit times are counted from dispatch. Stripe's
-  // delivery_estimate would show arrival dates from today, so these spell it out instead.
-  { id: 'standard', name: 'Free standard shipping, 3-6 business days after dispatch', amountAUD: 0 },
-  { id: 'express', name: 'Express shipping, 1-2 business days after dispatch', amountAUD: 25 },
+  // Pieces are made to order and arrive within 20-30 business days of the order,
+  // shipping included. Stripe's delivery_estimate would suggest days from today, so the names say it instead.
+  { id: 'standard', name: 'Free standard shipping, arrives within 20-30 business days', amountAUD: 0 },
+  { id: 'express', name: 'Express shipping, faster final delivery', amountAUD: 25 },
   { id: 'ceo', name: 'Hand Delivered by CEO', amountAUD: 1000, min: 1, max: 5 },
 ];
 
@@ -95,7 +95,7 @@ export function checkoutRoutes() {
         allow_promotion_codes: used.every(p => p.allowPromos),
         billing_address_collection: 'auto',
         custom_text: {
-          submit: { message: 'Every piece is hand-set and made to order. It is dispatched in 20-30 business days, then shipping times apply. You will get tracking by email.' },
+          submit: { message: 'Every piece is hand-set and made to order, and arrives within 20-30 business days of your order. You will get tracking by email when it ships.' },
           ...(gift ? { shipping_address: { message: `Your free ${gift.name}${gift.length ? ' (' + gift.length + ')' : ''} ships with this order.` } } : {}),
         },
         metadata: compact({ ...(gift ? { gift: gift.id, giftName: gift.name, giftLength: gift.length } : {}), storeDiscountPct: topPct || '', promotions: [...new Set(used.map(p => p.name))].join(', ').slice(0, 450) }),
