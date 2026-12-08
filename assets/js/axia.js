@@ -517,13 +517,14 @@
   ['touchstart', 'pointerdown', 'click', 'scroll'].forEach(function (ev) { addEventListener(ev, once, { once: true, passive: true }); });
 })();
 
-/* ---- 15% sign-up popup: one well-timed popup on the shop (NOT the landing or the register page) ----
+/* ---- Gift pop-up: one well-timed pop-up on the shop (not the landing, product, bag or checkout) ----
    Trigger = 45% scroll depth OR 18s on page, whichever first. Shown at most once per session; a dismiss
-   suppresses it for 4 days, registering for 60. Offers 15% off (issued on registration; no code shown). */
+   suppresses it for 4 days, tapping through for 60. Tells shoppers about the complimentary tennis
+   bracelet with orders over A$999 (no code: the bag adds it). */
 (function () {
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  // Skip the landing (root/index), the register page itself, checkout, legal pages, and the authenticity check.
-  if (page === '' || page === 'index' || page === 'giveaway' || page === 'checkout' || page === 'terms' || page === 'genuine') return;
+  // Skip the landing (root/index), the register page, product pages (size picker), checkout, legal pages, and the authenticity check.
+  if (page === '' || page === 'index' || page === 'giveaway' || page === 'product' || page === 'checkout' || page === 'terms' || page === 'privacy' || page === 'genuine') return;
   var KEY = 'axia_promo';
   function suppressed() {
     try { if (sessionStorage.getItem('axia_promo_s')) return true; } catch (e) {}
@@ -539,24 +540,24 @@
   m.innerHTML =
     '<div class="promo__ov" data-promo-close></div>' +
     '<div class="promo__card" tabindex="-1">' +
-      '<div class="promo__media"><img src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/2.jpg" alt="" loading="lazy" decoding="async"></div>' +
+      '<div class="promo__media"><img src="assets/img/products/tennis-bracelet-4mm/1.jpg" alt="" loading="lazy" decoding="async"></div>' +
       '<div class="promo__body">' +
-        '<p class="promo__off"><span class="promo__pct">15%</span> off your first order</p>' +
-        '<h3 class="promo__h" id="promoTitle">Join AXIA and get 15% off</h3>' +
-        '<p class="promo__p"></p>' +
-        '<a class="promo__reg" href="giveaway#register">Sign up free</a>' +
+        '<p class="promo__off">Complimentary gift</p>' +
+        '<h3 class="promo__h" id="promoTitle">A free tennis bracelet with orders over A$999</h3>' +
+        '<p class="promo__p">Hand-set VVS moissanite in 925 sterling silver. It\u2019s added to your bag automatically, and you choose its size there.</p>' +
+        '<a class="promo__reg" href="collection">Shop now</a>' +
         '<button class="promo__no" type="button" data-promo-close data-promo-dismiss>Not now</button>' +
       '</div>' +
       '<button class="promo__x" type="button" data-promo-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
     '</div>';
-  // Mentions the giveaway only while one is running (Admin > Giveaways).
-  var gv = window.AXIA_SITE && window.AXIA_SITE.giveaway, gvOn = gv && Date.parse(gv.endsAt) > Date.now();
-  m.querySelector('.promo__p').textContent = 'Sign up free and we\u2019ll email your code.' + (gvOn ? ' You\u2019re also in the draw: ' + (gv.title || 'the AXIA giveaway').replace(/^Win /, 'win ') + '.' : '');
   document.body.appendChild(m);
 
   var fired = false, prevFocus = null;
   function open() {
-    if (fired || suppressed()) return; fired = true;
+    var bag = document.getElementById('drw');
+    if (fired || suppressed()) return;
+    if (bag && bag.classList.contains('on')) { setTimeout(open, 8000); return; }
+    fired = true;
     try { sessionStorage.setItem('axia_promo_s', '1'); } catch (e) {} // once shown, don't re-open this session (even across pages)
     prevFocus = document.activeElement;
     m.hidden = false; document.body.classList.add('promo-open');
