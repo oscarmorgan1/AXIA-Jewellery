@@ -33,7 +33,7 @@
   .field label{font-size:var(--t-label);color:var(--ink-secondary)}
   .field input,.field select{font-family:var(--font-sans);font-size:1rem;padding:.85em .9em;border:1px solid var(--field-edge);border-radius:var(--r-1);background:var(--bone);color:var(--ink);width:100%;transition:border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
   .field input:focus,.field select:focus{outline:none;border-color:var(--ice-ink);box-shadow:0 0 0 3px color-mix(in srgb, var(--ice-ink) 14%, transparent)}
-  .field input.err{border-color:var(--magenta);box-shadow:0 0 0 3px color-mix(in srgb, var(--magenta) 14%, transparent)}
+  .field input.err{border-color:var(--danger);box-shadow:0 0 0 3px color-mix(in srgb, var(--danger) 14%, transparent)}
 
   .ship-opt,.pay-opt{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-4);border:1px solid var(--line-strong,var(--line));border-radius:var(--r-1);cursor:pointer;margin-bottom:var(--s-2);background:var(--bone);transition:border-color var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
   .ship-opt.on,.pay-opt.on{border-color:var(--ice-ink);background:linear-gradient(180deg,color-mix(in srgb, var(--ice) 16%, transparent),color-mix(in srgb, var(--ice) 4%, transparent))}
@@ -70,7 +70,7 @@
   .disc button{padding:.7em 1.1em;border:1px solid var(--ink);border-radius:var(--r-1);background:transparent;font-size:var(--t-label);cursor:pointer;color:var(--ink)}
   .disc button:hover{background:var(--ink);color:var(--bone)}
   .disc-msg{font-size:var(--t-label);margin:-.4rem 0 var(--s-3);min-height:1em}
-  .disc-msg.ok{color:var(--ice-ink)}.disc-msg.no{color:var(--magenta)}
+  .disc-msg.ok{color:var(--ice-ink)}.disc-msg.no{color:var(--danger)}
   .co-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:var(--t-body-s);color:var(--ink-secondary)}
   .co-row[hidden]{display:none}
   .co-row .v{color:var(--ink)}
@@ -101,7 +101,7 @@
   .co-note{font-size:var(--t-body-s);color:var(--ink-secondary);margin-bottom:var(--s-3)}
   .co-list .ci:last-child{border-bottom:0}
   .ci__gift{display:inline-block;margin-top:4px;font-size:.62rem;color:var(--ice-ink)}
-  .co-err{font-size:var(--t-body-s);color:var(--magenta);margin-top:var(--s-3);min-height:1em}
+  .co-err{font-size:var(--t-body-s);color:var(--danger);margin-top:var(--s-3);min-height:1em}
   .btn--pay[disabled]{background:var(--titanium);border-color:var(--titanium);color:var(--ink-secondary);cursor:progress}
   .co-ship li{display:flex;justify-content:space-between;gap:1rem;padding:8px 0;font-size:var(--t-body-s);color:var(--ink-secondary)}
   .co-ship ul{list-style:none;margin:0;padding:0}

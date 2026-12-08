@@ -23,7 +23,8 @@
   --bone:#F4F1EA;
   --titanium:#B7BDC5;
   --ice:#C7EAF7;
-  --magenta:#F3436E;
+  --magenta:#111315;          /* the old accent slot now carries ink; the brand magenta survives as --brand-magenta for sale prices and promotion themes */
+  --brand-magenta:#F3436E;
 
   /* ---- Derived surfaces ---- */
   --obsidian-2:#191C1F;      /* raised dark surface */
@@ -58,11 +59,12 @@
   --ice-haze:rgba(150,205,232,.16);   /* faint cold haze over dark sections */
 
   /* ---- Magenta states ---- */
-  --magenta-press:#DD2F5B;
-  --magenta-fill:#CF2657;        /* magenta as a button fill: deep enough for light text at 4.5:1 */
-  --magenta-fill-press:#B91F4D;
-  --magenta-soft:rgba(243,67,110,.14);
-  --on-magenta:#FFF7F9;
+  --magenta-press:#22262A;
+  --magenta-fill:#111315;        /* primary action fill: obsidian on light, bone in dark scopes */
+  --brand-magenta-fill:#CF2657;  /* magenta as a fill, for the promotion theme only */
+  --magenta-fill-press:#22262A;
+  --magenta-soft:rgba(17,19,21,.06);
+  --on-magenta:#F4F1EA;
 
   /* ---- Metal (product renders) ---- */
   --metal-a:#EAF3F8; --metal-b:#BEC9D3; --metal-c:#8894A2; --metal-d:#4F5865;   /* cooled toward ice-steel */
@@ -72,7 +74,9 @@
   --white:#FDFCFA;           /* tinted paper-white, never pure #fff */
   --black:#000000;           /* shadow base only */
   --ok:#1F7A4D;              /* success ink */
-  --magenta-ink:#B0174F;     /* magenta for text on light */
+  --magenta-ink:#111315;
+  --sale:#B0174F;            /* sale prices: the one place magenta stays, readable on bone */
+  --danger:#B0174F;          /* form errors */
   --steel:#5C6066;
   --ice-steel:#8EA6B4;
   --stone:#9A9A94;
@@ -173,3 +177,15 @@
   /* ---- Z ---- */
   --z-nav:60; --z-overlay:80; --z-drawer:90; --z-toast:95; --z-menu:100;
 }
+/* Dark scopes: on obsidian the action colour flips to bone with obsidian text, and sale/error ink brightens. */
+.tone-dark,.on-obsidian,[data-band-dark],body.chrome-dark .nav,.nav--dark,.cdbar,.give-strip,.fdbar{
+  --magenta:#F4F1EA; --magenta-press:#FFFFFF; --magenta-fill:#F4F1EA; --magenta-fill-press:#FFFFFF;
+  --magenta-soft:rgba(244,241,234,.08); --on-magenta:#111315; --magenta-ink:#F4F1EA;
+  --sale:#F3436E; --danger:#F3436E;
+}
+.tone-light,.on-bone{
+  --magenta:#111315; --magenta-press:#22262A; --magenta-fill:#111315; --magenta-fill-press:#22262A;
+  --magenta-soft:rgba(17,19,21,.06); --on-magenta:#F4F1EA; --magenta-ink:#111315;
+  --sale:#B0174F; --danger:#B0174F;
+}
+

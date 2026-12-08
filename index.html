@@ -64,7 +64,7 @@
   .promo-strip__tag{position:relative;z-index:1;font-size:10px;
     font-weight:800;color:var(--obsidian);background:var(--ice);padding:.34em .72em;border-radius:var(--r-pill);white-space:nowrap}
   .promo-strip__txt{position:relative;z-index:1;color:var(--on-dark);font-size:var(--t-body-s);font-weight:500}
-  .promo-strip__txt em{font-style:normal;color:var(--ice)}
+  .promo-strip__txt em{font-style:normal;color:inherit}
   .promo-strip__cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4em;
     color:var(--magenta);font-weight:800;font-size:var(--t-label);}
   .promo-strip__cta .a{transition:transform var(--dur-2) var(--ease)}
@@ -262,7 +262,7 @@
   .btn[disabled]{background:var(--obsidian-3);color:var(--on-dark-3);cursor:not-allowed;box-shadow:none}
   .note{margin-top:var(--s-4);font-size:var(--t-label);letter-spacing:.02em;color:var(--on-dark-3);min-height:1.2em}
   .note.ok{color:var(--ice)}
-  .note.err{color:var(--magenta)}
+  .note.err{color:var(--danger)}
   .reg__micro{margin-top:var(--s-5);font-size:var(--t-label);color:var(--on-dark-3);}
 
   /* multi-field register form */
@@ -371,7 +371,7 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body>
+<body class="tone-dark">
 
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro__bloom"></div>

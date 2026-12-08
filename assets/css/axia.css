@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 ul{list-style:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
-::selection{background:var(--magenta-fill);color:var(--white)}
+::selection{background:var(--obsidian);color:var(--bone)}
 
 .btn:disabled,.btn[aria-disabled="true"]{background:var(--bone-3);border-color:var(--bone-3);color:var(--ink-tertiary);cursor:not-allowed;box-shadow:none}
 
@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .h3{font-family:var(--font-sans);font-weight:600;font-size:var(--t-32);line-height:var(--lh-snug)}
 .h4{font-family:var(--font-sans);font-weight:600;font-size:var(--t-24);line-height:var(--lh-snug)}
 .editorial{font-family:var(--font-sans);font-weight:300;font-size:var(--t-44);line-height:1.16;letter-spacing:-0.01em;text-wrap:balance}
-.editorial em{font-style:normal;color:var(--ice-ink)}
+.editorial em{font-style:normal;color:inherit}
 .h1,.h2,.h3,.h4,.display,.lead{text-wrap:balance}
 p{text-wrap:pretty}
 .lead{font-size:var(--t-body-l);color:var(--ink-secondary);max-width:52ch}
@@ -148,7 +148,7 @@ p{text-wrap:pretty}
 .card__meta{font-size:var(--t-body-s);color:var(--ink-secondary);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card__price{font-size:var(--t-body-s);margin-top:var(--s-3);font-variant-numeric:tabular-nums;color:var(--ink)}
 /* card body always sits on the light bone surface, so the deal price uses the readable ice-ink, not pale --ice */
-.card__price--deal,.on-obsidian .card__price--deal{color:var(--ice-ink);font-weight:700;letter-spacing:.01em}
+.card__price--deal,.on-obsidian .card__price--deal{color:var(--sale);font-weight:600;letter-spacing:.01em}
 .card__price--deal s{color:var(--ink-secondary);font-weight:400;margin-right:.4rem}
 /* card body always sits on a light (bone) surface - keep its text dark regardless of section */
 .on-obsidian .card__name,.on-obsidian .card__price{color:var(--ink)}
@@ -210,15 +210,15 @@ p{text-wrap:pretty}
    (pages may override locally; values match the inline copies)
    ============================================================ */
 .announce{position:sticky;top:var(--nav-h);z-index:calc(var(--z-nav) + 1);height:var(--announce-h);display:flex;align-items:center;background:var(--obsidian);color:var(--on-dark-2);font-size:.75rem;overflow:hidden;white-space:nowrap}
-.announce__track{display:inline-block;animation:announceMarquee 42s linear infinite;will-change:transform}
-.announce:hover .announce__track{animation-play-state:paused}
+.announce{justify-content:center;text-align:center;letter-spacing:.04em}
+.announce__track{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;padding-inline:var(--gutter)}
 .announce span{display:inline-block}
-.announce .dot{color:var(--ice);margin-inline:.9em}
+.announce .dot{color:inherit;opacity:.5;margin-inline:.8em}
 @keyframes announceMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.announce__track{animation:none}.announce{text-align:center;white-space:normal}}
+
 
 /* sitewide giveaway strip (hardcoded on the homepage, injected elsewhere by axia.js; skips the First Drop page) */
-.give-strip{position:sticky;top:var(--nav-h);z-index:calc(var(--z-nav) + 2);min-height:var(--give-h);display:flex;align-items:center;gap:clamp(.7rem,2vw,1.5rem);flex-wrap:wrap;justify-content:center;text-align:center;background:var(--magenta-fill);color:var(--white);padding:.5rem var(--gutter);text-decoration:none;transition:filter var(--dur-2) var(--ease)}
+.give-strip{position:sticky;top:var(--nav-h);z-index:calc(var(--z-nav) + 2);min-height:var(--give-h);display:flex;align-items:center;gap:clamp(.7rem,2vw,1.5rem);flex-wrap:wrap;justify-content:center;text-align:center;background:var(--obsidian);color:var(--bone);padding:.5rem var(--gutter);text-decoration:none;transition:filter var(--dur-2) var(--ease)}
 .give-strip:hover{filter:brightness(1.07)}
 /* on mobile the fdbar carries the giveaway, so hide the strip and reclaim the chrome height */
 html.has-cdbar{--give-h:48px}
@@ -251,7 +251,7 @@ body:not(.show-carousel) .announce{display:none}
 /* where the carousel is hidden, drop its height from the chrome stack so nothing sticks with a gap under it */
 body:not(.show-carousel){--announce-h:0px}
 body.chrome-light .announce{background:var(--bone-2);color:var(--ink-secondary);border-bottom:1px solid var(--line)}
-body.chrome-light .announce .dot{color:var(--magenta)}
+
 body.chrome-light .cdbar{background:linear-gradient(180deg,var(--white),var(--bone-2));color:var(--ink);border-bottom:1px solid var(--line)}
 body.chrome-light .cdbar__eye{color:var(--ice-ink)}
 body.chrome-light .cdbar__t{color:var(--ink)}
@@ -263,7 +263,7 @@ body.chrome-light .cdbar__cta:hover{color:var(--ink)}
 .fdbar{display:none}
 @media(max-width:860px){
   .fdbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;align-items:center;justify-content:center;gap:.6em;
-    padding:1rem;background:var(--magenta-fill);color:var(--white);text-decoration:none;
+    padding:1rem;background:var(--obsidian);color:var(--bone);text-decoration:none;
     font-size:var(--t-label);font-weight:600;
     box-shadow:0 -8px 22px color-mix(in srgb, var(--black) 28%, transparent);padding-bottom:calc(1rem + env(safe-area-inset-bottom))}
   .fdbar .fdbar__arw{font-size:1.1em}
@@ -274,7 +274,7 @@ body.chrome-light .cdbar__cta:hover{color:var(--ink)}
 .nav__brand{font-family:var(--font-serif);font-weight:600;font-size:1.42rem;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;text-align:center;color:var(--ink)}
 .nav__brand .x{font-style:normal;font-weight:inherit}
 .menu-btn{display:none}@media(max-width:860px){.menu-btn{display:grid}}
-.cc{position:absolute;top:5px;right:3px;min-width:16px;height:16px;padding:0 4px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;background:var(--magenta-fill);color:var(--white);border-radius:99px;font-size:.6rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)}
+.cc{position:absolute;top:5px;right:3px;min-width:16px;height:16px;padding:0 4px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums;background:var(--magenta-fill);color:var(--on-magenta);border-radius:99px;font-size:.6rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)}
 .cc.on{transform:scale(1)}
 
 .ov{position:fixed;inset:0;background:color-mix(in srgb, var(--obsidian) 50%, transparent);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity var(--dur-3) var(--ease),visibility var(--dur-3);z-index:var(--z-overlay)}.ov.on{opacity:1;visibility:visible}
@@ -316,15 +316,14 @@ html.js .mm:not(.on) a.big,html.js .mm:not(.on) .mm__label,html.js .mm:not(.on) 
 @media(prefers-reduced-motion:reduce){.mm a.big,.mm__label,.mm__cats a{opacity:1;transform:none;transition:none}}
 .toast{position:fixed;bottom:var(--s-5);left:50%;transform:translate(-50%,220%);opacity:0;visibility:hidden;pointer-events:none;background:var(--obsidian);color:var(--bone);padding:1em 1.7em;font-size:var(--t-label);z-index:var(--z-toast);transition:transform var(--dur-3) var(--ease-out),opacity var(--dur-3) var(--ease-out),visibility var(--dur-3);display:flex;gap:.7em;align-items:center;border-radius:var(--r-1);--focus:var(--ice)}.toast svg{width:15px;height:15px;stroke:var(--ice);fill:none;stroke-width:1.6}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto}
 
-.foot{background:var(--obsidian);color:var(--on-dark-2);padding-top:var(--s-9);position:relative;overflow:hidden;--focus:var(--ice)}
-.foot::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:120%;height:220px;background:radial-gradient(60% 100% at 50% 0%,var(--ice-haze),transparent 70%);pointer-events:none}
-.foot>*{position:relative;z-index:1}
-.foot__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-bottom:var(--s-7);border-bottom:1px solid var(--line-dark)}
-.foot__brand .nav__brand{color:var(--bone);font-size:1.6rem;display:inline-block;margin-bottom:var(--s-4)}
-.foot__brand p{font-size:var(--t-body-s);max-width:34ch;color:var(--on-dark-3)}
-.foot h5{font-size:var(--t-label);letter-spacing:var(--ls-mid);text-transform:uppercase;color:var(--bone);margin-bottom:var(--s-4)}
-.foot a{display:block;font-size:var(--t-body-s);padding:.35rem 0;color:var(--on-dark-2)}.foot a:hover{color:var(--ice)}
-.foot__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s-5);font-size:.66rem;color:var(--on-dark-3)}
+/* Footer: bone, ink type, quiet hairlines (same on every page) */
+.foot{background:var(--bone-2);color:var(--ink-secondary);padding-top:var(--s-9);position:relative;border-top:1px solid var(--line)}
+.foot__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-bottom:var(--s-7);border-bottom:1px solid var(--line)}
+.foot__brand .nav__brand{color:var(--ink);font-size:1.6rem;display:inline-block;margin-bottom:var(--s-4)}
+.foot__brand p{font-size:var(--t-body-s);max-width:34ch;color:var(--ink-secondary)}
+.foot h5{font-size:var(--t-label);letter-spacing:var(--ls-mid);text-transform:uppercase;color:var(--ink);margin-bottom:var(--s-4)}
+.foot a{display:block;font-size:var(--t-body-s);padding:.35rem 0;color:var(--ink-secondary)}.foot a:hover{color:var(--ink)}
+.foot__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s-5);font-size:.7rem;color:var(--ink-tertiary)}
 @media(max-width:860px){.foot__top{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}}
 
 /* ---- Custom SVG wordmark ---- */
@@ -383,7 +382,7 @@ html:has(body.promo-open){overflow:clip}
 .promo__pct{font-family:var(--font-display);font-weight:700;font-size:clamp(3.2rem,8vw,4.4rem);line-height:.9;letter-spacing:-.02em;color:var(--magenta-fill)}
 .promo__h{font-family:var(--font-display);font-weight:700;font-size:clamp(1.5rem,3.4vw,1.85rem);line-height:1.1;letter-spacing:-.01em;margin:0 0 var(--s-3);overflow-wrap:break-word;min-width:0;text-wrap:balance}
 .promo__p{font-size:.95rem;color:var(--ink-secondary);line-height:1.55;max-width:36ch;margin:0 0 var(--s-6)}
-.promo__reg{display:block;align-self:stretch;text-align:center;background:var(--magenta-fill);color:var(--white);font-weight:600;padding:1em 1.2em;border-radius:var(--r-pill);text-decoration:none;transition:filter var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.promo__reg{display:block;align-self:stretch;text-align:center;background:var(--magenta-fill);color:var(--on-magenta);font-weight:600;padding:1em 1.2em;border-radius:var(--r-pill);text-decoration:none;transition:filter var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
 .promo__reg:hover{filter:brightness(1.07);transform:translateY(-1px)}
 .promo__reg:active{transform:none;filter:brightness(.96)}
 .promo__no{align-self:center;margin-top:var(--s-3);background:transparent;border:0;color:var(--ink-tertiary);font-size:var(--t-body-s);cursor:pointer;padding:.5em .8em;border-radius:var(--r-pill);transition:color var(--dur-2) var(--ease)}
@@ -415,3 +414,4 @@ body.chrome-dark .nav__icon--account.is-in::after{background:var(--ice);box-shad
 
 /* Store discount: the original price, crossed out, before the sale price (AXIA_SALE.html). */
 .price-was{font-weight:400;color:var(--ink-tertiary);text-decoration:line-through;margin-right:.35em}
+.price-now{color:var(--sale);font-weight:600}

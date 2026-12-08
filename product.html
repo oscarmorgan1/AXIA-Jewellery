@@ -67,7 +67,7 @@
   .pdp-price{font-family:var(--font-display);font-weight:700;font-size:var(--t-32);margin:var(--s-4) 0}
   .pdp-price .later{display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--t-body-s);color:var(--ink-secondary);margin-top:2px}
   .pdp-price .was{font-family:var(--font-sans);font-weight:400;font-size:var(--t-24);color:var(--ink-tertiary);text-decoration:line-through;margin-right:.55rem}
-  .pdp-price .save{font-family:var(--font-sans);font-weight:600;font-size:var(--t-body-s);color:var(--magenta);margin-left:.55rem;vertical-align:middle}
+  .pdp-price .save{font-family:var(--font-sans);font-weight:600;font-size:var(--t-body-s);color:var(--sale);margin-left:.55rem;vertical-align:middle}
   .bundle-list{margin:var(--s-4) 0 0}
   .bundle-list .bl-label{display:block;font-size:var(--t-label);color:var(--ink-tertiary);margin-bottom:var(--s-2)}
   .bundle-list ul{list-style:none;padding:0;margin:0}
@@ -101,7 +101,7 @@
   /* a set: one block per piece, each with the sizes the buyer picks */
   .opt--part{padding-top:var(--s-4);border-top:1px solid var(--line)}
   .opt--part .opt__row+.opt__row{margin-top:var(--s-2)}
-  .bundle-list .bl-save{display:block;margin-top:var(--s-2);font-size:var(--t-body-s);color:var(--magenta);font-weight:600}
+  .bundle-list .bl-save{display:block;margin-top:var(--s-2);font-size:var(--t-body-s);color:var(--sale);font-weight:600}
   .btn.is-soon{opacity:.55;cursor:not-allowed}
   .finish-note{font-size:var(--t-body-s);color:var(--ink-tertiary);margin-top:var(--s-2);min-height:1.2em}
 
@@ -226,13 +226,6 @@
   @media(max-width:860px){.sticky-buy{display:flex}body{padding-bottom:76px}}
 
   /* footer + chrome */
-  .foot{background:var(--obsidian);color:var(--on-dark-2);padding-top:var(--s-9)}
-  .foot__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-bottom:var(--s-7);border-bottom:1px solid var(--line-dark)}
-  .foot__brand .nav__brand{color:var(--bone);font-size:1.6rem;display:inline-block;margin-bottom:var(--s-4)}
-  .foot__brand p{font-size:var(--t-body-s);max-width:34ch;color:var(--on-dark-3)}
-  .foot h5{font-size:var(--t-label);letter-spacing:var(--ls-mid);text-transform:uppercase;color:var(--bone);margin-bottom:var(--s-4)}
-  .foot a{display:block;font-size:var(--t-body-s);padding:.35rem 0;color:var(--on-dark-2)}.foot a:hover{color:var(--ice)}
-  .foot__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s-5);font-size:.66rem;color:var(--on-dark-3)}
   @media(max-width:860px){.foot__top{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}}
   .ov{position:fixed;inset:0;background:color-mix(in srgb, var(--obsidian) 50%, transparent);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity var(--dur-3) var(--ease),visibility var(--dur-3);z-index:var(--z-overlay)}.ov.on{opacity:1;visibility:visible}
   .drw{position:fixed;top:0;right:0;height:100vh;width:min(430px,100%);background:var(--bone);z-index:var(--z-drawer);transform:translateX(100%);transition:transform var(--dur-4) var(--ease-out);display:flex;flex-direction:column}.drw.on{transform:none}
@@ -279,6 +272,8 @@
   <nav class="nav__links" aria-label="Primary">
     <a class="nav__link" href="collection">Shop</a>
     <a class="nav__link" href="cuban">The Cuban</a>
+    <a class="nav__link" href="collection?cat=tennis">Tennis</a>
+    <a class="nav__link" href="collection?cat=pendants">Pendants</a>
     <a class="nav__link" href="about">About</a>
     <a class="nav__link" href="support">Support</a>
   </nav>
@@ -286,11 +281,11 @@
   <div class="nav__right">
     <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <a class="nav__icon nav__icon--account" href="/portal" aria-label="Sign in"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;background:var(--magenta);color:var(--white);border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
+    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
     <button class="nav__icon menu-btn" data-menu aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span></div></div>
+<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
 <main class="container">
   <button class="backbtn" data-back="collection" aria-label="Go back" style="margin-top:var(--s-4)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
