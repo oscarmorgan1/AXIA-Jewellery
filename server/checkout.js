@@ -8,8 +8,10 @@ import { rateLimit, clientIp } from './limit.js';
 const tooManyQuotes = rateLimit({ windowMs: 60 * 1000, max: 30 });
 
 export const SHIPPING = [
-  { id: 'standard', name: 'Standard shipping', amountAUD: 0, min: 3, max: 6 },
-  { id: 'express', name: 'Express shipping', amountAUD: 25, min: 1, max: 2 },
+  // Pieces are made to order, so transit times are counted from dispatch. Stripe's
+  // delivery_estimate would show arrival dates from today, so these spell it out instead.
+  { id: 'standard', name: 'Free standard shipping, 3-6 business days after dispatch', amountAUD: 0 },
+  { id: 'express', name: 'Express shipping, 1-2 business days after dispatch', amountAUD: 25 },
   { id: 'ceo', name: 'Hand Delivered by CEO', amountAUD: 1000, min: 1, max: 5 },
 ];
 
@@ -84,7 +86,7 @@ export function checkoutRoutes() {
             type: 'fixed_amount',
             display_name: s.name,
             fixed_amount: { amount: s.amountAUD * 100, currency: 'aud' },
-            delivery_estimate: { minimum: { unit: 'business_day', value: s.min }, maximum: { unit: 'business_day', value: s.max } },
+            ...(s.min ? { delivery_estimate: { minimum: { unit: 'business_day', value: s.min }, maximum: { unit: 'business_day', value: s.max } } } : {}),
             metadata: { id: s.id },
           },
         })),
@@ -93,7 +95,7 @@ export function checkoutRoutes() {
         allow_promotion_codes: used.every(p => p.allowPromos),
         billing_address_collection: 'auto',
         custom_text: {
-          submit: { message: 'Every piece is hand-set and made to order. Allow 20-30 business days before dispatch.' },
+          submit: { message: 'Every piece is hand-set and made to order. It is dispatched in 20-30 business days, then shipping times apply. You will get tracking by email.' },
           ...(gift ? { shipping_address: { message: `Your free ${gift.name}${gift.length ? ' (' + gift.length + ')' : ''} ships with this order.` } } : {}),
         },
         metadata: compact({ ...(gift ? { gift: gift.id, giftName: gift.name, giftLength: gift.length } : {}), storeDiscountPct: topPct || '', promotions: [...new Set(used.map(p => p.name))].join(', ').slice(0, 450) }),

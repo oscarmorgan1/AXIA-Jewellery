@@ -198,6 +198,10 @@
     }).join('');
     // Free gift: a Classic Tennis Bracelet, unlocked once the bag passes A$999.
     const paid = cart.reduce((a, i) => a + sale(i.price, i.id) * i.q, 0);
+    // Progress toward the gift, at the top of the bag.
+    { const pct = Math.min(100, Math.round(paid / 1000 * 100));
+      const msg = paid > 999 ? 'Your complimentary tennis bracelet is included.' : `Spend A${fmt(Math.ceil(1000 - paid))} more for a complimentary tennis bracelet.`;
+      b.insertAdjacentHTML('afterbegin', `<div class="gprog${paid > 999 ? ' is-done' : ''}"><p>${msg}</p><div class="gprog__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Progress toward the free gift"><span style="width:${pct}%"></span></div></div>`); }
     const gift = P.find(p => p.id === 'tennis-bracelet');
     if (paid > 999 && gift) {
       const gimg = (gift.images && gift.images[0]) || 'assets/img/products/tennis-bracelet-4mm/1.jpg';

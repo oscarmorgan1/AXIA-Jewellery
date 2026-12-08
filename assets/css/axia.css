@@ -290,12 +290,16 @@ body.chrome-light .cdbar__cta:hover{color:var(--ink)}
 a.ci__m{cursor:pointer}
 a.ci__n:hover{text-decoration:underline;text-underline-offset:3px}
 .ci--gift .ci__p s{color:var(--ink-tertiary);font-weight:400;margin-right:.35em}
-.ci--gift .ci__p b{color:var(--ice-ink);font-weight:700}
-.ci__gift{display:inline-block;margin-top:.5rem;font-size:.6rem;font-weight:700;color:var(--ice-ink);border:1px solid var(--ice);background:color-mix(in srgb, var(--ice) 28%, transparent);padding:.25em .6em;border-radius:999px}
+.ci--gift .ci__p b{color:var(--ink);font-weight:700}
+.ci__gift{display:inline-block;margin-top:.5rem;font-size:.6rem;font-weight:700;color:var(--ink);border:1px solid rgba(17,19,21,.2);background:transparent;padding:.25em .6em;border-radius:999px}
 .ci__giftlen{display:flex;align-items:center;gap:.5em;margin-top:.55rem}
 .ci__giftlen span{font-size:.58rem;color:var(--ink-secondary)}
 .ci__giftlen select{font-family:var(--font-sans);font-size:var(--t-body-s);padding:.35em 1.5em .35em .6em;border:1px solid var(--field-edge);border-radius:var(--r-1);background:var(--bone);color:var(--ink)}
 .ci--gift .ci__gift{margin-top:.55rem}
+.gprog{padding:.9rem 0 1rem;border-bottom:1px solid var(--line,rgba(17,19,21,.12));margin-bottom:.25rem}
+.gprog p{margin:0 0 .6rem;font-size:var(--t-body-s);color:var(--ink)}
+.gprog__bar{height:3px;background:rgba(17,19,21,.1);border-radius:3px;overflow:hidden}
+.gprog__bar span{display:block;height:100%;background:var(--ink)}
 .drw__f{border-top:1px solid var(--line);padding:var(--s-5)}.drw__r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s-2)}.drw__r .t{font-family:var(--font-display);font-weight:700;font-size:var(--t-24)}.drw__note{font-size:var(--t-label);color:var(--ink-secondary);margin:.4rem 0 var(--s-4)}
 .mm{position:fixed;inset:0;background:var(--bone);z-index:var(--z-menu);transform:translateX(-100%);transition:transform var(--dur-4) var(--ease-out);display:flex;flex-direction:column;padding:1rem var(--gutter)}.mm.on{transform:none}
 .mm__h{display:flex;justify-content:space-between;align-items:center;height:var(--nav-h)}.mm a.big{font-family:var(--font-display);font-weight:700;font-size:2rem;text-transform:uppercase;padding:.4rem 0}.mm__links{margin-top:var(--s-6);display:flex;flex-direction:column;gap:.2rem}
