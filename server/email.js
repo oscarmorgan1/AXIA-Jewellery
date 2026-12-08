@@ -343,31 +343,25 @@ export function passwordResetEmail({ url, siteUrl }) {
   };
 }
 
-/** Welcome email for a new sign-up, with their first-order code. */
-export function welcomeEmail({ name, code, percentOff, siteUrl }) {
+/** Welcome email for a new sign-up. Mentions the gift with orders over A$999; no discount code. */
+export function welcomeEmail({ name, siteUrl }) {
   const first = String(name || '').trim().split(/\s+/)[0];
   const shop = `${brandUrl()}/shop`;
-  const codeBox = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 6px"><tr><td align="center" style="background:${C.iceBg};border:1px dashed ${C.ice};border-radius:6px;padding:22px 14px">
-    <p style="margin:0 0 6px;${font};font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:${C.ice}">Your code</p>
-    <p style="margin:0;${font};font-size:30px;font-weight:700;letter-spacing:.14em;color:${C.ink}">${esc(code)}</p>
-    <p style="margin:8px 0 0;${font};font-size:13px;color:${C.soft}">${esc(percentOff)}% off your first order. Enter it at checkout.</p>
-  </td></tr></table>`;
   const body = [
     p(`${first ? `Hi ${esc(first)}, welcome` : 'Welcome'} to AXIA. You’re on the list, so you’ll hear about every drop before anyone else.`),
-    p(`As a thank you, here’s ${esc(percentOff)}% off your first piece.`),
-    codeBox,
+    p('Orders over A$999 include a complimentary Classic Tennis Bracelet. It’s added to your bag automatically, and you choose its size there.'),
     button(shop, 'Shop AXIA'),
     sectionTitle('Why AXIA'),
     p('Every piece is hand-set in 925 sterling silver with VVS D-colour moissanite that passes a diamond tester, and comes with a GRA certificate, a lifetime warranty and free 30-day size exchanges.', C.soft),
   ].join('');
   const html = layout({
-    siteUrl, preheader: `Here’s ${percentOff}% off your first order: ${code}`, heading: 'Welcome to AXIA', body,
+    siteUrl, preheader: 'You’re on the list. Here’s what to expect from AXIA.', heading: 'Welcome to AXIA', body,
     reason: 'You’re receiving this email because you signed up at axiajewellery.com. Unsubscribe any time with the link below.',
   });
   const text = [`${first ? `Hi ${first}, welcome` : 'Welcome'} to AXIA. You’re on the list, so you’ll hear about every drop before anyone else.`,
-    `As a thank you, here’s ${percentOff}% off your first piece. Your code: ${code} (enter it at checkout).`,
+    'Orders over A$999 include a complimentary Classic Tennis Bracelet. It’s added to your bag automatically, and you choose its size there.',
     `Shop: ${shop}`, `Help centre: ${brandUrl()}/support`].join('\n\n');
-  return { subject: `Welcome to AXIA: ${percentOff}% off your first order`, html, text };
+  return { subject: 'Welcome to AXIA', html, text };
 }
 
 /**

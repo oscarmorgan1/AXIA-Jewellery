@@ -65,8 +65,6 @@
   body.chrome-dark .fpill{border-color:var(--line-dark-strong);color:var(--on-dark-2)}
   body.chrome-dark .fpill:hover{border-color:var(--on-dark-2)}
   body.chrome-dark .fpill.is-active{background:var(--bone);color:var(--obsidian);border-color:var(--bone)}
-  body.chrome-dark .fpill--sets{border-color:var(--ice);color:var(--ice)}
-  body.chrome-dark .fpill--sets.is-active{background:var(--ice);border-color:var(--ice);color:var(--obsidian)}
   body.chrome-dark .filter-toggle{border-color:var(--line-dark-strong);color:var(--on-dark)}
   body.chrome-dark .filter-toggle svg{stroke:var(--on-dark)}
   body.chrome-dark .gridtoggle{border-color:var(--line-dark-strong)}
@@ -113,8 +111,6 @@
   .fpill{font-size:var(--t-body-s);padding:.5em 1em;border:1px solid var(--line-strong);border-radius:var(--r-pill);transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease);white-space:nowrap}
   .fpill:hover{border-color:var(--ink)}
   .fpill.is-active{background:var(--ink);color:var(--bone);border-color:var(--ink);--focus:var(--ice)}
-  .fpill--sets{border-color:var(--ice);color:var(--ice-ink)}
-  .fpill--sets.is-active{background:var(--ice);border-color:var(--ice);color:var(--ink)}
   .filter-bar .spacer{flex:1}
   .filter-bar select{font-family:var(--font-sans);font-size:var(--t-body-s);border:1px solid var(--field-edge);border-radius:var(--r-1);padding:.55em 2em .55em .9em;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
   .filter-bar .count{font-size:var(--t-label);color:var(--ink-tertiary)}
@@ -144,7 +140,7 @@
   .fd__back{display:inline-flex;align-items:center;gap:.45em;background:none;border:0;cursor:pointer;font-family:var(--font-sans);font-size:var(--t-label);font-weight:600;color:var(--on-dark);padding:0;--focus:var(--ice)}
   .fd__back svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
   /* make the confirm button obvious: a filled magenta CTA */
-  .fd__f .btn{width:100%;display:flex;align-items:center;justify-content:center;background:var(--magenta-fill);color:var(--white);border:0;padding:1.05em 1.2em;font-size:var(--t-body);font-weight:700;border-radius:var(--r-pill)}
+  .fd__f .btn{width:100%;display:flex;align-items:center;justify-content:center;background:var(--magenta-fill);color:var(--on-magenta);border:0;padding:1.05em 1.2em;font-size:var(--t-body);font-weight:700;border-radius:var(--r-pill)}
   .fd__f .btn:hover{filter:brightness(1.06)}
   .fd__b{flex:1;overflow-y:auto;padding:var(--s-5)}
   .fd__group{margin-bottom:var(--s-6)}
@@ -166,13 +162,6 @@
   .empty-note{text-align:center;color:var(--ink-secondary);padding:var(--s-8) 0}
 
   /* footer */
-  .foot{background:var(--obsidian);color:var(--on-dark-2);padding-top:var(--s-9)}
-  .foot__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-bottom:var(--s-7);border-bottom:1px solid var(--line-dark)}
-  .foot__brand .nav__brand{color:var(--bone);font-size:1.6rem;display:inline-block;margin-bottom:var(--s-4)}
-  .foot__brand p{font-size:var(--t-body-s);max-width:34ch;color:var(--on-dark-3)}
-  .foot h5{font-size:var(--t-label);letter-spacing:var(--ls-mid);text-transform:uppercase;color:var(--bone);margin-bottom:var(--s-4)}
-  .foot a{display:block;font-size:var(--t-body-s);padding:.35rem 0;color:var(--on-dark-2)}.foot a:hover{color:var(--ice)}
-  .foot__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s-5);font-size:.66rem;color:var(--on-dark-3)}
   @media(max-width:860px){.foot__top{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}}
 
   /* cart + menu + toast (shared chrome) */
@@ -200,6 +189,8 @@
   <nav class="nav__links" aria-label="Primary">
     <a class="nav__link" href="collection" aria-current="page">Shop</a>
     <a class="nav__link" href="cuban">The Cuban</a>
+    <a class="nav__link" href="collection?cat=tennis">Tennis</a>
+    <a class="nav__link" href="collection?cat=pendants">Pendants</a>
     <a class="nav__link" href="about">About</a>
     <a class="nav__link" href="support">Support</a>
   </nav>
@@ -207,11 +198,11 @@
   <div class="nav__right">
     <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <a class="nav__icon nav__icon--account" href="/portal" aria-label="Sign in"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;background:var(--magenta);color:var(--white);border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
+    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
     <button class="nav__icon menu-btn" data-menu aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span></div></div>
+<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
 <!-- SHOP ALL HERO (Titan photo background) -->
 <section class="shophero">
@@ -236,6 +227,10 @@
       <button class="fpill" data-val="Tennis">Tennis</button>
       <button class="fpill" data-val="Pendants">Pendants</button>
     </div>
+    <div class="fgroup fgroup--price" data-filter="price">
+      <span class="flabel">Price</span>
+      <button class="fpill is-active" data-val="any">Any price</button><button class="fpill" data-val="u200">Under A$200</button><button class="fpill" data-val="200-500">A$200&ndash;500</button><button class="fpill" data-val="500">A$500+</button>
+    </div>
     <span class="spacer"></span>
     <button class="filter-toggle" data-fd-open><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filter &amp; sort</button>
     <div class="gridtoggle" role="group" aria-label="Grid view">
@@ -253,8 +248,8 @@
   <!-- coming soon: the rest of the catalogue, not yet dropped -->
   <section class="coming" id="comingSoon" hidden>
     <div class="coming__head">
-      <h2 class="h3" style="color:var(--bone);margin-top:var(--s-3)">The full drop, coming soon</h2>
-      <p>The rest of the AXIA catalogue, coming soon. Sign up and you'll hear first.</p>
+      <h2 class="h3" style="color:var(--bone);margin-top:var(--s-3)">Upcoming releases</h2>
+      <p>Pieces not yet released. Sign up and you'll hear first.</p>
     </div>
     <div class="grid grid-3" id="comingGrid"></div>
   </section>
@@ -265,6 +260,7 @@
   <div class="fd__h"><button class="fd__back" data-fd-close aria-label="Back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button><span class="t">Filter &amp; Sort</span></div>
   <div class="fd__b">
     <div class="fd__group" data-filter="cat"><span class="flabel">Category</span><div class="row"><button class="fpill is-active" data-val="All">All</button><button class="fpill fpill--sets" data-val="Sets">Sets</button><button class="fpill" data-val="Cuban">Cuban</button><button class="fpill" data-val="Tennis">Tennis</button><button class="fpill" data-val="Pendants">Pendants</button></div></div>
+    <div class="fd__group" data-filter="price"><span class="flabel">Price</span><div class="row"><button class="fpill is-active" data-val="any">Any price</button><button class="fpill" data-val="u200">Under A$200</button><button class="fpill" data-val="200-500">A$200&ndash;500</button><button class="fpill" data-val="500">A$500+</button></div></div>
     <div class="fd__group" data-filter="sortg"><span class="flabel">Sort</span><div class="row"><button class="fpill is-active" data-val="featured">Featured</button><button class="fpill" data-val="low">Price ↑</button><button class="fpill" data-val="high">Price ↓</button></div></div>
   </div>
   <div class="fd__f"><button class="btn btn--primary btn--block" data-fd-close>Show <span id="fdCount"></span> pieces</button></div>
@@ -327,7 +323,9 @@
     const html='<button class="fpill is-active" data-val="All">All</button>'+COLS.map(c=>'<button class="fpill fpill--'+c.slug+'" data-val="'+c.slug+'">'+tabLabel(c).replace(/[&<>"]/g,'')+'</button>').join('');
     $$('[data-filter="cat"]').forEach(g=>{ const row=g.querySelector('.row')||g; $$('.fpill',row).forEach(b=>b.remove()); row.insertAdjacentHTML('beforeend',html); });
   })();
-  const state={cat:'All',sort:'featured',q:'',width:''};
+  const state={cat:'All',sort:'featured',q:'',width:'',price:'any'};
+  const PRICE={u200:[0,199.99],'200-500':[200,500],'500':[500.01,Infinity]};
+  const nowPrice=p=>(window.AXIA_SALE&&AXIA_SALE.price)?AXIA_SALE.price(p.fromPriceAUD,p):p.fromPriceAUD;
   const kw=p=>[p.name,p.width,p.cat,p.cons,(p.col||[]).join(' '),(p.coll||[]).join(' '),(p.coll||[]).map(s=>(colBy(s)||{}).name||'').join(' ')].join(' ').toLowerCase();
   const featEl=document.querySelector('.featured');
   function updateHead(){
@@ -379,6 +377,7 @@
     if(state.width) list=list.filter(p=>p.width===state.width||(Array.isArray(p.widths)&&p.widths.some(w=>w.width===state.width&&!w.hidden))).map(p=>asWidth(p,state.width));
     else if(state.q){ const qq=state.q.toLowerCase(); list=list.filter(p=>kw(p).includes(qq)); }
     if(state.cat!=='All') list=list.filter(p=>inCol(p,state.cat)).map(p=>asWidth(p,p.collWidth&&p.collWidth[state.cat])).filter(p=>!p.hidden);
+    if(PRICE[state.price]){ const [lo,hi]=PRICE[state.price]; list=list.filter(p=>{ const n=nowPrice(p); return n>=lo&&n<=hi; }); }
     if(state.sort==='low') list.sort((a,b)=>a.fromPriceAUD-b.fromPriceAUD);
     else if(state.sort==='high') list.sort((a,b)=>b.fromPriceAUD-a.fromPriceAUD);
     else list.sort((a,b)=> (a.level-b.level) || ((b.badge==='Bestseller')-(a.badge==='Bestseller')) || (a.fromPriceAUD-b.fromPriceAUD));
@@ -426,6 +425,7 @@
     $$('.fpill',group).forEach(x=>x.classList.remove('is-active')); pill.classList.add('is-active');
     $$('[data-filter="'+key+'"]').forEach(g=>{ if(g!==group){ $$('.fpill',g).forEach(x=>x.classList.toggle('is-active',x.dataset.val===pill.dataset.val)); }});
     if(key==='cat'){ state.cat=pill.dataset.val; state.q=''; state.width=''; updateHead(); try{history.replaceState(null,'','collection'+(state.cat!=='All'?'?cat='+encodeURIComponent(state.cat):''));}catch(_){} }
+    else if(key==='price'){ state.price=pill.dataset.val; }
     else if(key==='sortg'){ state.sort=pill.dataset.val; const so=$('#sort'); if(so)so.value=pill.dataset.val; }
     render();
   });
@@ -439,6 +439,8 @@
   const params=new URLSearchParams(location.search);
   const qCat=params.get('cat');
   if(qCat){ const m=colBy(qCat); if(m){ state.cat=m.slug; $$('[data-filter="cat"] .fpill').forEach(x=>x.classList.toggle('is-active',x.dataset.val===m.slug)); } }
+  const qPrice=params.get('price');
+  if(qPrice && PRICE[qPrice]){ state.price=qPrice; $$('[data-filter="price"] .fpill').forEach(x=>x.classList.toggle('is-active',x.dataset.val===qPrice)); }
   const qSort=params.get('sort');
   if(qSort && ['low','high','featured'].includes(qSort)){ state.sort=qSort; const so=$('#sort'); if(so)so.value=qSort; $$('[data-filter="sortg"] .fpill').forEach(x=>x.classList.toggle('is-active',x.dataset.val===qSort)); }
   const qWidth=(params.get('width')||'').trim();

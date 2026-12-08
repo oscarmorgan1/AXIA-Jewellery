@@ -60,14 +60,40 @@
   }
 
   .info .eyebrow{display:block;margin-bottom:var(--s-3)}
-  .info h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;line-height:1}
+  .info h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2.1rem,3.4vw,3rem);text-transform:uppercase;line-height:1;letter-spacing:-.01em}
+  .chip small{display:block;font-size:.72rem;color:var(--ink-tertiary);letter-spacing:0;margin-top:1px;font-variant-numeric:tabular-nums}
+  .chip.is-active small,.chip[aria-pressed="true"] small{color:inherit;opacity:.75}
+  .chip small[hidden]{display:none}
+  .deliv{margin-top:var(--s-6);border:1px solid var(--line);background:var(--white)}
+  .deliv__steps{display:grid;grid-template-columns:repeat(3,1fr);list-style:none}
+  .deliv__steps li{padding:var(--s-3) var(--s-4);border-right:1px solid var(--line);font-size:var(--t-body-s);color:var(--ink-secondary);line-height:1.4}
+  .deliv__steps li:last-child{border-right:0}
+  .deliv__steps b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .deliv__eta{display:flex;justify-content:space-between;gap:var(--s-3);border-top:1px solid var(--line);padding:var(--s-3) var(--s-4);font-size:var(--t-body-s)}
+  .deliv__eta b{font-weight:600;font-variant-numeric:tabular-nums}
+  .deliv[hidden]{display:none}
+  .secure{display:flex;align-items:center;justify-content:center;gap:.5em;margin-top:var(--s-3);font-size:var(--t-body-s);color:var(--ink-secondary)}
+  .secure svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+  .giftline{margin-top:var(--s-3);font-size:var(--t-body-s);color:var(--ink-secondary);text-align:center}
+  .inbox__img{width:100%;height:auto;margin-bottom:var(--s-3)}
+  .inbox{list-style:none;display:grid;gap:.35rem}
+  .inbox li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.45;margin-right:.7em;vertical-align:middle}
+  .third{padding-block:clamp(var(--s-8),7vw,var(--s-9));border-top:1px solid var(--line)}
+  .third h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);text-transform:uppercase;line-height:1;margin:var(--s-3) 0 var(--s-6)}
+  .third__t{width:100%;border-collapse:collapse;font-size:var(--t-body-s)}
+  .third__t th,.third__t td{text-align:left;padding:var(--s-4) var(--s-4) var(--s-4) 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-secondary)}
+  .third__t th{font-size:var(--t-label);font-weight:600;color:var(--ink);letter-spacing:var(--ls-mid);text-transform:uppercase}
+  .third__t td:first-child{color:var(--ink);font-weight:500;width:20%}
+  .third__t .us{color:var(--ink);background:var(--bone-2);padding-left:var(--s-4)}
+  .third__note{margin-top:var(--s-4);font-size:var(--t-label);color:var(--ink-tertiary);max-width:70ch}
+  @media(max-width:600px){.deliv__steps{grid-template-columns:1fr}.deliv__steps li{border-right:0;border-bottom:1px solid var(--line)}.third__t{font-size:.8rem}.third__t td:first-child{width:auto}}
   .info .config{font-size:var(--t-body-s);color:var(--ink-secondary);margin-top:var(--s-2)}
   .rating{display:flex;align-items:center;gap:.6rem;margin-top:var(--s-3);font-size:var(--t-body-s);color:var(--ink-secondary)}
   .rating .stars{display:flex;gap:2px}.rating svg{width:14px;height:14px;fill:var(--magenta)}
   .pdp-price{font-family:var(--font-display);font-weight:700;font-size:var(--t-32);margin:var(--s-4) 0}
   .pdp-price .later{display:block;font-family:var(--font-sans);font-weight:400;font-size:var(--t-body-s);color:var(--ink-secondary);margin-top:2px}
   .pdp-price .was{font-family:var(--font-sans);font-weight:400;font-size:var(--t-24);color:var(--ink-tertiary);text-decoration:line-through;margin-right:.55rem}
-  .pdp-price .save{font-family:var(--font-sans);font-weight:600;font-size:var(--t-body-s);color:var(--magenta);margin-left:.55rem;vertical-align:middle}
+  .pdp-price .save{font-family:var(--font-sans);font-weight:600;font-size:var(--t-body-s);color:var(--sale);margin-left:.55rem;vertical-align:middle}
   .bundle-list{margin:var(--s-4) 0 0}
   .bundle-list .bl-label{display:block;font-size:var(--t-label);color:var(--ink-tertiary);margin-bottom:var(--s-2)}
   .bundle-list ul{list-style:none;padding:0;margin:0}
@@ -85,7 +111,7 @@
   .bnudge__s b{color:var(--ink);font-weight:600}
   .bnudge__arw{flex:none;color:var(--ice-ink);font-size:var(--t-24)}
   /* launch gift-with-purchase note (shown on orders >= $999) */
-  .giftnote{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border:1px solid var(--magenta);border-radius:var(--r-2);background:linear-gradient(180deg,color-mix(in srgb, var(--magenta) 10%, transparent),color-mix(in srgb, var(--magenta) 3%, transparent));font-size:var(--t-body-s);color:var(--ink);line-height:1.35}
+  .giftnote{display:flex;align-items:center;gap:var(--s-3);margin-top:var(--s-4);padding:var(--s-3) var(--s-4);border:1px solid var(--line-strong);border-radius:var(--r-1);background:var(--white);font-size:var(--t-body-s);color:var(--ink);line-height:1.35}
   .giftnote svg{flex:none;width:22px;height:22px;stroke:var(--magenta);fill:none;stroke-width:1.5;stroke-linejoin:round}
   .giftnote b{font-weight:700}
 
@@ -101,7 +127,7 @@
   /* a set: one block per piece, each with the sizes the buyer picks */
   .opt--part{padding-top:var(--s-4);border-top:1px solid var(--line)}
   .opt--part .opt__row+.opt__row{margin-top:var(--s-2)}
-  .bundle-list .bl-save{display:block;margin-top:var(--s-2);font-size:var(--t-body-s);color:var(--magenta);font-weight:600}
+  .bundle-list .bl-save{display:block;margin-top:var(--s-2);font-size:var(--t-body-s);color:var(--sale);font-weight:600}
   .btn.is-soon{opacity:.55;cursor:not-allowed}
   .finish-note{font-size:var(--t-body-s);color:var(--ink-tertiary);margin-top:var(--s-2);min-height:1.2em}
 
@@ -226,13 +252,6 @@
   @media(max-width:860px){.sticky-buy{display:flex}body{padding-bottom:76px}}
 
   /* footer + chrome */
-  .foot{background:var(--obsidian);color:var(--on-dark-2);padding-top:var(--s-9)}
-  .foot__top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:var(--s-6);padding-bottom:var(--s-7);border-bottom:1px solid var(--line-dark)}
-  .foot__brand .nav__brand{color:var(--bone);font-size:1.6rem;display:inline-block;margin-bottom:var(--s-4)}
-  .foot__brand p{font-size:var(--t-body-s);max-width:34ch;color:var(--on-dark-3)}
-  .foot h5{font-size:var(--t-label);letter-spacing:var(--ls-mid);text-transform:uppercase;color:var(--bone);margin-bottom:var(--s-4)}
-  .foot a{display:block;font-size:var(--t-body-s);padding:.35rem 0;color:var(--on-dark-2)}.foot a:hover{color:var(--ice)}
-  .foot__bot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:var(--s-5);font-size:.66rem;color:var(--on-dark-3)}
   @media(max-width:860px){.foot__top{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}}
   .ov{position:fixed;inset:0;background:color-mix(in srgb, var(--obsidian) 50%, transparent);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity var(--dur-3) var(--ease),visibility var(--dur-3);z-index:var(--z-overlay)}.ov.on{opacity:1;visibility:visible}
   .drw{position:fixed;top:0;right:0;height:100vh;width:min(430px,100%);background:var(--bone);z-index:var(--z-drawer);transform:translateX(100%);transition:transform var(--dur-4) var(--ease-out);display:flex;flex-direction:column}.drw.on{transform:none}
@@ -279,6 +298,8 @@
   <nav class="nav__links" aria-label="Primary">
     <a class="nav__link" href="collection">Shop</a>
     <a class="nav__link" href="cuban">The Cuban</a>
+    <a class="nav__link" href="collection?cat=tennis">Tennis</a>
+    <a class="nav__link" href="collection?cat=pendants">Pendants</a>
     <a class="nav__link" href="about">About</a>
     <a class="nav__link" href="support">Support</a>
   </nav>
@@ -286,11 +307,11 @@
   <div class="nav__right">
     <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <a class="nav__icon nav__icon--account" href="/portal" aria-label="Sign in"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
-    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;background:var(--magenta);color:var(--white);border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
+    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true" style="position:absolute;top:2px;right:0;min-width:15px;height:15px;padding:0 4px;border-radius:99px;font-size:.55rem;display:grid;place-items:center;transform:scale(0);transition:transform var(--dur-2) var(--ease-out)">0</span></button>
     <button class="nav__icon menu-btn" data-menu aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span></div></div>
+<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
 <main class="container">
   <button class="backbtn" data-back="collection" aria-label="Go back" style="margin-top:var(--s-4)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
@@ -317,20 +338,32 @@
 
       <p class="desc" id="pDesc"></p>
       <div class="bundle-list" id="bundleList"></div>
-      <p class="finish-note" id="mtoNote" style="color:var(--ice-ink);min-height:0"></p>
+      <p class="finish-note" id="mtoNote" hidden></p>
 
       <div id="optWrap"></div>
+
+      <div class="deliv" id="deliv">
+        <ol class="deliv__steps">
+          <li><b>Made for you</b><span>20&ndash;30 business days</span></li>
+          <li><b>Dispatched</b><span>Tracking emailed</span></li>
+          <li><b>Free AU shipping</b><span>3&ndash;6 business days after dispatch</span></li>
+        </ol>
+        <p class="deliv__eta"><span>Estimated arrival</span><b id="etaRange"></b></p>
+      </div>
 
       <div class="buy">
         <button class="btn btn--cart" data-add data-name="" data-price="" data-opt=""><span data-buy-label>Reserve your spot</span> &nbsp;&middot;&nbsp;<span id="btnPrice"></span></button>
       </div>
 
+      <p class="secure"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>Secure checkout via Stripe. Cards and supported wallets accepted.</p>
+      <p class="giftline" id="giftLine" hidden></p>
+
       <a class="bnudge" id="bundleNudge" hidden></a>
 
-      <p class="giftnote" id="giftNote" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S12 3 8.5 3 5 6 5 7h7zM12 7s0-4 3.5-4S19 6 19 7h-7z"/></svg><span><b>Launch offer.</b> Orders over $999 include a Classic Tennis Bracelet, on us.</span></p>
+      <p class="giftnote" id="giftNote" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 22V7M12 7S12 3 8.5 3 5 6 5 7h7zM12 7s0-4 3.5-4S19 6 19 7h-7z"/></svg><span><b>Complimentary gift.</b> Orders over A$999 include a Classic Tennis Bracelet. Choose its size in your bag.</span></p>
 
       <div class="assure">
-        <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><p>Worldwide<br>dispatch</p></div>
+        <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><p>Free AU<br>shipping</p></div>
         <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5z"/></svg><p>Lifetime<br>warranty</p></div>
         <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><p>30-day<br>exchanges</p></div>
       </div>
@@ -339,8 +372,9 @@
 
       <!-- accordions: long-form only -->
       <div class="acc">
-        <div class="acc__item"><button class="acc__h">Shipping <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Each piece is hand-set and made to order, so allow 20-30 business days for production before dispatch. Shipping is express, tracked and insured worldwide, calculated at checkout. Every order arrives in an AXIA box.</div></div></div>
+        <div class="acc__item"><button class="acc__h">Shipping <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Every piece is hand-set and made to order. Allow 20&ndash;30 business days for production before dispatch. Shipping starts after dispatch: free standard shipping in Australia (3&ndash;6 business days) or express for A$25 (1&ndash;2 business days). Express speeds up delivery after dispatch, not production. Tracking is emailed when your order ships.</div></div></div>
         <div class="acc__item"><button class="acc__h">Warranty &amp; returns <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Lifetime warranty against manufacturing defects. 30-day exchanges or returns on unworn pieces in original condition. Wrong size is a simple swap. Custom-engraved pieces can't be returned unless faulty, since they're made for you. Our goods come with guarantees that cannot be excluded under the Australian Consumer Law: you are entitled to a replacement or refund for a major failure, and to have goods repaired or replaced if they fail to be of acceptable quality.</div></div></div>
+        <div class="acc__item"><button class="acc__h">What&rsquo;s in the box <span class="pm"></span></button><div class="acc__p"><div class="acc__pi"><img class="inbox__img" src="assets/img/packaging/travel-case-open-2-600.webp" alt="The AXIA travel case, open" loading="lazy" width="600" height="450"><ul class="inbox"><li>Your piece, in the AXIA travel case</li><li>Polishing cloth</li><li>GRA certificate of authentication for the moissanite</li></ul></div></div></div>
         <div class="acc__item"><button class="acc__h">Care <span class="pm"></span></button><div class="acc__p"><div class="acc__pi">Wipe with the included cloth. Remove before swimming, showering or the gym to preserve the finish. Store flat in the pouch. Care card included.</div></div></div>
         <div class="acc__item" id="sizing"><button class="acc__h">Sizing guide <span class="pm"></span></button><div class="acc__p"><div class="acc__pi" id="sizingBody">Measure a chain you already own end to end, or contact us and we&rsquo;ll help you choose.</div></div></div>
       </div>
@@ -359,6 +393,21 @@
     <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <span class="lb__count" id="lbCount"></span>
 </div>
+
+<!-- the third option: where AXIA sits between fashion jewellery and natural diamonds -->
+<section class="container third" aria-labelledby="thirdH">
+  <span class="eyebrow">Why AXIA</span>
+  <h2 id="thirdH">The third option</h2>
+  <table class="third__t">
+    <thead><tr><th scope="col"><span class="sr-only">Compared</span></th><th scope="col">Fashion jewellery</th><th scope="col" class="us">AXIA</th><th scope="col">Natural diamond jewellery</th></tr></thead>
+    <tbody>
+      <tr><td>Metal</td><td>Often lower-cost or plated base metals</td><td class="us">925 sterling silver</td><td>Usually gold or platinum</td></tr>
+      <tr><td>Stones</td><td>Often glass or cubic zirconia</td><td class="us">VVS D-colour moissanite with a GRA certificate</td><td>Natural diamonds</td></tr>
+      <tr><td>Price</td><td>The most accessible</td><td class="us">The look and materials at a more accessible price</td><td>The traditional luxury option, generally higher for a comparable design</td></tr>
+    </tbody>
+  </table>
+  <p class="third__note">Moissanite is a different stone from diamond. It passes a standard diamond tester because both conduct heat in a similar way.</p>
+</section>
 
 <!-- story -->
 <section class="section story">
@@ -497,7 +546,9 @@
   // ?width=12mm opens on that width (collection links, old per-width links). A Coming soon width
   // (hidden) is only opened when asked for by name; otherwise the default or first width on sale.
   const WANT_W=new URLSearchParams(location.search).get('width')||(MERGED&&MERGED.width)||'';
-  let wi=0; if(WIDTHS){ let k=WANT_W?WIDTHS.findIndex(w=>w.width===WANT_W):-1; if(k<0){ const dw=p.defaultWidth||p.width; k=WIDTHS.findIndex(w=>w.width===dw&&!w.hidden); } if(k<0) k=WIDTHS.findIndex(w=>!w.hidden); if(k>=0) wi=k; }
+  // Without a width in the link, the page opens on the cheapest width on sale, so the price matches the "From" price on the card.
+  const minPrice=vs=>Math.min(...(vs||[]).map(v=>v.priceAUD).filter(n=>n>0));
+  let wi=0; if(WIDTHS){ let k=WANT_W?WIDTHS.findIndex(w=>w.width===WANT_W):-1; if(k<0){ let best=Infinity; WIDTHS.forEach((w,i)=>{ if(w.hidden) return; const m=minPrice(w.variants); if(m<best){ best=m; k=i; } }); } if(k<0) k=WIDTHS.findIndex(w=>!w.hidden); if(k>=0) wi=k; }
   const soonW=()=>!!(WIDTHS&&WIDTHS[wi].hidden);
   // The colours this width comes in (w.col), else the product's. A 5mm can be Silver only while 10mm adds Gold.
   const cols=()=>(WIDTHS&&Array.isArray(WIDTHS[wi].col)&&WIDTHS[wi].col.length)?WIDTHS[wi].col:(p.col&&p.col.length?p.col:['Silver']);
@@ -532,7 +583,8 @@
   const setDesc=()=>SET.components.map((c,i)=>c.name+(compSize(i)?' '+compSize(i):'')).join(' + ');
   const variantsList=()=> WIDTHS ? WIDTHS[wi].variants : (p.variants||[]);
   const widthLabel=()=> WIDTHS ? WIDTHS[wi].width : p.width;
-  let vi=0; (function(){const want=p.defaultLength||(p.cat==='chain'?'20"':'8"');const k=variantsList().findIndex(v=>v.length===want); if(k>=0)vi=k;})();
+  // Opens on ?length= when the link names one, otherwise on the cheapest length (the advertised "From" price).
+  let vi=0; (function(){ const vs=variantsList(); const want=new URLSearchParams(location.search).get('length'); let k=want?vs.findIndex(v=>v.length===want):-1; if(k<0){ const m=minPrice(vs); k=vs.findIndex(v=>v.priceAUD===m); } if(k>=0)vi=k; })();
   const variant=()=>variantsList()[vi];
   const fullName=()=>p.name+(widthLabel()?', '+widthLabel():'');
   /* ---- Free clasp engraving \u2014 Cuban chains & bracelets only ---- */
@@ -725,6 +777,25 @@
   // engraving (never the engraving's words)
   let pxCustom=false;
   const pxCustomize=()=>{ if(pxCustom) return; pxCustom=true; (window.axiaPx=window.axiaPx||[]).push(['CustomizeProduct',{content_ids:[p.id],content_type:'product',content_name:p.name}]); };
+  // Each width chip shows its lowest price and each length chip its own, after any running promotion (audit item 6).
+  function chipPrices(){
+    if(SET) return;
+    const put=(el,txt)=>{ let s=el.querySelector('small.cp'); if(!s){ s=document.createElement('small'); s.className='cp'; el.appendChild(s); } s.textContent=txt; s.hidden=!txt; };
+    if(WIDTHS) $$('[data-wi]').forEach(b=>{ const w=WIDTHS[+b.dataset.wi]; if(!w||w.hidden) return; const m=minPrice(w.variants); put(b, isFinite(m)?'from '+fmtA(AXIA_SALE.price(m,p)):''); });
+    if(!p.singlePrice) $$('[data-vi]').forEach(b=>{ const v=variantsList()[+b.dataset.vi]; put(b, v&&v.priceAUD?fmtA(AXIA_SALE.price(v.priceAUD,p)):''); });
+  }
+  // Estimated arrival: 20-30 business days to make, then 3-6 business days of free standard shipping
+  // (server/checkout.js SHIPPING). Weekends and national public holidays are skipped.
+  const HOLIDAYS=new Set(['2026-12-25','2026-12-28','2027-01-01','2027-01-26','2027-03-26','2027-03-29','2027-04-26','2027-06-14','2027-12-27','2027-12-28','2028-01-03','2028-01-26','2028-04-14','2028-04-17','2028-04-25','2028-06-12','2028-12-25','2028-12-26']);
+  const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const addBiz=(d,n)=>{ const x=new Date(d); while(n>0){ x.setDate(x.getDate()+1); const k=x.getDay(); if(k!==0&&k!==6&&!HOLIDAYS.has(iso(x))) n--; } return x; };
+  function etaText(){
+    const now=new Date(), a=addBiz(now,20+3), b=addBiz(now,30+6);
+    // "13 Jan – 2 Feb", with the year once at the end when the range isn't this year, or on both dates when it spans two
+    const f=(d,y)=>d.toLocaleDateString('en-AU',y?{day:'numeric',month:'short',year:'numeric'}:{day:'numeric',month:'short'});
+    const span=a.getFullYear()!==b.getFullYear(), later=b.getFullYear()!==now.getFullYear();
+    return f(a,span)+' – '+f(b,span||later);
+  }
   function sync(){
     $('#pEyebrow').textContent=eyebrow();
     $('#pName').textContent=fullName();
@@ -741,12 +812,16 @@
     // Pay-in-4 hidden until a real provider (Afterpay/Zip) is live at checkout.
     $('#pdpLater').textContent = '';
     // launch gift-with-purchase: low-COGS incentive that lifts orders toward the profit zone
-    if($('#giftNote')) $('#giftNote').hidden = !(sale>=999);
+    if($('#giftNote')) $('#giftNote').hidden = !(sale>999);
+    if($('#giftLine')){ const gl=$('#giftLine'); gl.hidden = sale>999 || soonW(); gl.textContent = 'Orders over A$999 include a complimentary tennis bracelet.'; }
+    chipPrices();
     // bundle contents
     if(SET){ const own=setPiecesOnOwn(); $('#bundleList').innerHTML='<span class="bl-label">In the set</span><ul>'+SET.components.map((c,i)=>'<li>'+esc(c.name+(compSize(i)?', '+compSize(i):''))+'</li>').join('')+'</ul>'+(own>pr?'<span class="bl-save">'+fmtA(own-pr)+' less than buying them on their own</span>':''); }
     else if(p.bundle && p.bundle.length){ $('#bundleList').innerHTML='<span class="bl-label">In the set</span><ul>'+p.bundle.map(x=>'<li>'+x+'</li>').join('')+'</ul>'; }
     else { $('#bundleList').innerHTML=''; }
     $('#btnPrice').textContent=fmtA(sale);
+    if($('#etaRange')) $('#etaRange').textContent=etaText();
+    if($('#deliv')) $('#deliv').hidden=soonW()||!!p.hidden;
     // Meta Pixel (assets/js/analytics.js): only sent if analytics is on for this visitor
     if(!pxViewed){ pxViewed=true; (window.axiaPx=window.axiaPx||[]).push(['ViewContent',{content_ids:[p.id],content_type:'product',content_name:p.name,value:sale,currency:'AUD'}]); }
     if($('#stickyPrice'))$('#stickyPrice').textContent=fmtA(sale);

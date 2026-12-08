@@ -72,7 +72,7 @@
   .consent input{margin-top:.2em;width:19px;height:19px;flex:none;accent-color:var(--magenta-fill);cursor:pointer}
   .consent input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .consent label{font-size:var(--t-body-s);color:var(--ink-secondary);line-height:1.55}
-  .fd-err{color:var(--magenta-ink);font-size:var(--t-body-s);min-height:1.2em;margin-bottom:var(--s-3)}
+  .fd-err{color:var(--danger);font-size:var(--t-body-s);min-height:1.2em;margin-bottom:var(--s-3)}
   .fine{font-size:var(--t-body-s);color:var(--ink-tertiary);line-height:1.6;margin-top:var(--s-4)}
   /* success */
   .fd-success{display:none;padding:var(--s-2) 0}
@@ -112,7 +112,7 @@
 
 
 <header class="nav" id="nav">
-  <nav class="nav__links" aria-label="Primary"><a class="nav__link" href="collection">Shop</a><a class="nav__link" href="cuban">The Cuban</a><a class="nav__link" href="about">About</a><a class="nav__link" href="support">Support</a></nav>
+  <nav class="nav__links" aria-label="Primary"><a class="nav__link" href="collection">Shop</a><a class="nav__link" href="cuban">The Cuban</a><a class="nav__link" href="collection?cat=tennis">Tennis</a><a class="nav__link" href="collection?cat=pendants">Pendants</a><a class="nav__link" href="about">About</a><a class="nav__link" href="support">Support</a></nav>
   <a class="nav__brand" href="store" aria-label="AXIA home"><span class="wm-img" aria-hidden="true"></span></a>
   <div class="nav__right">
     <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -121,7 +121,7 @@
     <button class="nav__icon menu-btn" data-menu aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
 </header>
-<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span><span>Passes a diamond tester</span><span class="dot">/</span><span>Hand-set and made to order</span><span class="dot">/</span><span>Free custom engraving</span><span class="dot">/</span><span>Lifetime warranty on defects</span><span class="dot">/</span><span>Ships in an AXIA box</span><span class="dot">/</span><span>Worldwide shipping</span><span class="dot">/</span><span>30-day exchanges</span><span class="dot">/</span></div></div>
+<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
 <main>
   <!-- GIVEAWAY: filled from Admin > Giveaways (site.giveaway); the text here is the built-in one, shown until that loads -->
@@ -166,7 +166,7 @@
     <div class="form-wrap">
       <div id="formView">
         <h2 class="lead-h">Enter the draw</h2>
-        <p class="lead-p">Sign up free and you’re in the draw, plus 15% off your first order. It’s not a purchase and no payment is taken. Follow AXIA on Instagram to complete your entry.</p>
+        <p class="lead-p">Sign up free and you’re in the draw. It’s not a purchase and no payment is taken. Follow AXIA on Instagram to complete your entry.</p>
         <form class="fd-form" id="fdForm" novalidate>
           <div class="field-row">
             <div class="field"><label for="fn">First name</label><input id="fn" name="firstName" type="text" autocomplete="given-name" required></div>
@@ -198,7 +198,6 @@
         <div class="tick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 13 4 4 10-11"/></svg></div>
         <h2>You’re in the draw.</h2>
         <p>We’ll contact <span id="okEmail">you</span> if you win. Make sure you’re following AXIA on Instagram to complete your entry.</p>
-        <p>Check your inbox: we’ve sent you <strong>15% off your first order</strong> with the code <strong>FREE15</strong>.</p>
         <p style="margin-top:var(--s-5)"><a class="gw__ig" id="okIg" href="#" target="_blank" rel="noopener" hidden>Follow on Instagram</a> <a class="link-u" href="collection">Browse the collection</a></p>
       </div>
     </div>

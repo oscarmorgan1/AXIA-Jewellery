@@ -1,6 +1,6 @@
 // POST /api/signup  Waitlist sign-ups from the landing and First Drop pages.
 // Saves the sign-up (same fields and limits as the Firestore rules) and sends a
-// one-time welcome email with the first-order code, logged with its Resend ID
+// one-time welcome email, logged with its Resend ID
 // on the sign-up and on the customer record.
 import express from 'express';
 import { FieldValue } from 'firebase-admin/firestore';
@@ -20,21 +20,13 @@ const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const tooMany = rateLimit({ windowMs: 10 * 60 * 1000, max: 8 });
 const tooManyWelcomes = rateLimit({ windowMs: 60 * 60 * 1000, max: 300, maxKeys: 1 });
 
-export function welcomeCode() {
-  return {
-    code: (process.env.WELCOME_CODE || 'FREE15').trim().toUpperCase(),
-    percentOff: Number(process.env.WELCOME_PERCENT_OFF) || 15,
-  };
-}
-
 async function sendWelcome(email, name, signupRef, siteUrl) {
   const ref = db.collection('customers').doc(email);
   const snap = await ref.get();
   if (snap.exists && snap.get('welcome.status') === 'sent') return null; // once per person
-  const { code, percentOff } = welcomeCode();
-  const mail = welcomeEmail({ name, code, percentOff, siteUrl });
+  const mail = welcomeEmail({ name, siteUrl });
   const sent = await sendEmail({ to: email, ...mail, idempotencyKey: `welcome/${email}` });
-  const entry = { ...emailEntry('welcome', email, mail.subject, sent), code };
+  const entry = emailEntry('welcome', email, mail.subject, sent);
   await Promise.all([
     signupRef.update({ welcomeEmail: entry }),
     ref.set({ email, welcome: entry, ...(sent ? { emails: push(entry) } : {}), updatedAt: FieldValue.serverTimestamp() }, { merge: true }),

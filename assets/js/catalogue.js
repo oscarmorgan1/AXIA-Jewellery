@@ -385,7 +385,7 @@
       prefix = prefix || '';
       var x = n > 0 && saleFor(p, n);
       if (!x) return prefix + fmtSale(n);
-      return prefix + '<s class="price-was">' + fmtSale(n) + '</s> ' + fmtSale(Math.round(n * (100 - x.pct) / 100));
+      return prefix + '<s class="price-was">' + fmtSale(n) + '</s> <span class="price-now">' + fmtSale(Math.round(n * (100 - x.pct) / 100)) + '</span>';
     },
   };
 
