@@ -52,21 +52,18 @@
   @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
   /* --- bestsellers: warm panels, each holding an inset white card, with a caption underneath --- */
-  .bs{display:grid;grid-auto-flow:column;grid-auto-columns:min(52%,640px);gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:4px clamp(1rem,4vw,2.5rem) 8px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
+  .bs{display:grid;grid-auto-flow:column;grid-auto-columns:min(36%,460px);gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:4px clamp(1rem,4vw,2.5rem) 8px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
   .bs::-webkit-scrollbar{display:none}
   .bsi{scroll-snap-align:start;display:block;color:inherit}
-  .bsi__panel{position:relative;aspect-ratio:4/3;border-radius:var(--r-3);overflow:hidden;display:grid;place-items:center;
-    background:radial-gradient(70% 60% at 80% 10%,rgba(232,214,196,.55),transparent 70%),#F1F0EE}
-  .bsi__card{width:min(58%,360px);background:#FFFFFF;border-radius:22px;padding:clamp(1rem,2vw,1.6rem);box-shadow:0 2px 6px rgba(0,0,0,.04),0 18px 40px rgba(0,0,0,.08);transition:transform .5s var(--ease-out)}
-  .bsi:hover .bsi__card{transform:translateY(-4px)}
-  .bsi__k{font-size:clamp(.95rem,1.3vw,1.15rem);font-weight:600;letter-spacing:-0.015em;margin-bottom:.8rem}
-  .bsi__ph{position:relative;aspect-ratio:1/.95;border-radius:18px 18px 56px 18px;overflow:hidden;background:#1D1D1F;color:#FFFFFF}
-  .bsi__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
-  .bsi__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 55%)}
-  .bsi__tag{position:absolute;z-index:2;top:12px;left:12px;font-size:.72rem;font-weight:700;color:#1D1D1F;background:#E7B36A;border-radius:999px;padding:.35em .75em}
-  .bsi__ov{position:absolute;z-index:2;left:clamp(.8rem,1.6vw,1.1rem);right:1rem;bottom:clamp(.8rem,1.6vw,1rem)}
-  .bsi__ov b{display:block;font-family:var(--font-display);font-size:clamp(1.05rem,1.8vw,1.45rem);font-weight:700;letter-spacing:-0.025em;line-height:1.1}
-  .bsi__ov span{display:block;margin-top:.2rem;font-size:.8125rem;color:rgba(255,255,255,.82)}
+  .bsi__panel{position:relative;aspect-ratio:4/5;border-radius:var(--r-3);overflow:hidden;background:#F1F0EE;color:#FFFFFF}
+  .bsi__panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0;transition:transform .8s var(--ease-out)}
+  .bsi:hover .bsi__panel img{transform:scale(calc(var(--wm-crop) * 1.04))}
+  .bsi__panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 42%)}
+  .bsi__k{position:absolute;z-index:2;top:14px;left:14px;font-size:.75rem;font-weight:600;color:#1D1D1F;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:.38em .8em}
+  .bsi__tag{position:absolute;z-index:2;top:14px;right:14px;font-size:.72rem;font-weight:700;color:#1D1D1F;background:#E7B36A;border-radius:999px;padding:.38em .8em}
+  .bsi__ov{position:absolute;z-index:2;left:clamp(1rem,2vw,1.4rem);right:1rem;bottom:clamp(1rem,2vw,1.3rem)}
+  .bsi__ov b{display:block;font-family:var(--font-display);font-size:clamp(1.15rem,2vw,1.6rem);font-weight:700;letter-spacing:-0.025em;line-height:1.1}
+  .bsi__ov span{display:block;margin-top:.25rem;font-size:.875rem;color:rgba(255,255,255,.85)}
   .bsi__cap{margin-top:1.1rem;font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.5;color:var(--ink-tertiary);max-width:46ch;letter-spacing:-0.01em}
   .bsi__cap b{color:var(--ink);font-weight:650}
   .bs-nav{display:flex;justify-content:flex-end;gap:.6rem;margin-top:clamp(1rem,2.5vw,1.75rem)}
@@ -74,7 +71,7 @@
   .bs-nav button:hover{background:#E6E4E1}
   .bs-nav button:disabled{opacity:.4;cursor:default}
   .bs-nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
-  @media(max-width:760px){.bs{grid-auto-columns:86%}.bsi__card{width:72%}}
+  @media(max-width:760px){.bs{grid-auto-columns:78%}}
 
   /* --- story tiles: two big rounded cards --- */
   .story2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -327,10 +324,11 @@
     const kind=(p.set?'Matching set':(KIND[p.cat]||'Piece'))+' · '+((p.col&&p.col.length>1)?p.col.length+' colours':'925 silver');
     const desc=String(p.desc||'').split(/(?<=\.)\s/)[0]||'Hand-set VVS moissanite in 925 sterling silver.';
     const w=p.width?' '+esc(p.width):'';
-    return '<a class="bsi" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="bsi__panel"><div class="bsi__card"><div class="bsi__k">'+esc(kind)+'</div><div class="bsi__ph">'
+    return '<a class="bsi" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="bsi__panel">'
+      +(ph?'<img data-src '+AXIA_IMG(ph,'(max-width: 760px) 78vw, 460px')+' alt="'+esc(p.name)+'" loading="lazy">':'')
+      +'<span class="bsi__k">'+esc(kind)+'</span>'
       +(p.badge?'<span class="bsi__tag">'+esc(p.badge)+'</span>':'')
-      +(ph?'<img data-src '+AXIA_IMG(ph,'(max-width: 760px) 60vw, 360px')+' alt="'+esc(p.name)+'" loading="lazy">':'')
-      +'<div class="bsi__ov"><b>'+esc(p.name)+'</b><span>'+price+'</span></div></div></div></div>'
+      +'<div class="bsi__ov"><b>'+esc(p.name)+'</b><span>'+price+'</span></div></div>'
       +'<p class="bsi__cap"><b>'+esc(p.name)+'.</b> '+esc(desc)+'</p></a>';
   }
   { const el=$('#homeBest'); if(el){ el.innerHTML=['tennis-chain','two-row-flat-cuban-bracelet-12mm','cross-set','tennis-bracelet','iced-cuban-bracelet-5mm','square-halo-tennis-bracelet','classic-cuban-bracelet-10mm','prong-cuban-bracelet-10mm'].map(byId).map(bsItem).join('');
