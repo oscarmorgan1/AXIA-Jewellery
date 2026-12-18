@@ -28,6 +28,10 @@
   @media(max-width:760px){.shello{grid-template-columns:1fr;gap:var(--s-4)}.shello__r{text-align:left;justify-self:start}.shello__links{align-items:flex-start}}
 
   /* --- category strip --- */
+  .sintro{min-height:calc(100svh - var(--nav-h) - 52px);display:flex;flex-direction:column;justify-content:center;gap:clamp(2rem,6vh,4.5rem);padding-block:clamp(2rem,6vh,4rem)}
+  .sintro .shello{padding-block:0}
+  .sintro .catx{width:clamp(104px,12.5vw,156px)}
+  @media(max-width:760px){.sintro{min-height:calc(100svh - var(--nav-h) - 110px);justify-content:flex-end}}
   .catstrip{display:flex;gap:clamp(.75rem,2vw,1.5rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s-2) 0 var(--s-5);scrollbar-width:none}
   .catstrip::-webkit-scrollbar{display:none}
   .catx{flex:0 0 auto;width:clamp(96px,11vw,132px);scroll-snap-align:start;text-align:center}
@@ -151,7 +155,8 @@
 <div data-promo-slot="home"></div>
 
 <main class="wrapx">
-  <!-- STORE HEADER -->
+  <!-- STORE HEADER: heading + shortcuts fill the first screen -->
+  <div class="sintro">
   <section class="shello" aria-label="AXIA store">
     <h1>A piece for<br>every moment.</h1>
     <div class="shello__r">
@@ -173,6 +178,7 @@
     <a class="catx" href="collection?price=u200"><div class="catx__m"><img src="assets/img/products/tennis-bracelet-4mm/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Under A$200</span></a>
     <a class="catx catx--all" href="collection"><div class="catx__m"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>Shop all</span></a>
   </nav>
+  </div>
 
   <!-- HERO TILE -->
   <section class="tiles" aria-label="Featured">
