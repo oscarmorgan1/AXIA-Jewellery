@@ -8,8 +8,8 @@
 <meta name="description" content="AXIA design system reference.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   /* styleguide scaffolding only */
@@ -17,7 +17,7 @@
     padding:1rem var(--gutter);background:var(--obsidian);color:var(--on-dark);border-bottom:1px solid var(--line-dark)}
   .sg-sec{padding-block:clamp(var(--s-7),6vw,var(--s-9))}
   .sg-num{font-family:var(--font-sans);font-weight:600;font-size:var(--t-label);color:var(--magenta-ink)}
-  .sg-title{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);text-transform:uppercase;line-height:1.02;margin:.4rem 0 2.4rem}
+  .sg-title{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);line-height:1.02;margin:.4rem 0 2.4rem}
   .sg-grid{display:grid;gap:var(--s-4)}
   .sw{border-radius:var(--r-2);overflow:hidden;border:1px solid var(--line)}
   .sw__c{height:120px}
@@ -44,6 +44,7 @@
   .mono-note{font-size:.8rem;color:var(--ink-secondary);max-width:60ch;margin-top:1rem}
   @media(max-width:700px){.dodont{grid-template-columns:1fr}.type-row .meta{min-width:unset}}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body>
 
@@ -76,8 +77,8 @@
   <p class="sg-num">01</p><h2 class="sg-title">Logo &amp; Wordmark</h2>
   <p class="lead" style="margin-bottom:2rem">Interim serif treatment (high-contrast Didone) until your custom AXIA asset is supplied. Wordmark only, no tagline, no emblem. The interrupted <em>X</em> hints at the future custom letterform.</p>
   <div class="sg-grid grid-2">
-    <div class="panel" style="background:var(--obsidian)"><div style="height:120px;display:grid;place-items:center"><span class="wordmark wordmark--lg" style="color:var(--bone)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--on-dark-3);display:block;text-align:center;margin-top:1rem">White on Obsidian</span></div>
-    <div class="panel"><div style="height:120px;display:grid;place-items:center"><span class="wordmark wordmark--lg" style="color:var(--obsidian)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--ink-tertiary);display:block;text-align:center;margin-top:1rem">Obsidian on Bone</span></div>
+    <div class="panel" style="background:var(--obsidian)"><div style="height:120px;display:grid;place-items:center"><span class="wordmark wordmark--lg" style="color:var(--on-dark)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--on-dark-3);display:block;text-align:center;margin-top:1rem">White on Obsidian</span></div>
+    <div class="panel"><div style="height:120px;display:grid;place-items:center"><span class="wordmark wordmark--lg" style="color:var(--ink)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--ink-tertiary);display:block;text-align:center;margin-top:1rem">Obsidian on Bone</span></div>
     <div class="panel"><div style="height:80px;display:grid;place-items:center"><span class="wordmark" style="font-size:1.6rem;color:var(--black)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--ink-tertiary);display:block;text-align:center;margin-top:1rem">Mono Black</span></div>
     <div class="panel" style="background:var(--obsidian-2)"><div style="height:80px;display:grid;place-items:center"><span class="wordmark" style="font-size:1.6rem;color:var(--white)">A<span class="x">X</span>IA</span></div><span class="label" style="color:var(--on-dark-3);display:block;text-align:center;margin-top:1rem">Mono White</span></div>
   </div>
@@ -98,9 +99,9 @@
   </div>
   <p class="label" style="margin-bottom:.7rem">Usage ratio</p>
   <div class="ratio">
-    <i style="background:var(--obsidian);color:var(--bone);flex:40">Obsidian</i>
-    <i style="background:var(--bone);color:var(--obsidian);flex:30">Bone</i>
-    <i style="background:var(--titanium);color:var(--obsidian);flex:15">Titanium</i>
+    <i style="background:var(--obsidian);color:var(--on-dark);flex:40">Obsidian</i>
+    <i style="background:var(--bone);color:var(--ink);flex:30">Bone</i>
+    <i style="background:var(--titanium);color:var(--ink);flex:15">Titanium</i>
     <i class="ice-field" style="flex:10;color:var(--white)">Ice</i>
     <i style="background:var(--magenta-fill);color:var(--white);flex:5">Magenta</i>
   </div>
@@ -176,7 +177,7 @@
 </nav>
 <nav class="nav nav--dark" style="position:relative">
   <div class="nav__links"><a class="nav__link" aria-current="page">Shop</a><a class="nav__link">Chains</a><a class="nav__link">Rings</a></div>
-  <span class="wordmark wordmark--sm" style="color:var(--bone)">A<span class="x">X</span>IA</span>
+  <span class="wordmark wordmark--sm" style="color:var(--on-dark)">A<span class="x">X</span>IA</span>
   <div class="nav__right" style="color:var(--on-dark)"><span class="nav__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="nav__icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span></div>
 </nav>
 <hr class="divider container" style="max-width:var(--maxw);margin-top:var(--s-8)">
@@ -185,8 +186,8 @@
 <section class="sg-sec container">
   <p class="sg-num">09</p><h2 class="sg-title">Ice &amp; Magenta, Do / Don't</h2>
   <div class="dodont" style="margin-bottom:var(--s-5)">
-    <div class="dd"><div class="dd__body ice-field"><span class="wordmark" style="color:var(--bone);font-size:1.8rem">A<span class="x">X</span>IA</span></div><div class="dd__tag dd__tag--yes">✓ Ice as light &amp; atmosphere behind product</div></div>
-    <div class="dd"><div class="dd__body" style="background:var(--ice)"><span style="color:var(--obsidian);font-weight:600">flat ice fill</span></div><div class="dd__tag dd__tag--no">✕ Ice as a flat background / button</div></div>
+    <div class="dd"><div class="dd__body ice-field"><span class="wordmark" style="color:var(--on-dark);font-size:1.8rem">A<span class="x">X</span>IA</span></div><div class="dd__tag dd__tag--yes">✓ Ice as light &amp; atmosphere behind product</div></div>
+    <div class="dd"><div class="dd__body" style="background:var(--ice)"><span style="color:var(--ink);font-weight:600">flat ice fill</span></div><div class="dd__tag dd__tag--no">✕ Ice as a flat background / button</div></div>
   </div>
   <div class="dodont">
     <div class="dd"><div class="dd__body" style="background:var(--obsidian);--focus:var(--ice)"><button class="btn btn--cart">Add to Bag</button></div><div class="dd__tag dd__tag--yes">✓ Magenta as a single conversion moment</div></div>
@@ -206,7 +207,7 @@
 
 <footer class="on-obsidian" style="padding:var(--s-8) 0">
   <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
-    <span class="wordmark wordmark--sm" style="color:var(--bone)">A<span class="x">X</span>IA</span>
+    <span class="wordmark wordmark--sm" style="color:var(--on-dark)">A<span class="x">X</span>IA</span>
     <span class="label" style="color:var(--on-dark-3)">Worth, made visible.</span>
   </div>
 </footer>

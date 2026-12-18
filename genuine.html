@@ -6,8 +6,8 @@
 <title>One of one | AXIA</title>
 <meta name="description" content="Every AXIA piece is hand-set to order and carries its own serial number. Enter the serial from your authenticity card to see your piece's record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   /* Genuine: a dark registry stage where the authenticity card waits for its serial,
@@ -20,14 +20,14 @@
     min-height:calc(100svh - var(--chrome-h));display:flex;align-items:center;padding-block:clamp(var(--s-8),9vh,var(--s-10))}
   .gv__grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head stage" "copy stage";column-gap:clamp(var(--s-7),6vw,var(--s-10));align-items:center}
   .gv__head{grid-area:head;align-self:end}.gv__copy{grid-area:copy;align-self:start}.gv__stage{grid-area:stage}
-  .gv h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);text-transform:uppercase;line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;color:var(--on-dark)}
+  .gv h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;color:var(--on-dark)}
   .gv .lead{color:var(--on-dark-2);font-size:var(--t-body-l);line-height:1.6;max-width:38ch;margin-top:var(--s-5)}
 
   .gen-form{margin-top:var(--s-7);max-width:30rem}
   .gen-form label{display:block;font-size:var(--t-label);color:var(--on-dark-2);margin-bottom:var(--s-3)}
   .gen-field{display:flex;align-items:stretch;border-bottom:1px solid var(--field-edge-dark);transition:border-color var(--dur-2) var(--ease)}
   .gen-field:focus-within{border-color:var(--ice)}
-  .gen-field input{flex:1;min-width:0;font-family:var(--font-display);font-weight:600;font-size:var(--t-24);font-variant-numeric:tabular-nums;letter-spacing:.08em;text-transform:uppercase;
+  .gen-field input{flex:1;min-width:0;font-family:var(--font-display);font-weight:600;font-size:var(--t-24);font-variant-numeric:tabular-nums;letter-spacing:.08em;
     color:var(--on-dark);background:transparent;border:0;border-radius:0;padding:.55em 0;caret-color:var(--ice)}
   .gen-field input::placeholder{font-family:var(--font-sans);font-weight:400;font-size:var(--t-body);color:var(--on-dark-3);letter-spacing:0;text-transform:none}
   .gen-field input:focus-visible{outline:none}
@@ -53,20 +53,20 @@
   .acard__top,.acard__bot{position:relative}
   .acard__logo{display:block;height:clamp(16px,4.4vw,26px);aspect-ratio:2000 / 404;background:var(--titanium-2);
     -webkit-mask:url("assets/img/axia-logo.png?v=20260801i") left center/contain no-repeat;mask:url("assets/img/axia-logo.png?v=20260801i") left center/contain no-repeat}
-  .acard__t{display:block;margin-top:clamp(.9rem,3.2vw,1.5rem);font-family:var(--font-sans);font-weight:500;font-size:clamp(.6rem,1.6vw,.82rem);letter-spacing:.32em;text-transform:uppercase;color:var(--titanium-2)}
-  .acard__s{display:block;margin-top:.55em;font-family:var(--font-sans);font-size:clamp(.5rem,1.25vw,.66rem);letter-spacing:.32em;text-transform:uppercase;color:var(--on-dark-3)}
+  .acard__t{display:block;margin-top:clamp(.9rem,3.2vw,1.5rem);font-family:var(--font-sans);font-weight:500;font-size:clamp(.6rem,1.6vw,.82rem);letter-spacing:.32em;color:var(--on-dark-2)}
+  .acard__s{display:block;margin-top:.55em;font-family:var(--font-sans);font-size:clamp(.5rem,1.25vw,.66rem);letter-spacing:.32em;color:var(--on-dark-3)}
   .acard__bot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-4)}
   .acard__nfc{width:clamp(16px,4vw,22px);height:auto;stroke:var(--titanium-2);fill:none;stroke-width:1.6;stroke-linecap:round}
   .acard__id{display:flex;flex-direction:column;align-items:flex-end;min-width:0;text-align:right}
   .acard__sn{font-family:var(--font-sans);font-weight:500;font-size:clamp(1rem,3.4vw,1.55rem);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1;
     max-width:100%;white-space:nowrap;overflow:hidden;color:var(--on-dark)}
   .acard__sn .is-ghost{color:var(--obsidian-3);text-shadow:0 1px 0 var(--line-dark)}
-  .acard__url{margin-top:.35em;font-family:var(--font-serif);font-weight:500;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.02em;color:var(--titanium-2)}
+  .acard__url{margin-top:.35em;font-family:var(--font-serif);font-weight:500;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.02em;color:var(--on-dark-2)}
 
   /* ---- one of one ---- */
   .gw{background:var(--bone);color:var(--ink);padding-block:clamp(var(--s-9),12vh,var(--s-11))}
   .gw__head{margin-bottom:var(--s-6)}
-  .gw h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;line-height:.95;overflow-wrap:break-word;min-width:0}
+  .gw h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);line-height:.95;overflow-wrap:break-word;min-width:0}
   .gw__body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-7);color:var(--ink-secondary);line-height:1.7}
   .gw__body p{margin:0;max-width:36ch}
   .gw__body strong{color:var(--ink);font-weight:600}
@@ -107,7 +107,7 @@
   .cert__img{margin:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--bone-3);box-shadow:0 0 0 1px var(--line) inset}
   .cert__img img{width:100%;height:100%;object-fit:cover;display:block}
   .cert__kind{font-size:var(--t-label);color:var(--ink-tertiary)}
-  .cert__name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);text-transform:uppercase;line-height:.95;margin:var(--s-3) 0 0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+  .cert__name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);line-height:.95;margin:var(--s-3) 0 0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
   .cert__var{margin-top:var(--s-3);color:var(--ink-secondary);font-size:var(--t-body-s)}
   .cert__sn{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-5);margin:0 clamp(1.5rem,5vw,2.75rem);padding:var(--s-5) 0;border-block:1px solid var(--line-strong)}
   .cert__sn dt{font-size:var(--t-label);color:var(--ink-tertiary)}
@@ -119,10 +119,10 @@
   .cert__facts dt{font-size:var(--t-label);color:var(--ink-tertiary)}
   .cert__facts dd{margin:.3rem 0 0;font-size:var(--t-body);color:var(--ink);font-variant-numeric:tabular-nums}
   .cert__facts small{display:block;font-size:var(--t-caption);color:var(--ink-secondary);margin-top:.15rem}
-  .gx__none{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;line-height:.95;margin:var(--s-5) 0 var(--s-4)}
+  .gx__none{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);line-height:.95;margin:var(--s-5) 0 var(--s-4)}
   .gx__p{color:var(--on-dark-2);font-size:var(--t-body);max-width:40ch;margin:0 auto;line-height:1.6}
   .gx__acts{margin-top:var(--s-7);display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s-3)}
-  .gx .btn--primary{background:var(--bone);color:var(--obsidian);border-color:var(--bone)}
+  .gx .btn--primary{background:var(--bone);color:var(--ink);border-color:var(--on-dark)}
   .gx .btn--primary:hover{background:var(--ice);border-color:var(--ice)}
   .gx .btn--ghost{border-color:var(--line-dark-strong);color:var(--on-dark)}
   .gx .btn--ghost:hover{border-color:var(--on-dark);color:var(--on-dark)}
@@ -156,6 +156,7 @@
   }
 </style>
 
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body class="chrome-dark chrome-adaptive show-carousel">
 

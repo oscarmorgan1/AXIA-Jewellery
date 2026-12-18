@@ -8,7 +8,7 @@
 <meta name="description" content="The AXIA First Drop. Made to order. Register for early access before the public launch.">
 <meta name="theme-color" content="#111315">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
@@ -47,7 +47,7 @@
   .cbar__u i{font-style:normal;font-size:10px;color:var(--on-dark-3);margin-top:4px}
   .cbar__sep{color:var(--on-dark-3);font-weight:700;font-size:1.25rem;margin-top:0}
   .cbar__cta{flex:0 0 auto;background:var(--magenta-fill);color:var(--on-magenta);font-weight:700;
-    border-radius:var(--r-pill);padding:.6em 1.35em;font-size:var(--t-label);letter-spacing:.04em;text-transform:uppercase;
+    border-radius:var(--r-pill);padding:.6em 1.35em;font-size:var(--t-label);letter-spacing:.04em;
     transition:background var(--dur-2) var(--ease)}
   .cbar__cta:hover{background:var(--magenta-fill-press)}
   @media(max-width:560px){.cbar__brand{width:64px}.cbar__cta{padding:.5em .9em}.cbar__cd{gap:.35em}
@@ -62,7 +62,7 @@
     transform:translateX(-100%);animation:promoShine 6s ease-in-out infinite}
   @keyframes promoShine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(110%)}}
   .promo-strip__tag{position:relative;z-index:1;font-size:10px;
-    font-weight:800;color:var(--obsidian);background:var(--ice);padding:.34em .72em;border-radius:var(--r-pill);white-space:nowrap}
+    font-weight:800;color:var(--ink);background:var(--ice);padding:.34em .72em;border-radius:var(--r-pill);white-space:nowrap}
   .promo-strip__txt{position:relative;z-index:1;color:var(--on-dark);font-size:var(--t-body-s);font-weight:500}
   .promo-strip__txt em{font-style:normal;color:inherit}
   .promo-strip__cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4em;
@@ -80,7 +80,7 @@
     background:radial-gradient(42% 42% at 50% 30%,var(--ice-bloom),transparent 66%);opacity:.28;mix-blend-mode:screen;pointer-events:none}
   .hero__in{position:relative;z-index:1;max-width:20ch;margin-inline:auto}
   .hero__eye{color:var(--magenta);font-weight:700;font-size:var(--t-caption);margin-bottom:var(--s-4)}
-  .hero h1{font-family:var(--font-display);font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:var(--ls-tight);
+  .hero h1{font-family:var(--font-display);font-weight:800;line-height:1;letter-spacing:var(--ls-tight);
     font-size:clamp(3.4rem,15vw,8.5rem)}
   .hero h1 .date{display:block;color:var(--ice);font-size:clamp(1.5rem,6vw,3.2rem);margin-top:.15em;letter-spacing:.02em}
   .hero__lede{max-width:38ch;margin:var(--s-6) auto 0;color:var(--on-dark-2);font-size:var(--t-body-l);line-height:var(--lh-body)}
@@ -97,7 +97,7 @@
   /* ---------- slider ---------- */
   .drop{padding:clamp(2rem,5vw,3.5rem) 0 clamp(3rem,6vw,5rem)}
   .drop__head{text-align:center;margin-bottom:var(--s-6)}
-  .drop__head h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-32);letter-spacing:var(--ls-tight)}
+  .drop__head h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-32);letter-spacing:var(--ls-tight)}
   .drop__head p{color:var(--on-dark-2);margin-top:var(--s-2);font-size:var(--t-body-s)}
 
   .slider{position:relative;max-width:1080px;margin-inline:auto;padding-inline:var(--gutter)}
@@ -121,7 +121,7 @@
   .slide__link:hover .slide__view svg{transform:translateX(3px)}
   .slide__copy{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(1.4rem,4vw,2.6rem);text-align:left}
   .slide__eye{color:var(--magenta);font-weight:700;font-size:var(--t-label)}
-  .slide__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:var(--ls-tight);
+  .slide__name{font-family:var(--font-display);font-weight:700;line-height:1;letter-spacing:var(--ls-tight);
     font-size:clamp(1.8rem,5.2vw,3.4rem);margin:var(--s-3) 0 var(--s-4)}
   .slide__row{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
   .made{display:inline-flex;align-items:center;gap:.5em;margin-bottom:var(--s-3);
@@ -172,7 +172,7 @@
   .give__copy{text-align:left}
   @media(max-width:640px){.give__copy{text-align:center}}
   .give__eye{color:var(--magenta);font-weight:700;font-size:var(--t-label)}
-  .give h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-28);letter-spacing:var(--ls-tight);margin:var(--s-2) 0}
+  .give h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-28);letter-spacing:var(--ls-tight);margin:var(--s-2) 0}
   .give h2 em{font-style:normal}
   .give p{color:var(--on-dark-2);font-size:var(--t-body-s);line-height:var(--lh-body)}
   .give__val{display:inline-block;margin-top:var(--s-3);font-weight:600;color:var(--on-dark);border:1px solid var(--line-dark-strong);border-radius:var(--r-pill);padding:.45em 1em;font-size:var(--t-body-s)}
@@ -212,7 +212,7 @@
   .lb__made--low b{color:var(--white)}
   .lb__scarce{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-2);letter-spacing:.02em}
   .lb__scarce b{color:var(--on-dark);font-weight:700}
-  .lb__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:var(--ls-tight);
+  .lb__name{font-family:var(--font-display);font-weight:700;line-height:1.02;letter-spacing:var(--ls-tight);
     font-size:clamp(1.6rem,4vw,2.4rem);margin:var(--s-3) 0 var(--s-2)}
   .lb__price{font-size:var(--t-body-l);color:var(--on-dark);font-weight:600}
   .lb__desc{margin-top:var(--s-3);color:var(--on-dark-2);line-height:var(--lh-body);font-size:var(--t-body-s)}
@@ -243,7 +243,7 @@
   .reg{padding:clamp(2rem,5vw,3.2rem) var(--gutter) clamp(3rem,7vw,5rem);text-align:center;scroll-margin-top:calc(var(--cbar-h) + 8px)}
   .reg__in{max-width:34rem;margin-inline:auto}
   .reg__eye{display:block;font-size:var(--t-label);color:var(--ice);font-weight:700;margin-bottom:var(--s-3)}
-  .reg h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:var(--ls-tight)}
+  .reg h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:var(--ls-tight)}
   .reg p{color:var(--on-dark-2);margin:var(--s-4) auto 0;max-width:40ch;line-height:var(--lh-body)}
   .reg__benefits{list-style:none;margin:var(--s-4) auto var(--s-2);max-width:34ch;text-align:left;display:inline-block}
   .reg__benefits li{position:relative;padding-left:1.7em;color:var(--on-dark-2);font-size:var(--t-body-s);line-height:1.45;margin-bottom:.55rem}
@@ -283,7 +283,7 @@
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23B7BDC5' stroke-width='1.6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
     background-repeat:no-repeat;background-position:right 1.1em center;background-size:12px;--focus:var(--ice)}
   .fld select:invalid{color:var(--on-dark-3)}
-  .fld select option{color:var(--obsidian);background:var(--bone)}
+  .fld select option{color:var(--ink);background:var(--bone)}
   .consent{display:flex;gap:.7em;align-items:flex-start;margin-top:var(--s-3)}
   .consent input{margin-top:.15em;width:16px;height:16px;flex:0 0 auto;accent-color:var(--magenta)}
   .consent label{font-size:var(--t-label);line-height:1.5;color:var(--on-dark-3);letter-spacing:.01em}
@@ -294,9 +294,9 @@
   .done.show{display:block;animation:fade .5s var(--ease-out)}
   @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .done .tick{width:56px;height:56px;border-radius:50%;margin:0 auto var(--s-4);display:grid;place-items:center;
-    background:var(--ice);color:var(--obsidian)}
+    background:var(--ice);color:var(--ink)}
   .done .tick svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4}
-  .done h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-24)}
+  .done h3{font-family:var(--font-display);font-weight:700;font-size:var(--t-24)}
   .done p{color:var(--on-dark-2);margin-top:var(--s-2)}
 
   /* ---------- footer ---------- */
@@ -309,7 +309,7 @@
   .foot__btn{display:inline-block;margin-top:var(--s-5);border:1px solid var(--titanium);color:var(--on-dark);
     border-radius:var(--r-pill);padding:.95em 2em;font-weight:700;font-size:var(--t-body-s);letter-spacing:.03em;
     transition:background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
-  .foot__btn:hover{background:var(--bone);border-color:var(--bone);color:var(--obsidian)}
+  .foot__btn:hover{background:var(--bone);border-color:var(--on-dark);color:var(--ink)}
   .foot__note{margin-top:var(--s-3)!important;font-size:var(--t-label);color:var(--on-dark-3)}
   .foot__note a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
 
@@ -329,7 +329,7 @@
   html.js .filmhero:not(.is-in) .filmhero__in{opacity:0;transform:translateY(18px)}
   .filmhero__video{will-change:transform}
   .filmhero__eye{color:var(--magenta);font-weight:700;font-size:var(--t-caption);margin-bottom:var(--s-3)}
-  .filmhero__h{font-family:var(--font-display);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:var(--ls-tight);
+  .filmhero__h{font-family:var(--font-display);font-weight:700;line-height:1;letter-spacing:var(--ls-tight);
     font-size:clamp(1.45rem,4.2vw,2.4rem)}
   .filmhero__sub{max-width:46ch;margin-top:var(--s-4);color:var(--on-dark-2);font-size:var(--t-body-l);line-height:var(--lh-body)}
   .filmhero__cue{margin-top:var(--s-5);font-size:var(--t-label);color:var(--on-dark-3)}
@@ -338,25 +338,11 @@
   .cd-bar{width:100%;background:linear-gradient(180deg,var(--deep-15),var(--deep-07));border-bottom:1px solid var(--line-dark);text-align:center;padding:clamp(1.4rem,4vw,2.3rem) var(--gutter)}
   .cd-bar__eye{font-size:var(--t-label);color:var(--ice);font-weight:700;margin-bottom:.9rem}
   .cd-bar__grid{display:flex;justify-content:center;gap:clamp(1.4rem,7vw,4.5rem)}
-  .cd-bar__u b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,9vw,5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--bone)}
+  .cd-bar__u b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,9vw,5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--on-dark)}
   .cd-bar__u span{display:block;margin-top:8px;font-size:var(--t-label);color:var(--on-dark-2)}
-  .cd-bar__soon{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,7vw,4rem);line-height:1;color:var(--bone);letter-spacing:.02em}
+  .cd-bar__soon{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,7vw,4rem);line-height:1;color:var(--on-dark);letter-spacing:.02em}
 
   .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* ===== First-visit logo intro (matches the main site) ===== */
-  .intro{position:fixed;inset:0;z-index:4000;background:radial-gradient(135% 115% at 50% 38%,var(--deep-24) 0%,var(--deep-10) 52%,var(--deep-02) 100%);display:grid;place-items:center;overflow:hidden}
-  .intro__bloom{position:absolute;inset:0;background:radial-gradient(44% 40% at 50% 47%,color-mix(in srgb, var(--ice) 12%, transparent),color-mix(in srgb, var(--ice) 4%, transparent) 46%,transparent 74%);opacity:0;filter:blur(12px);pointer-events:none}
-  .intro__logo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
-  html.js .intro:not(.intro--in) .intro__logo{opacity:0;transform:translateY(10px) scale(.985)}
-  html:not(.js) .intro{display:none}
-  .intro__wm{width:min(420px,74vw);aspect-ratio:2000 / 404;background:var(--bone);-webkit-mask:url("assets/img/axia-logo.png") center/contain no-repeat;mask:url("assets/img/axia-logo.png") center/contain no-repeat}
-  .intro__line{width:min(260px,50vw);transform:scaleX(0);height:1px;background:linear-gradient(90deg,transparent,var(--ice),transparent)}
-  .intro--in .intro__logo{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-  .intro--in .intro__bloom{opacity:1;transition:opacity 1.6s ease}
-  .intro--in .intro__line{transform:scaleX(1);transition:transform 1s cubic-bezier(.2,.7,.2,1) .35s}
-  html.js .intro--out{opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  html.intro-lock,html.intro-lock body{overflow:clip}
-  @media(prefers-reduced-motion:reduce){.intro__logo,.intro__bloom,.intro__line{transition:none}}
 
   /* mobile: show the WHOLE landscape frame (no crop/squish) - video full-width, copy below on obsidian */
   @media(max-width:700px){
@@ -370,13 +356,10 @@
 
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body class="tone-dark">
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__bloom"></div>
-  <div class="intro__logo"><span class="intro__wm" role="img" aria-label="AXIA"></span><span class="intro__line"></span></div>
-</div>
 
 <header class="cbar cbar--logo">
   <a class="cbar__logo" href="store" aria-label="AXIA, enter the shop" title="Enter the AXIA shop"></a>
@@ -438,7 +421,7 @@
         <label for="cSms">Optional. Text me launch alerts at the number above. Reply STOP anytime; message and data rates may apply.</label>
       </div>
 
-      <button class="btn" type="submit" id="submit">Join First Access</button>
+      <button class="btn btn--primary" type="submit" id="submit">Join First Access</button>
       <p style="font-size:var(--t-label);line-height:1.5;color:var(--on-dark-3);margin-top:var(--s-4);text-align:center">By joining you agree to our <a href="terms" style="color:var(--ice)">terms</a> and <a href="privacy" style="color:var(--ice)">privacy policy</a>. We'll email you about the drop. Unsubscribe anytime.</p>
       <div class="note" id="note" aria-live="polite"></div>
       <div class="reg__micro">Free to join. No payment taken.</div>
@@ -503,7 +486,7 @@
       <p class="lb__desc" id="lbDesc"></p>
       <div class="lb__spec" id="lbSpec"></div>
       <div class="lb__scarce" id="lbScarce"></div>
-      <button class="btn lb__cta" id="lbCta" type="button">Register to get it first</button>
+      <button class="btn btn--primary lb__cta" id="lbCta" type="button">Register to get it first</button>
       <button class="lb__back" data-close type="button">← Back to the drop</button>
     </div>
   </div>
@@ -832,37 +815,13 @@ form.addEventListener('submit', function(e){
 });
 </script>
 <script type="text/axia-deferred">
-/* ===== First-visit intro + subtle hero motion ===== */
+/* ===== Subtle hero motion ===== */
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
   var film = document.querySelector('.filmhero');
   var revealHero = function(){ if(film) film.classList.add('is-in'); };
 
-  var intro = document.getElementById('intro');
-  var seen = false; try{ seen = !!sessionStorage.getItem('axia_intro'); }catch(e){}
-  if(!intro || seen){
-    if(intro) intro.remove();
-    revealHero();
-  } else {
-    var root = document.documentElement; root.classList.add('intro-lock');
-    var finish = function(){
-      intro.classList.add('intro--out');
-      root.classList.remove('intro-lock');
-      try{ sessionStorage.setItem('axia_intro','1'); }catch(e){}
-      revealHero();
-      setTimeout(function(){ if(intro && intro.parentNode) intro.remove(); }, 750);
-    };
-    if(reduce){ finish(); }
-    else {
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ intro.classList.add('intro--in'); }); });
-      var hold = setTimeout(finish, 2100);
-      var skip = function(){ clearTimeout(hold); finish(); };
-      intro.addEventListener('click', skip, {once:true});
-      addEventListener('keydown', skip, {once:true});
-      addEventListener('wheel', skip, {once:true, passive:true});
-      addEventListener('touchstart', skip, {once:true, passive:true});
-    }
-  }
+  revealHero();
 
   /* subtle parallax + fade on the hero as you scroll past it */
   var vid = document.querySelector('.filmhero__video');

@@ -7,13 +7,13 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="The Titans by AXIA. Four 18mm Cubans, made to order. The apex of the collection.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   .shop-hero{padding-block:clamp(var(--s-8),8vw,var(--s-9)) var(--s-6);text-align:center}
   .shop-hero .eyebrow{display:block;margin-bottom:var(--s-3)}
-  .shop-hero h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);text-transform:uppercase;line-height:1}
+  .shop-hero h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);line-height:1}
   .shop-hero p{max-width:52ch;margin:var(--s-5) auto 0;color:var(--ink-secondary)}
 
   /* featured Cuban banner */
@@ -24,7 +24,7 @@
   .feat__media svg{width:84%;position:relative;z-index:2}
   .feat__body{padding:clamp(2rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center}
   .feat__body .k{font-size:var(--t-label);color:var(--ice)}
-  .feat__body h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;margin:var(--s-3) 0 var(--s-4);line-height:1}
+  .feat__body h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);margin:var(--s-3) 0 var(--s-4);line-height:1}
   .feat__body p{color:var(--on-dark-2);max-width:36ch}
   .feat__body .p{font-family:var(--font-display);font-weight:700;font-size:var(--t-24);margin:var(--s-5) 0 var(--s-4)}
   .feat__body .cta{display:flex;gap:var(--s-3);flex-wrap:wrap}
@@ -33,14 +33,14 @@
   .cat{margin-bottom:clamp(var(--s-8),8vw,var(--s-9))}
   .cat__head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:var(--s-5)}
   .cat__head .eyebrow{display:block;margin-bottom:var(--s-2)}
-  .cat__head h3{font-family:var(--font-display);font-weight:700;font-size:var(--t-32);text-transform:uppercase}
+  .cat__head h3{font-family:var(--font-display);font-weight:700;font-size:var(--t-32);}
 
 
   .drop{background:var(--obsidian);color:var(--on-dark);text-align:center;position:relative;overflow:hidden;--focus:var(--ice)}
   .drop::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--magenta)}
   .drop::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:var(--magenta)}
   .drop .eyebrow{color:var(--magenta)}
-  .drop h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4vw,3rem);text-transform:uppercase;margin:var(--s-3) 0 var(--s-4)}
+  .drop h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4vw,3rem);margin:var(--s-3) 0 var(--s-4)}
   .drop .input-inline{max-width:420px;margin:var(--s-4) auto 0;border-color:var(--field-edge-dark)}
   .drop .input-inline input{color:var(--on-dark)}
   .form-note{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-3);min-height:1em}.form-note.ok{color:var(--ice)}
@@ -53,14 +53,14 @@
   .cbn-hero__media::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 44% at 50% 34%,var(--ice-bloom),transparent 60%);opacity:.7;mix-blend-mode:screen;pointer-events:none}
   .cbn-hero__media svg{width:min(760px,86%);position:relative;z-index:1;filter:drop-shadow(0 40px 55px color-mix(in srgb, var(--black) 55%, transparent))}
   .cbn-hero__copy{padding-block:var(--s-6) var(--s-8);text-align:center}
-  .cbn-hero__copy h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,7rem);text-transform:uppercase;line-height:1;margin:var(--s-3) 0 var(--s-4)}
+  .cbn-hero__copy h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,7rem);line-height:1;margin:var(--s-3) 0 var(--s-4)}
   .cbn-hero__copy .lead{margin-inline:auto;color:var(--on-dark-2)}
   .cbn-cta{display:flex;gap:var(--s-3);justify-content:center;margin-top:var(--s-5);flex-wrap:wrap}
   .cbn-widths{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
   .cbn-widths a{display:block}
   .cbn-widths .m{aspect-ratio:3/4;border-radius:var(--r-2);overflow:hidden;background:radial-gradient(120% 100% at 28% 16%,var(--deep-35),var(--deep-06));display:grid;place-items:center;box-shadow:inset 0 1px 0 var(--ice-rim)}
   .cbn-widths .m svg{width:84%}
-  .cbn-widths .w{margin-top:var(--s-3);font-family:var(--font-display);font-weight:700;font-size:var(--t-20);text-transform:uppercase}
+  .cbn-widths .w{margin-top:var(--s-3);font-family:var(--font-display);font-weight:700;font-size:var(--t-20);}
   .cbn-widths .d{font-size:var(--t-body-s);color:var(--ink-secondary)}
   @media(max-width:900px){.cbn-widths{grid-template-columns:repeat(2,1fr);gap:var(--s-4)}}
   .cbn-cons{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-3)}
@@ -73,7 +73,7 @@
   .ttn-hero{background:var(--obsidian);color:var(--on-dark);position:relative;overflow:hidden;padding-block:clamp(var(--s-9),12vw,var(--s-10));text-align:center;--focus:var(--ice)}
   .ttn-hero .glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 26%,var(--ice-bloom),transparent 60%);opacity:.55;mix-blend-mode:screen;pointer-events:none}
   .ttn-hero .in{position:relative;z-index:2;max-width:62ch;margin-inline:auto}
-  .ttn-hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,7rem);text-transform:uppercase;line-height:1;letter-spacing:-0.01em}
+  .ttn-hero h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,7rem);line-height:1;letter-spacing:-0.01em}
   .ttn-hero p{color:var(--on-dark-2);max-width:48ch;margin:var(--s-5) auto 0;font-size:var(--t-body-l)}
   .ttn-rows{display:flex;flex-direction:column;gap:clamp(3rem,7vw,7rem)}
   .ttn-row{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
@@ -82,15 +82,15 @@
   .ttn-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 30% 22%,var(--ice-bloom),transparent 62%);opacity:.7;mix-blend-mode:screen;pointer-events:none}
   .ttn-stage svg{width:92%;position:relative;z-index:2;filter:drop-shadow(0 30px 44px color-mix(in srgb, var(--black) 50%, transparent)) drop-shadow(0 0 34px var(--ice-soft))}
   .ttn-stage .ttn-photo{width:100%;height:100%;object-fit:cover;position:relative;z-index:2;display:block;transform:scale(var(--wm-crop));transform-origin:50% 0}
-  .ttn-copy h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);text-transform:uppercase;line-height:1;margin:var(--s-3) 0 var(--s-3)}
+  .ttn-copy h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);line-height:1;margin:var(--s-3) 0 var(--s-3)}
   .ttn-spec{font-size:var(--t-body-s);color:var(--ink-secondary);margin-bottom:var(--s-4)}
   .ttn-spec .num{color:var(--ink)}
   .ttn-copy p{color:var(--ink-secondary);max-width:46ch}
   /* Drop 02 locked teaser */
   .ttn-row--locked .ttn-photo{filter:grayscale(1) brightness(.48)}
   .ttn-lock{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;background:linear-gradient(180deg,color-mix(in srgb, var(--deep-02) 30%, transparent),color-mix(in srgb, var(--deep-02) 58%, transparent));pointer-events:none}
-  .ttn-lock svg{width:30px;height:30px;stroke:var(--bone);fill:none;stroke-width:1.5}
-  .ttn-lock .d{font-family:var(--font-display);font-weight:700;color:var(--bone);font-size:var(--t-24)}
+  .ttn-lock svg{width:30px;height:30px;stroke:var(--on-dark);fill:none;stroke-width:1.5}
+  .ttn-lock .d{font-family:var(--font-display);font-weight:700;color:var(--on-dark);font-size:var(--t-24)}
   .ttn-lock .s{font-size:var(--t-label);color:var(--ice)}
   .ttn-spec .lock-tag{color:var(--ice-ink);font-weight:700}
   .btn--locked{background:transparent;border:1px solid var(--magenta-ink);color:var(--magenta-ink)}
@@ -102,8 +102,8 @@
   .d2card__m img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) brightness(.5);transform:scale(var(--wm-crop));transform-origin:50% 0;transition:filter var(--dur-3) var(--ease)}
   .d2card:hover .d2card__m img{filter:grayscale(1) brightness(.62)}
   .d2lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb, var(--deep-02) 25%, transparent),color-mix(in srgb, var(--deep-02) 50%, transparent))}
-  .d2lock svg{width:22px;height:22px;stroke:var(--bone);fill:none;stroke-width:1.5}
-  .d2lock span{font-family:var(--font-display);font-weight:700;color:var(--bone);font-size:var(--t-label)}
+  .d2lock svg{width:22px;height:22px;stroke:var(--on-dark);fill:none;stroke-width:1.5}
+  .d2lock span{font-family:var(--font-display);font-weight:700;color:var(--on-dark);font-size:var(--t-label)}
   .d2card__n{margin-top:var(--s-3);font-size:var(--t-body-s);font-weight:500;color:var(--ink)}
   .d2card__s{font-size:var(--t-label);color:var(--ice-ink)}
   @media(max-width:700px){.d2grid{grid-template-columns:repeat(2,1fr)}}
@@ -127,7 +127,7 @@
   .thero__motes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85;z-index:1}
   .thero__content{position:relative;z-index:3;text-align:center;max-width:64ch;margin-inline:auto}
   .thero__eye{display:inline-block}
-  .thero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(3.4rem,13vw,9rem);line-height:1;text-transform:uppercase;letter-spacing:-0.02em;margin:.34em 0 .3em;will-change:transform}
+  .thero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(3.4rem,13vw,9rem);line-height:1;letter-spacing:-0.02em;margin:.34em 0 .3em;will-change:transform}
   .thero__word{display:inline-block;background:linear-gradient(100deg,var(--bone) 0%,var(--ice) 50%,var(--bone) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:theroSheen 7.5s ease-in-out infinite}
   .thero__word:nth-child(2){animation-delay:.5s}
   @keyframes theroSheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
@@ -157,6 +157,7 @@
     .ttn-stage svg,.ttn-stage::after{transition:none}
   }
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body class="chrome-dark chrome-adaptive">
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="axmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal-a)"/><stop offset=".4" stop-color="var(--metal-b)"/><stop offset=".78" stop-color="var(--metal-c)"/><stop offset="1" stop-color="var(--metal-d)"/></linearGradient><radialGradient id="axice" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="var(--ice)"/><stop offset="1" stop-color="#7fb4cf"/></radialGradient></defs></svg>
@@ -203,13 +204,13 @@
 
 <section class="section on-obsidian">
   <div class="container">
-    <div style="text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)"><h2 class="h3 reveal" data-d="1" style="color:var(--bone);margin-top:var(--s-3)">How a Titan is made</h2></div>
+    <div style="text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)"><h2 class="h3 reveal" data-d="1" style="color:var(--on-dark);margin-top:var(--s-3)">How a Titan is made</h2></div>
     <div class="mto">
-      <div class="reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><h4 class="h4" style="color:var(--bone)">One at a time</h4><p>Every Titan is made to order, never held in stock. Yours is built for you, from scratch, one at a time.</p></div>
-      <div class="reveal" data-d="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><h4 class="h4" style="color:var(--bone)">Confirmed with you</h4><p>We confirm length, finishing and your timeline directly before production begins. No surprises, no guesswork.</p></div>
-      <div class="reveal" data-d="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg><h4 class="h4" style="color:var(--bone)">Personalised</h4><p>The Ascendant is offered as a personalised, signature piece. Ask us about personalising any Titan.</p></div>
+      <div class="reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><h4 class="h4" style="color:var(--on-dark)">One at a time</h4><p>Every Titan is made to order, never held in stock. Yours is built for you, from scratch, one at a time.</p></div>
+      <div class="reveal" data-d="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><h4 class="h4" style="color:var(--on-dark)">Confirmed with you</h4><p>We confirm length, finishing and your timeline directly before production begins. No surprises, no guesswork.</p></div>
+      <div class="reveal" data-d="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg><h4 class="h4" style="color:var(--on-dark)">Personalised</h4><p>The Ascendant is offered as a personalised, signature piece. Ask us about personalising any Titan.</p></div>
     </div>
-    <div style="text-align:center;margin-top:clamp(2.5rem,5vw,4rem)"><a class="btn reveal" href="giveaway" style="border-color:var(--bone);color:var(--bone)">Sign up for updates</a></div>
+    <div style="text-align:center;margin-top:clamp(2.5rem,5vw,4rem)"><a class="btn reveal" href="giveaway" style="border-color:var(--on-dark);color:var(--on-dark)">Sign up for updates</a></div>
   </div>
 </section>
 </main>

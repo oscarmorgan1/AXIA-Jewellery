@@ -7,8 +7,8 @@
 <meta name="description" content="The full AXIA collection: Cuban, tennis, pendants and The Titans. 925 sterling silver, hand-set VVS D-colour moissanite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   .nav__brand{font-family:var(--font-serif);font-weight:600;font-size:1.42rem;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;text-align:center}
@@ -19,7 +19,7 @@
   .col-head{padding-block:clamp(var(--s-7),6vw,var(--s-9)) var(--s-6)}
   .crumb{display:flex;gap:.5rem;font-size:var(--t-label);color:var(--ink-tertiary);margin-bottom:var(--s-5)}
   .crumb a:hover{color:var(--ink)}.crumb .sep{opacity:.5}
-  .col-head h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);text-transform:uppercase;line-height:1;letter-spacing:-0.01em}
+  .col-head h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);line-height:1;letter-spacing:-0.01em}
   .col-head .row{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-top:var(--s-4)}
   .col-head p{max-width:46ch;color:var(--ink-secondary)}
   .col-head .count{display:none}
@@ -30,7 +30,7 @@
   .shophero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb, var(--obsidian) 45%, transparent) 0%,color-mix(in srgb, var(--obsidian) 5%, transparent) 30%,color-mix(in srgb, var(--obsidian) 40%, transparent) 60%,color-mix(in srgb, var(--obsidian) 82%, transparent) 84%,var(--obsidian) 100%),linear-gradient(90deg,color-mix(in srgb, var(--obsidian) 60%, transparent) 0%,color-mix(in srgb, var(--obsidian) 10%, transparent) 55%,transparent 78%)}
   .shophero__in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;padding:0 var(--gutter) clamp(2.2rem,5vw,3.6rem)}
   .shophero__eye{display:block;font-size:var(--t-label);color:var(--ice);font-weight:700;margin-bottom:var(--s-3)}
-  .shophero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,6rem);line-height:1;text-transform:uppercase;color:var(--bone);letter-spacing:-0.01em}
+  .shophero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,6rem);line-height:1;color:var(--on-dark);letter-spacing:-0.01em}
   .shophero__sub{margin-top:var(--s-3);max-width:46ch;color:var(--on-dark-2);font-size:var(--t-body-l)}
 
   /* category hero photo (Cuban) */
@@ -51,8 +51,8 @@
   .coming__head p{color:var(--on-dark-2);margin-top:var(--s-3)}
   .coming .card__media{filter:grayscale(1) brightness(.66);transition:filter var(--dur-3) var(--ease)}
   .coming .card:hover .card__media{filter:grayscale(1) brightness(.8)}
-  .coming .soonlock{position:absolute;top:var(--s-3);left:var(--s-3);z-index:4;display:inline-flex;align-items:center;gap:.4em;font-size:var(--t-label);font-weight:700;color:var(--bone);background:color-mix(in srgb, var(--deep-02) 60%, transparent);border:1px solid var(--line-dark-strong);padding:.4em .75em;border-radius:var(--r-pill);--focus:var(--ice)}
-  .coming .soonlock svg{width:13px;height:13px;stroke:var(--bone);fill:none;stroke-width:1.6}
+  .coming .soonlock{position:absolute;top:var(--s-3);left:var(--s-3);z-index:4;display:inline-flex;align-items:center;gap:.4em;font-size:var(--t-label);font-weight:700;color:var(--on-dark);background:color-mix(in srgb, var(--deep-02) 60%, transparent);border:1px solid var(--line-dark-strong);padding:.4em .75em;border-radius:var(--r-pill);--focus:var(--ice)}
+  .coming .soonlock svg{width:13px;height:13px;stroke:var(--on-dark);fill:none;stroke-width:1.6}
   .coming .card__soon{margin-top:var(--s-2);font-size:var(--t-body-s);font-weight:600;color:var(--ice)}
 
   /* ===== SHOP ALL: one consistent dark page (matches the Cuban page) ===== */
@@ -64,13 +64,13 @@
   body.chrome-dark .fgroup .flabel{color:var(--on-dark-3)}
   body.chrome-dark .fpill{border-color:var(--line-dark-strong);color:var(--on-dark-2)}
   body.chrome-dark .fpill:hover{border-color:var(--on-dark-2)}
-  body.chrome-dark .fpill.is-active{background:var(--bone);color:var(--obsidian);border-color:var(--bone)}
+  body.chrome-dark .fpill.is-active{background:var(--bone);color:var(--ink);border-color:var(--on-dark)}
   body.chrome-dark .filter-toggle{border-color:var(--line-dark-strong);color:var(--on-dark)}
   body.chrome-dark .filter-toggle svg{stroke:var(--on-dark)}
   body.chrome-dark .gridtoggle{border-color:var(--line-dark-strong)}
   body.chrome-dark .gridtoggle button{color:var(--on-dark-3)}
-  body.chrome-dark .gridtoggle button.is-active{background:var(--bone);color:var(--obsidian)}
-  body.chrome-dark .card{background:var(--obsidian-2)}
+  body.chrome-dark .gridtoggle button.is-active{background:var(--bone);color:var(--ink)}
+
   body.chrome-dark .card__name,body.chrome-dark .card__price{color:var(--on-dark)}
   body.chrome-dark .card__meta{color:var(--on-dark-2)}
   body.chrome-dark .empty-note{color:var(--on-dark-2)}
@@ -97,7 +97,7 @@
   @media(max-width:600px){.grid-ed{grid-template-columns:repeat(2,1fr);gap:var(--s-3)}.grid-ed .card--lg{grid-column:span 2}.grid-ed .card--sm{grid-column:span 1}.grid-ed .card--lg .card__media{aspect-ratio:16/11}}
   .featured__body{padding:clamp(2rem,4vw,3.5rem);display:flex;flex-direction:column;justify-content:center}
   .featured__body .k{font-size:var(--t-label);color:var(--ice)}
-  .featured__body h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);text-transform:uppercase;margin:var(--s-3) 0 var(--s-4)}
+  .featured__body h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);margin:var(--s-3) 0 var(--s-4)}
   .featured__body p{color:var(--on-dark-2);max-width:38ch}
   .featured__body .p{font-family:var(--font-display);font-weight:700;font-size:var(--t-24);margin:var(--s-5) 0 var(--s-4)}
   @media(max-width:860px){.featured{grid-template-columns:1fr}.featured__media{min-height:44vh;order:-1}}
@@ -110,7 +110,7 @@
   .fgroup .flabel{font-size:var(--t-label);color:var(--ink-tertiary);margin-right:.4rem}
   .fpill{font-size:var(--t-body-s);padding:.5em 1em;border:1px solid var(--line-strong);border-radius:var(--r-pill);transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease);white-space:nowrap}
   .fpill:hover{border-color:var(--ink)}
-  .fpill.is-active{background:var(--ink);color:var(--bone);border-color:var(--ink);--focus:var(--ice)}
+  .fpill.is-active{background:var(--ink);color:var(--on-dark);border-color:var(--ink);--focus:var(--ice)}
   .filter-bar .spacer{flex:1}
   .filter-bar select{font-family:var(--font-sans);font-size:var(--t-body-s);border:1px solid var(--field-edge);border-radius:var(--r-1);padding:.55em 2em .55em .9em;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
   .filter-bar .count{font-size:var(--t-label);color:var(--ink-tertiary)}
@@ -128,7 +128,7 @@
     .gridtoggle{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-pill);overflow:hidden}
     .gridtoggle button{width:36px;height:32px;display:grid;place-items:center;color:var(--ink-tertiary)}
     .gridtoggle button svg{width:16px;height:16px}
-    .gridtoggle button.is-active{background:var(--ink);color:var(--bone)}
+    .gridtoggle button.is-active{background:var(--ink);color:var(--on-dark)}
     #grid.is-1col{grid-template-columns:1fr;gap:var(--s-4)}
   }
 
@@ -153,7 +153,7 @@
   .card--apex .card__media{aspect-ratio:16/10;height:100%}
   .card--apex .card__body{display:flex;flex-direction:column;justify-content:center;padding:clamp(1.5rem,4vw,3.5rem)}
   .card--apex .card__eyebrow{font-size:var(--t-label);color:var(--ice-ink);margin-bottom:var(--s-3)}
-  .card--apex .card__name{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);text-transform:uppercase;line-height:.96}
+  .card--apex .card__name{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);line-height:.96}
   .card--apex .card__meta{margin-top:var(--s-2)}
   .card--apex .card__price{font-family:var(--font-display);font-weight:700;font-size:var(--t-24);margin-top:var(--s-4)}
   .card--apex .card__cta{margin-top:var(--s-4);font-size:var(--t-label);color:var(--ink)}
@@ -176,9 +176,10 @@
   .ci__rm{font-size:.64rem;color:var(--ink-tertiary);text-decoration:underline;text-underline-offset:3px;margin-top:.5rem}
   .drw__f{border-top:1px solid var(--line);padding:var(--s-5)}.drw__r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--s-2)}.drw__r .t{font-family:var(--font-display);font-weight:700;font-size:var(--t-24)}.drw__note{font-size:var(--t-label);color:var(--ink-secondary);margin:.4rem 0 var(--s-4)}
   .mm{position:fixed;inset:0;background:var(--bone);z-index:var(--z-menu);transform:translateX(-100%);transition:transform var(--dur-4) var(--ease-out);display:flex;flex-direction:column;padding:1rem var(--gutter)}.mm.on{transform:none}
-  .mm__h{display:flex;justify-content:space-between;align-items:center;height:var(--nav-h)}.mm a.big{font-family:var(--font-display);font-weight:700;font-size:2rem;text-transform:uppercase;padding:.4rem 0}.mm__links{margin-top:var(--s-6);display:flex;flex-direction:column;gap:.2rem}
-  .toast{position:fixed;bottom:var(--s-5);left:50%;transform:translate(-50%,200%);background:var(--obsidian);color:var(--bone);padding:1em 1.7em;font-size:var(--t-label);z-index:var(--z-toast);transition:transform var(--dur-3) var(--ease-out);display:flex;gap:.7em;align-items:center;border-radius:var(--r-1);--focus:var(--ice)}.toast svg{width:15px;height:15px;stroke:var(--ice);fill:none;stroke-width:1.6}.toast.on{transform:translate(-50%,0)}
+  .mm__h{display:flex;justify-content:space-between;align-items:center;height:var(--nav-h)}.mm a.big{font-family:var(--font-display);font-weight:700;font-size:2rem;padding:.4rem 0}.mm__links{margin-top:var(--s-6);display:flex;flex-direction:column;gap:.2rem}
+  .toast{position:fixed;bottom:var(--s-5);left:50%;transform:translate(-50%,200%);background:var(--obsidian);color:var(--on-dark);padding:1em 1.7em;font-size:var(--t-label);z-index:var(--z-toast);transition:transform var(--dur-3) var(--ease-out);display:flex;gap:.7em;align-items:center;border-radius:var(--r-1);--focus:var(--ice)}.toast svg{width:15px;height:15px;stroke:var(--ice);fill:none;stroke-width:1.6}.toast.on{transform:translate(-50%,0)}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body class="chrome-dark">
 
@@ -248,7 +249,7 @@
   <!-- coming soon: the rest of the catalogue, not yet dropped -->
   <section class="coming" id="comingSoon" hidden>
     <div class="coming__head">
-      <h2 class="h3" style="color:var(--bone);margin-top:var(--s-3)">Upcoming releases</h2>
+      <h2 class="h3" style="color:var(--on-dark);margin-top:var(--s-3)">Upcoming releases</h2>
       <p>Pieces not yet released. Sign up and you'll hear first.</p>
     </div>
     <div class="grid grid-3" id="comingGrid"></div>

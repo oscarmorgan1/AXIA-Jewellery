@@ -7,204 +7,123 @@
 <script>document.documentElement.classList.add('js')</script>
 <meta name="description" content="Shop AXIA: Cuban chains, tennis bracelets and pendants in 925 sterling silver, hand-set with VVS D-colour moissanite. Made to order, shipped worldwide.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  /* --- signature render world --- */
-  .stage{position:relative;background:radial-gradient(120% 100% at 28% 18%, var(--deep-33) 0%, var(--deep-18) 52%, var(--deep-05) 100%);overflow:hidden}
-  .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(46% 40% at 24% 20%, var(--ice-glow), transparent 62%);opacity:.75;pointer-events:none}
-  .stage::after{content:"";position:absolute;left:14%;right:14%;bottom:9%;height:44px;background:radial-gradient(closest-side,color-mix(in srgb, var(--black) 55%, transparent),transparent 76%);filter:blur(7px);pointer-events:none}
-  .stage>svg{position:relative;z-index:2}
-
-  .nav__brand{font-family:var(--font-serif);font-weight:600;font-size:1.42rem;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;text-align:center}
-  .nav__brand .x{font-style:normal;font-weight:500}
-
-  /* --- hero: a slideshow of the house pieces. Copy bottom-left, the photo right, progress dashes on the photo --- */
-  .hero{background:var(--obsidian);color:var(--on-dark);position:relative;overflow:hidden;--focus:var(--ice)}
-  .hero::before{content:"";position:absolute;top:-10%;right:-6%;width:70%;height:90%;background:radial-gradient(50% 50% at 60% 40%,var(--ice-bloom),transparent 66%);opacity:.5;mix-blend-mode:screen;pointer-events:none;z-index:0}
-  .hero__grid{display:grid;grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr);align-items:stretch;min-height:calc(100svh - var(--nav-h));position:relative;z-index:1}
-  /* the countdown strip sits under the nav: take its height off too, so the dashes and both actions land above the fold */
-  html.has-cdbar .hero__grid{min-height:calc(100svh - var(--nav-h) - 3.6rem)}
-  .hero__copy{display:grid;align-items:end;padding:var(--s-7) clamp(1.4rem,4vw,4rem) clamp(2.4rem,6vw,4.5rem) var(--gutter)}
-  /* every slide's copy shares one grid cell, so the column never jumps as the copy changes length */
-  .hero__slide{grid-area:1/1;min-width:0}
-  .hero__slide:not(.on){visibility:hidden;opacity:0;pointer-events:none}
-  .hero__slide.on>*{animation:heroCapIn var(--dur-5) var(--ease-out) both}
-  .hero__slide.on>:nth-child(2){animation-delay:80ms}
-  .hero__slide.on>:nth-child(3){animation-delay:160ms}
-  @keyframes heroCapIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .hero__title{font-family:var(--font-display);font-weight:700;font-size:clamp(3.4rem,8vw,7rem);line-height:1;text-transform:uppercase;letter-spacing:-0.01em;overflow-wrap:break-word;min-width:0}
-  .hero__sub{margin:var(--s-5) 0 var(--s-6);max-width:34ch;color:var(--on-dark-2);font-size:var(--t-body-l)}
-  .hero__cta{display:flex;gap:var(--s-3);flex-wrap:wrap}
-  .hero__stage{position:relative;overflow:hidden;isolation:isolate;padding:0}
-  .hero__stage::after{content:none}
-  .hero__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform-origin:50% 0;
-    opacity:0;transform:scale(calc(var(--wm-crop) * 1.04));transition:opacity 900ms var(--ease),transform 6s linear}
-  .hero__photo.on{opacity:1;transform:scale(var(--wm-crop))}
-  .hero__shade{position:absolute;inset:auto 0 0 0;height:34%;z-index:2;pointer-events:none;
-    background:linear-gradient(180deg,transparent,color-mix(in srgb, var(--deep-02) 70%, transparent))}
-  .hero__dashes{position:absolute;z-index:3;left:clamp(1.2rem,3vw,2.4rem);bottom:clamp(1.2rem,3vw,2.2rem);display:flex;gap:8px}
-  .hero__dash{position:relative;width:44px;height:24px;padding:10px 0;border:0;background:none;cursor:pointer;--focus:var(--bone)}
-  .hero__dash::before{content:"";display:block;height:3px;border-radius:2px;background:color-mix(in srgb, var(--bone) 34%, transparent)}
-  .hero__dash i{position:absolute;left:0;top:10px;height:3px;width:100%;border-radius:2px;background:var(--bone);transform:scaleX(0);transform-origin:0 50%}
-  .hero__dash.on i{animation:heroDash var(--hero-ms,6000ms) linear forwards}
-  .hero__dash.done i{transform:scaleX(1)}
-  .hero.paused .hero__dash.on i{animation-play-state:paused}
-  .hero__dash:focus-visible{outline:2px solid var(--bone);outline-offset:2px;transition:none}
-  @keyframes heroDash{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  /* without scripting the first slide simply stands on its own */
-  html:not(.js) .hero__dashes{display:none}
-  @media(max-width:900px){
-    .hero::before{content:none} /* the bloom sat under the photo as a smudge once the columns stack */
-    .hero__grid,html.has-cdbar .hero__grid{grid-template-columns:minmax(0,1fr);min-height:0}
-    .hero__stage{order:-1;min-height:min(42svh,520px)}
-    .hero__copy{padding:var(--s-5) var(--gutter) var(--s-7)}
-    .hero__sub{margin:var(--s-4) 0 var(--s-5)}
-  }
-  @media(prefers-reduced-motion:reduce){
-    .hero__photo{transition:opacity 200ms linear;transform:scale(var(--wm-crop))}
-    .hero__slide.on>*{animation:none}
-    .hero__dash.on i{animation:none;transform:scaleX(1)}
-  }
-
-  /* --- positioning band --- */
-  .trust{border-bottom:1px solid rgba(17,19,21,.1)}
-  .trust__in{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5);padding-block:var(--s-6)}
-  .trust b{display:block;font-weight:600;font-size:var(--t-body);color:var(--ink)}
-  .trust span{display:block;margin-top:4px;font-size:var(--t-body-s);color:var(--ink-secondary)}
-  .trust__gift{margin:0 auto;padding-bottom:var(--s-5);font-size:var(--t-body-s);color:var(--ink-secondary)}
-  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4)}
-  .cat{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-1,2px);background:var(--obsidian)}
-  .cat img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-  .cat:hover img{transform:scale(1.03)}
-  .cat::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(17,19,21,.6),transparent 45%)}
-  .cat span{position:absolute;left:var(--s-4);bottom:var(--s-4);z-index:1;font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-24,1.5rem);color:var(--bone)}
-  @media (max-width:900px){.trust__in{grid-template-columns:1fr 1fr;gap:var(--s-4)}.cats{grid-template-columns:1fr 1fr;gap:var(--s-3)}}
-  .stake{background:var(--obsidian);color:var(--on-dark);text-align:center;position:relative;overflow:hidden;--focus:var(--ice)}
-  .stake__glow{position:absolute;inset:0;background:radial-gradient(58% 72% at 50% 50%,color-mix(in srgb, var(--ice) 9%, transparent),transparent 68%);opacity:.55;pointer-events:none;transition:opacity .5s ease}
-  .stake__in{position:relative;z-index:2;max-width:26ch;margin-inline:auto}
-  .stake h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2.6rem,6.4vw,5.4rem);text-transform:uppercase;line-height:1}
-  .stake__l1,.stake__l2{display:block;will-change:transform}
-  .stake h2 em{font-style:normal}
-
-  /* --- choose your weight (Cuban widths) --- */
-  .weights{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-3)}
-  .wtile{display:block;border-radius:var(--r-2);overflow:hidden}
-  .wtile .stage{aspect-ratio:3/4;display:grid;place-items:center}
-  .wtile .stage svg{width:78%}
-  .wtile__img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(var(--wm-crop));transform-origin:50% 0}
-  .wtile__b{padding-top:var(--s-3);display:flex;justify-content:space-between;align-items:baseline}
-  .wtile__w{font-family:var(--font-display);font-weight:700;font-size:var(--t-20);text-transform:uppercase}
-  .wtile__p{font-size:var(--t-body-s);color:var(--ink-secondary)}
-  @media(max-width:900px){.weights{grid-template-columns:repeat(2,1fr);gap:var(--s-4)}}
-
-  /* --- beyond the cuban (subordinate) --- */
-  .beyond{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-4)}
-  .bcard{display:block}
-  .bcard .m{aspect-ratio:1;border-radius:var(--r-2);overflow:hidden;background:var(--bone-2);display:grid;place-items:center}
-  .bcard .m svg{width:56%}
-  .bcard .n{margin-top:var(--s-3);font-size:var(--t-body-s);font-weight:500}
-  .bcard .p{font-size:var(--t-body-s);color:var(--ink-secondary)}
-  @media(max-width:900px){.beyond{grid-template-columns:repeat(2,1fr)}}
-  /* the homepage stacks several same-colour sections: trim the doubled padding where they meet */
-  .beyond-sec{padding-top:0}
-  .titans-sec{padding-bottom:clamp(var(--s-7),6vw,var(--s-8))}
-  .craft-sec{padding-block:clamp(var(--s-7),6vw,var(--s-8))}
-  .shopall-cta{text-align:center;margin-top:clamp(2rem,4vw,3rem)}
-  .btn--shopall{font-size:1.05rem;padding:1.05em 2.4em}
-
-  /* --- magenta moment (drop list) --- */
-  .drop{background:var(--obsidian);color:var(--on-dark);position:relative;overflow:hidden;text-align:center;--focus:var(--ice)}
-  .drop__in{position:relative;z-index:2;max-width:52ch;margin-inline:auto}
-  .drop .eyebrow{color:var(--magenta)}
-  .drop h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.6vw,3.4rem);text-transform:uppercase;margin:var(--s-3) 0 var(--s-4)}
-  .drop p{color:var(--on-dark-2);margin-bottom:var(--s-5)}
-  .drop .input-inline{max-width:440px;margin:0 auto;border-color:var(--field-edge-dark)}
-  .drop .input-inline input{color:var(--on-dark)}
-  .form-note{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-3);min-height:1em}.form-note.ok{color:var(--ice)}
-
-  /* --- material --- */
-  .mat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,3vw,3rem)}
-  .mat h4{margin-bottom:var(--s-2)}.mat p{font-size:var(--t-body-s);color:var(--ink-secondary);max-width:34ch}
-  .mat__ico{width:32px;height:32px;stroke:var(--ink);fill:none;stroke-width:1.3;margin-bottom:var(--s-4)}
-  /* craft section is dark: light text + ice icons */
-  .on-obsidian .mat__ico{stroke:var(--ice)}
-  .on-obsidian .mat .h4{color:var(--bone)}
-  .on-obsidian .mat p{color:var(--on-dark-2)}
-  @media(max-width:900px){.mat-grid{grid-template-columns:1fr;gap:var(--s-6)}}
-
-
-  .shead{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:var(--s-6)}
-  .shead .eyebrow{display:block;margin-bottom:var(--s-3)}
-  /* prominent Titans CTA (bone fill on the dark apex section, ice glow on hover).
-     scoped to .on-obsidian so it beats the .on-obsidian .btn{color:on-dark} rule that was hiding the text */
-  .on-obsidian .btn--titans{background:var(--bone);color:var(--obsidian);border:1px solid var(--bone);padding:.95em 1.7em;font-weight:600;letter-spacing:.02em;border-radius:var(--r-pill);box-shadow:0 0 0 1px transparent,0 0 24px rgba(199,234,247,0);transition:box-shadow var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),background var(--dur-2) var(--ease)}
-  .on-obsidian .btn--titans:hover{background:var(--white);color:var(--obsidian);border-color:var(--bone);transform:translateY(-1px);box-shadow:0 0 0 1px var(--ice),0 0 28px var(--ice-soft)}
-  .btn--titans .arw{margin-left:.4em}
-
-  /* full-bleed lifestyle banner between sections (Adamans-style): wide media + overlaid headline & CTA.
-     the real campaign photo/video drops into .mediabreak__inner as an absolute-inset img/video behind the scrim */
-  /* full-bleed, no padding: the film meets the catalogue above and the First Access band below with no black strips */
-  .mediabreak{background:var(--obsidian)}
-  .mediabreak__inner{position:relative;display:block;overflow:hidden;text-decoration:none;aspect-ratio:5/2;min-height:360px;
-    background:radial-gradient(120% 130% at 72% 15%,var(--deep-33) 0%,var(--deep-16) 52%,var(--deep-05) 100%)}
-  .mediabreak__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;display:block}
-  .mediabreak__inner::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(90deg,color-mix(in srgb, var(--deep-02) 82%, transparent),color-mix(in srgb, var(--deep-02) 25%, transparent) 58%,transparent 82%),linear-gradient(0deg,color-mix(in srgb, var(--deep-02) 80%, transparent),transparent 55%)}
-  .mediabreak__note{position:absolute;top:var(--s-4);right:var(--s-4);z-index:3;display:inline-flex;align-items:center;gap:.5em;
-    font-size:var(--t-label);color:var(--ice);
-    background:color-mix(in srgb, var(--deep-02) 42%, transparent);border:1px solid var(--line-dark-strong);border-radius:var(--r-pill);padding:.42em .95em}
-  .mediabreak__note svg{width:14px;height:14px;stroke:var(--ice);fill:none;stroke-width:1.4}
-  .mediabreak__copy{position:absolute;z-index:2;left:clamp(1.4rem,5vw,4rem);bottom:clamp(1.4rem,5vw,3.2rem);max-width:34ch;color:var(--bone)}
-  .mediabreak__eye{font-size:var(--t-label);color:var(--ice)}
-  .mediabreak__h{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,6vw,5rem);text-transform:uppercase;line-height:.92;margin:var(--s-2) 0 var(--s-4)}
-  .mediabreak__cta{display:inline-flex;align-items:center;gap:.5em;background:var(--magenta-fill);color:var(--on-magenta);padding:.85em 1.6em;border-radius:var(--r-pill);font-size:var(--t-label);font-weight:600;transition:filter var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
-  .mediabreak__inner:hover .mediabreak__cta{filter:brightness(1.06);transform:translateY(-1px)}
-  @media(max-width:760px){.mediabreak__inner{aspect-ratio:4/3;min-height:0}}
-
-  /* footer */
-  @media(max-width:900px){.foot__top{grid-template-columns:1fr 1fr}.foot__brand{grid-column:1/-1}}
-  @media(max-width:600px){.mat-grid{grid-template-columns:1fr}}
-
-  /* ===== First-visit logo intro ===== */
-  .intro{position:fixed;inset:0;z-index:2000;background:radial-gradient(135% 115% at 50% 38%,var(--deep-24) 0%,var(--deep-10) 52%,var(--deep-02) 100%);display:grid;place-items:center;overflow:hidden}
-  .intro__bloom{position:absolute;inset:0;background:radial-gradient(44% 40% at 50% 47%,color-mix(in srgb, var(--ice) 12%, transparent),color-mix(in srgb, var(--ice) 4%, transparent) 46%,transparent 74%);opacity:0;filter:blur(12px);pointer-events:none}
-  .intro__logo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
-  html.js .intro:not(.intro--in) .intro__logo{opacity:0;transform:translateY(10px) scale(.985)}
-  html:not(.js) .intro{display:none}
-  .intro__wm{width:min(460px,78vw);aspect-ratio:2000 / 404;background:var(--bone);-webkit-mask:url("assets/img/axia-logo.png?v=20260930a") center/contain no-repeat;mask:url("assets/img/axia-logo.png?v=20260930a") center/contain no-repeat}
-  .intro__line{width:min(280px,52vw);transform:scaleX(0);height:1px;background:linear-gradient(90deg,transparent,var(--ice),transparent)}
-  .intro--in .intro__logo{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-  .intro--in .intro__bloom{opacity:1;transition:opacity 1.6s ease}
-  .intro--in .intro__line{transform:scaleX(1);transition:transform 1s cubic-bezier(.2,.7,.2,1) .35s}
-  html.js .intro--out{opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  html.intro-lock,html.intro-lock body{overflow:clip}
-  /* hero comes alive */
-  .hero::before{animation:heroBreath 12s ease-in-out infinite}
-  @keyframes heroBreath{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.66;transform:scale(1.06)}}
-  /* gentle parallax on the hero photo, scroll-linked on the compositor; no fade, so it never blinks out */
-  @supports (animation-timeline: scroll()){
-    @media (prefers-reduced-motion:no-preference) and (min-width:901px){
-      .hero__stage{animation:heroDrift linear both;animation-timeline:scroll(root);animation-range:0 900px}
-      @keyframes heroDrift{from{transform:none}to{transform:translate3d(0,140px,0)}}
-    }
-  }
-  @media (prefers-reduced-motion:reduce){.hero::before{animation:none}.intro__logo,.intro__bloom,.intro__line{transition:none}}
-  /* First Drop countdown (shown only when a launch date is set) */
+  .nav__brand{font-family:var(--font-serif);font-weight:600;font-size:1.2rem;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;text-align:center}
   [hidden]{display:none!important}
-  .storecd{background:var(--obsidian);color:var(--on-dark);border-bottom:1px solid var(--line-dark);text-align:center;padding-block:clamp(1.5rem,4vw,2.6rem);--focus:var(--ice)}
-  .storecd__eye{display:block;font-size:var(--t-label);color:var(--ice);margin-bottom:.9rem;font-weight:700}
-  .storecd__grid{display:inline-flex;gap:clamp(1rem,4vw,2.6rem)}
-  .storecd__u b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--bone)}
-  .storecd__u span{display:block;margin-top:8px;font-size:var(--t-label);color:var(--on-dark-2)}
+  .home{background:var(--white)}
+  .wrapx{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+
+  /* --- store header: big title left, a short promise and two links right --- */
+  .shello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:var(--s-6);padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,3vw,2.25rem)}
+  .shello h1{font-family:var(--font-display);font-weight:750;font-size:clamp(3.2rem,8vw,6rem);line-height:.95;letter-spacing:-0.045em;color:var(--ink)}
+  .shello__r{text-align:right;max-width:30ch;justify-self:end}
+  .shello__r p{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.18;letter-spacing:-0.025em;color:var(--ink);text-wrap:balance}
+  .shello__r p span{color:var(--ink-tertiary)}
+  .shello__links{display:flex;flex-direction:column;gap:.35rem;margin-top:var(--s-4);align-items:flex-end}
+  .shello__links a{font-size:.9375rem;color:var(--ice);font-weight:500}
+  .shello__links a:hover{text-decoration:underline;text-underline-offset:3px}
+  @media(max-width:760px){.shello{grid-template-columns:1fr;gap:var(--s-4)}.shello__r{text-align:left;justify-self:start}.shello__links{align-items:flex-start}}
+
+  /* --- category strip --- */
+  .catstrip{display:flex;gap:clamp(.75rem,2vw,1.5rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s-2) 0 var(--s-5);scrollbar-width:none}
+  .catstrip::-webkit-scrollbar{display:none}
+  .catx{flex:0 0 auto;width:clamp(96px,11vw,132px);scroll-snap-align:start;text-align:center}
+  .catx__m{aspect-ratio:1;border-radius:22px;overflow:hidden;background:var(--bone-2);transition:transform var(--dur-3) var(--ease)}
+  .catx__m img{width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .catx:hover .catx__m{transform:translateY(-3px)}
+  .catx span{display:block;margin-top:.6rem;font-size:.875rem;font-weight:600;color:var(--ink);letter-spacing:-0.01em}
+  .catx--all .catx__m{display:grid;place-items:center;background:var(--bone-2)}
+  .catx--all svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.6}
+
+  /* --- hero tiles (centred copy, two pills, the photo underneath) --- */
+  .tiles{display:grid;gap:12px}
+  .tiles--2{grid-template-columns:1fr 1fr}
+  .tile{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--bone-2);border-radius:var(--r-3);overflow:hidden;padding:clamp(2.25rem,5vw,3.5rem) clamp(1.25rem,3vw,2rem) 0}
+  .tile__eye{font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.35rem}
+  .tile__h{font-family:var(--font-display);font-weight:750;font-size:clamp(2.4rem,5.6vw,3.75rem);line-height:1.02;letter-spacing:-0.04em;color:var(--ink)}
+  .tiles--2 .tile__h{font-size:clamp(2rem,4vw,2.75rem)}
+  .tile__p{margin-top:.55rem;font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--ink);letter-spacing:-0.015em;max-width:40ch}
+  .tile__cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:1.25rem}
+  .tile__media{margin-top:clamp(1.75rem,4vw,2.75rem);width:100%;max-width:1040px;aspect-ratio:16/8;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bone-3)}
+  .tiles--2 .tile__media{aspect-ratio:4/3.4;max-width:520px}
+  .tile__media img{width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .trip{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:12px;width:100%;max-width:1080px;margin-top:clamp(1.75rem,4vw,2.75rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
+  .trip figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--bone-3)}
+  .trip figure:nth-child(2){aspect-ratio:4/5.4}
+  .trip img{width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  @media(max-width:600px){.trip{gap:8px}.trip figure{border-radius:14px}}
+  @media(max-width:820px){.tiles--2{grid-template-columns:1fr}}
+
+  /* --- section heads, two-tone like a sentence --- */
+  .hsec{padding-block:clamp(3rem,7vw,5rem) 0}
+  .hsec--grey{background:var(--bone-2);padding-block:clamp(3rem,7vw,5rem);margin-top:clamp(3rem,7vw,5rem)}
+  .hsec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:clamp(1.25rem,3vw,2rem)}
+  .hsec__head .tt{max-width:30ch}
+  .rail-nav{display:flex;gap:.6rem;flex:none}
+  .rail-nav button{width:40px;height:40px;border-radius:50%;background:var(--bone-3);display:grid;place-items:center;transition:background var(--dur-2) var(--ease),opacity var(--dur-2)}
+  .rail-nav button:hover{background:#DCDCE1}
+  .rail-nav button:disabled{opacity:.4;cursor:default}
+  .rail-nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
+  @media(max-width:760px){.rail-nav{display:none}}
+
+  /* --- card rail --- */
+  .rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,24vw,310px);gap:clamp(12px,1.5vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:6px clamp(1rem,4vw,2.5rem) 28px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{scroll-snap-align:start}
+  .rail .card__media{aspect-ratio:1/1.08}
+  /* a promo card that leads the rail */
+  .pcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r-3);overflow:hidden;background:var(--ink);color:var(--white);min-height:100%;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+  .pcard__t{padding:1.6rem 1.5rem 1.2rem}
+  .pcard__t small{display:block;font-size:.75rem;font-weight:600;letter-spacing:.04em;opacity:.7;margin-bottom:.5rem}
+  .pcard__t b{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1.12;letter-spacing:-0.03em;font-weight:700}
+  .pcard__m{flex:1;min-height:220px;position:relative}
+  .pcard__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .pcard__go{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:rgba(29,29,31,.75);display:grid;place-items:center;backdrop-filter:blur(8px)}
+  .pcard__go svg{width:16px;height:16px;stroke:var(--white);fill:none;stroke-width:2}
+
+  /* --- the AXIA difference: small white cards --- */
+  .perks{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,23vw,300px);gap:clamp(12px,1.5vw,20px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:6px clamp(1rem,4vw,2.5rem) 8px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
+  .perks::-webkit-scrollbar{display:none}
+  .perk{scroll-snap-align:start;background:var(--white);border-radius:var(--r-3);padding:1.75rem 1.6rem 1.9rem;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 18px rgba(0,0,0,.04);min-height:220px;display:flex;flex-direction:column}
+  .perk svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:auto}
+  .perk b{display:block;margin-top:2rem;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+  .perk p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.45}
+  .perk b em{font-style:normal;color:var(--warm)}
+
+  /* --- film tile --- */
+  .film{position:relative;display:block;border-radius:var(--r-3);overflow:hidden;aspect-ratio:16/7;min-height:360px;background:var(--bone-3)}
+  .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .film::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent 55%)}
+  .film__copy{position:absolute;z-index:2;left:clamp(1.4rem,4vw,3rem);bottom:clamp(1.4rem,4vw,2.6rem);color:#FFFFFF}
+  .film__copy h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-0.04em;line-height:1.02}
+  .film__copy p{margin-top:.4rem;font-size:1.0625rem;opacity:.9}
+  .film__copy .btn{margin-top:1.1rem;background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
+  @media(max-width:760px){.film{aspect-ratio:4/5;min-height:0}}
+
+  /* --- giveaway split card --- */
+  .gcard{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-3);overflow:hidden;background:var(--bone-2)}
+  .gcard__m{position:relative;min-height:340px;background:var(--bone-3)}
+  .gcard__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .gcard__t{padding:clamp(2rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+  .gcard__t .tile__eye{margin-bottom:.5rem}
+  .gcard__t h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.04em;line-height:1.04}
+  .gcard__t p{margin:.8rem 0 1.4rem;color:var(--ink-secondary);font-size:1.0625rem;max-width:40ch}
+  @media(max-width:760px){.gcard{grid-template-columns:1fr}.gcard__m{min-height:0;aspect-ratio:4/3.4}}
+
+  /* --- craft --- */
+  .craft{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .craft .perk{min-height:0}
+  @media(max-width:860px){.craft{grid-template-columns:1fr}}
+
+  .home-end{height:clamp(3rem,7vw,5rem)}
+  @media(max-width:600px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
-<body class="chrome-dark chrome-adaptive">
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__bloom"></div>
-  <div class="intro__logo"><span class="intro__wm" role="img" aria-label="AXIA"></span><span class="intro__line"></span></div>
-</div>
+<body class="chrome-light home">
 
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="axmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal-a)"/><stop offset=".4" stop-color="var(--metal-b)"/><stop offset=".78" stop-color="var(--metal-c)"/><stop offset="1" stop-color="var(--metal-d)"/></linearGradient><radialGradient id="axice" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="var(--ice)"/><stop offset="1" stop-color="#7fb4cf"/></radialGradient></defs></svg>
 
@@ -229,135 +148,130 @@
 <div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
 
-<!-- HERO: a slideshow of the house pieces (first slide stands alone without scripting) -->
 <!-- Promotion banner (Admin > Promotions) and giveaway countdown (Admin > Website > Giveaway), drawn by assets/js/promo.js -->
 <div data-promo-slot="home"></div>
 
-<section class="hero" id="hero" aria-roledescription="carousel" aria-label="AXIA pieces">
-  <h1 class="sr-only">AXIA: moissanite jewellery in 925 sterling silver</h1>
-  <div class="hero__grid">
-    <div class="hero__copy reveal" data-d="1" aria-live="off">
-      <div class="hero__slide on" id="hs-cuban" role="group" aria-roledescription="slide" aria-label="1 of 4: The Cuban">
-        <h2 class="hero__title">The<br>Cuban</h2>
-        <p class="hero__sub">The foundation of AXIA. Hand-set VVS moissanite in 925 sterling silver.</p>
-        <div class="hero__cta">
-          <a href="cuban" class="btn btn--cart">Shop the Cuban</a>
-          <a href="giveaway" class="btn">Win the Micro Pavé</a>
-        </div>
-      </div>
-      <div class="hero__slide" id="hs-titans" role="group" aria-roledescription="slide" aria-label="2 of 4: The Titans" aria-hidden="true" inert>
-        <h2 class="hero__title">The<br>Titans</h2>
-        <p class="hero__sub">Four 18mm Cubans, each built for one person. Coming soon.</p>
-        <div class="hero__cta">
-          <a href="titans" class="btn btn--cart">See the Titans</a>
-          <a href="giveaway" class="btn">Win the Micro Pavé</a>
-        </div>
-      </div>
-      <div class="hero__slide" id="hs-tennis" role="group" aria-roledescription="slide" aria-label="3 of 4: The Tennis" aria-hidden="true" inert>
-        <h2 class="hero__title">The<br>Tennis</h2>
-        <p class="hero__sub">One unbroken line of moissanite, from 2mm to 5mm.</p>
-        <div class="hero__cta">
-          <a href="collection?cat=Tennis" class="btn btn--cart">Shop tennis</a>
-          <a href="giveaway" class="btn">Win the Micro Pavé</a>
-        </div>
-      </div>
-      <div class="hero__slide" id="hs-cross" role="group" aria-roledescription="slide" aria-label="4 of 4: The Cross" aria-hidden="true" inert>
-        <h2 class="hero__title">The<br>Cross</h2>
-        <p class="hero__sub">Multicolour moissanite, hand-set around a sterling silver cross.</p>
-        <div class="hero__cta">
-          <a href="product?id=cross-set" class="btn btn--cart">Shop the Cross</a>
-          <a href="giveaway" class="btn">Win the Micro Pavé</a>
-        </div>
+<main class="wrapx">
+  <!-- STORE HEADER -->
+  <section class="shello" aria-label="AXIA store">
+    <h1>Store</h1>
+    <div class="shello__r">
+      <p>Moissanite, hand-set in sterling silver. <span>Made to order for you.</span></p>
+      <div class="shello__links">
+        <a href="support">Talk to AXIA support &#8599;</a>
+        <a href="genuine">Check a piece is genuine &#8599;</a>
       </div>
     </div>
-    <div class="hero__stage stage reveal" data-d="1">
-      <img class="hero__photo on" src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/2.jpg?v=20260930a" srcset="assets/img/products/two-row-flat-cuban-chain-12mm/silver/2-600.webp 600w, assets/img/products/two-row-flat-cuban-chain-12mm/silver/2-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="The Iced Cuban Chain, hand-set moissanite" style="object-position:50% 45%" fetchpriority="high">
-      <img class="hero__photo" src="assets/img/products/the-titan/1.jpg?v=20260930a" srcset="assets/img/products/the-titan/1-600.webp 600w, assets/img/products/the-titan/1-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="The Titan, an 18mm Cuban chain, worn" style="object-position:50% 30%" loading="lazy" decoding="async">
-      <img class="hero__photo" src="assets/img/products/tennis-chain-4mm/1.jpg?v=20260930a" srcset="assets/img/products/tennis-chain-4mm/1-600.webp 600w, assets/img/products/tennis-chain-4mm/1-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="The Classic Tennis Chain, worn" style="object-position:50% 35%" loading="lazy" decoding="async">
-      <img class="hero__photo" src="assets/img/products/cross-set/1.jpg?v=20260930a" srcset="assets/img/products/cross-set/1-600.webp 600w, assets/img/products/cross-set/1-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 60vw" alt="The Cross Set, worn" style="object-position:50% 30%" loading="lazy" decoding="async">
-      <div class="hero__shade"></div>
-      <div class="hero__dashes">
-        <button type="button" class="hero__dash on" aria-controls="hs-cuban" aria-label="Show The Cuban" aria-current="true"><i></i></button>
-        <button type="button" class="hero__dash" aria-controls="hs-titans" aria-label="Show The Titans"><i></i></button>
-        <button type="button" class="hero__dash" aria-controls="hs-tennis" aria-label="Show The Tennis"><i></i></button>
-        <button type="button" class="hero__dash" aria-controls="hs-cross" aria-label="Show The Cross"><i></i></button>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<!-- POSITIONING -->
+  <!-- CATEGORY STRIP -->
+  <nav class="catstrip" aria-label="Shop by category">
+    <a class="catx" href="cuban"><div class="catx__m"><img src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/2-600.webp" alt="" loading="lazy" decoding="async"></div><span>The Cuban</span></a>
+    <a class="catx" href="collection?cat=tennis"><div class="catx__m"><img src="assets/img/products/tennis-chain-4mm/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Tennis</span></a>
+    <a class="catx" href="collection?cat=pendants"><div class="catx__m"><img src="assets/img/products/cross-set/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Pendants</span></a>
+    <a class="catx" href="collection?cat=sets"><div class="catx__m"><img src="assets/img/products/floral-bracelet-15mm/silver-blue/2-600.webp" alt="" loading="lazy" decoding="async"></div><span>Sets</span></a>
+    <a class="catx" href="titans"><div class="catx__m"><img src="assets/img/products/the-titan/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>The Titans</span></a>
+    <a class="catx" href="collection?price=u200"><div class="catx__m"><img src="assets/img/products/tennis-bracelet-4mm/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Under A$200</span></a>
+    <a class="catx" href="genuine"><div class="catx__m"><img src="assets/img/diamond-tester-600.webp" alt="" loading="lazy" decoding="async"></div><span>Authenticity</span></a>
+    <a class="catx catx--all" href="collection"><div class="catx__m"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>Shop all</span></a>
+  </nav>
+
+  <!-- HERO TILE -->
+  <section class="tiles" aria-label="Featured">
+    <article class="tile tile--hero">
+      <span class="tile__eye">Free hand engraving on every clasp</span>
+      <h2 class="tile__h">The Cuban.</h2>
+      <p class="tile__p">The foundation of AXIA. VVS moissanite, hand-set in 925 sterling silver.</p>
+      <div class="tile__cta"><a class="btn btn--primary" href="cuban">Shop the Cuban</a><a class="btn" href="about">Learn more</a></div>
+      <div class="trip"><figure><img src="assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp" srcset="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp 600w, assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Micro Pavé Cuban chain, worn" style="object-position:50% 25%"></figure><figure><img src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-1200.webp" srcset="assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-600.webp 600w, assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Iced Cuban Chain, hand-set moissanite" style="object-position:50% 40%" fetchpriority="high"></figure><figure><img src="assets/img/products/classic-cuban-bracelet-10mm/silver/1-1200.webp" srcset="assets/img/products/classic-cuban-bracelet-10mm/silver/1-600.webp 600w, assets/img/products/classic-cuban-bracelet-10mm/silver/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Iced Cuban Bracelet, worn" style="object-position:50% 40%"></figure></div>
+    </article>
+  </section>
+  <div class="tiles tiles--2" style="margin-top:12px">
+    <article class="tile">
+      <h2 class="tile__h">Tennis.</h2>
+      <p class="tile__p">One unbroken line of moissanite, from 2mm to 5mm.</p>
+      <div class="tile__cta"><a class="btn btn--primary btn--sm" href="collection?cat=tennis">Shop tennis</a><a class="btn btn--sm" href="product?id=tennis-chain">See the chain</a></div>
+      <div class="tile__media"><img src="assets/img/products/tennis-chain-4mm/1-1200.webp" srcset="assets/img/products/tennis-chain-4mm/1-600.webp 600w, assets/img/products/tennis-chain-4mm/1-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 520px" alt="The Classic Tennis Chain, worn" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+    </article>
+    <article class="tile">
+      <span class="tile__eye">Coming soon</span>
+      <h2 class="tile__h">The Titans.</h2>
+      <p class="tile__p">Four 18mm Cubans, each built for one person.</p>
+      <div class="tile__cta"><a class="btn btn--primary btn--sm" href="titans">Meet the Titans</a><a class="btn btn--sm" href="giveaway">Win the Micro Pavé</a></div>
+      <div class="tile__media"><img src="assets/img/products/the-titan/1-1200.webp" srcset="assets/img/products/the-titan/1-600.webp 600w, assets/img/products/the-titan/1-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 520px" alt="The Titan, an 18mm Cuban chain, worn" loading="lazy" decoding="async" style="object-position:50% 25%"></div>
+    </article>
+  </div>
+</main>
+
 <div data-giveaway-slot data-giveaway-link="giveaway"></div>
 
-<section class="trust" aria-label="Why AXIA">
-  <div class="container trust__in">
-    <div><b>Free AU shipping</b><span>Standard shipping on every order</span></div>
-    <div><b>Made to order</b><span>Hand-set and delivered in 20&ndash;30 business days</span></div>
-    <div><b>Lifetime warranty</b><span>On manufacturing defects</span></div>
-    <div><b>GRA certified</b><span>VVS D-colour moissanite in 925 silver</span></div>
-  </div>
-  <p class="container trust__gift">A complimentary tennis bracelet with orders over A$999.</p>
-</section>
-
-<!-- CORE SPOTLIGHT -->
-<section class="section--tight container">
-  <div class="shead reveal"><div><h2 class="h3">Bestsellers</h2></div><a class="link-u" href="collection">Shop all</a></div>
-  <div class="grid grid-3" id="homeSpotlight"></div>
-</section>
-
-<!-- SHOP BY CATEGORY -->
-<section class="section--tight container">
-  <div class="shead reveal"><div><h2 class="h3">Shop by category</h2></div><a class="link-u" href="collection?price=u200">Shop under A$200</a></div>
-  <div class="cats">
-    <a class="cat reveal" href="cuban"><img src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/2-600.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"><span>The Cuban</span></a>
-    <a class="cat reveal" href="collection?cat=tennis"><img src="assets/img/products/tennis-chain-4mm/1-600.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 35%"><span>Tennis</span></a>
-    <a class="cat reveal" href="collection?cat=pendants"><img src="assets/img/products/cross-set/1-600.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span>Pendants</span></a>
-    <a class="cat reveal" href="titans"><img src="assets/img/products/the-titan/1-600.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"><span>The Titans</span></a>
-  </div>
-  <div class="shopall-cta reveal" data-d="1">
-    <a class="btn btn--cart btn--shopall" href="collection">See the full catalogue</a>
-  </div>
-</section>
-
-<!-- BIG MEDIA BREAK (full-bleed lifestyle banner between sections; the real film/photo drops into the background) -->
-<section class="mediabreak reveal" data-band-dark aria-label="Shop AXIA">
-  <a class="mediabreak__inner" href="collection">
-    <video class="mediabreak__video" data-media="store" data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
-    <div class="mediabreak__copy">
-      <span class="mediabreak__eye">Out now</span>
-      <h2 class="mediabreak__h">Made for motion</h2>
-      <span class="mediabreak__cta">Shop the collection</span>
+<!-- BESTSELLERS RAIL -->
+<section class="hsec" aria-labelledby="bsH">
+  <div class="wrapx">
+    <div class="hsec__head">
+      <h2 class="tt" id="bsH">Bestsellers. <span>Hand-set and made to order.</span></h2>
+      <div class="rail-nav" data-rail="homeSpotlight"><button type="button" data-dir="-1" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
-  </a>
+    <div class="rail" id="homeSpotlight"></div>
+  </div>
 </section>
 
-<!-- GIVEAWAY -->
-<section class="section drop tone-dark">
-  <div class="drop__in container">
-    <h2 class="reveal" data-d="1">Win the 15mm Micro Pavé</h2>
-    <p class="reveal" data-d="1">Sign up free and follow AXIA on Instagram to go in the draw for a 15mm Micro Pavé Cuban chain.</p>
-    <div class="reveal" data-d="2" style="margin-top:var(--s-5)"><a class="btn btn--cart" href="giveaway">Enter the giveaway</a></div>
+<!-- THE AXIA DIFFERENCE -->
+<section class="hsec hsec--grey" aria-labelledby="whyH">
+  <div class="wrapx">
+    <div class="hsec__head"><h2 class="tt" id="whyH">The AXIA difference. <span>Even more reasons to buy here.</span></h2></div>
+    <div class="perks">
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b><em>Free</em> AU shipping.</b><p>Standard shipping on every order.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5Z"/><path d="M4 8h16"/></svg><b>Made to order.</b><p>Hand-set and delivered in 20&ndash;30 business days.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Lifetime warranty.</b><p>On manufacturing defects, for as long as you own it.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg><b>GRA certified.</b><p>VVS D-colour moissanite in 925 sterling silver.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1.5S12 8 12 8Zm0 0c2-4 6-4 6-1.5S12 8 12 8Z"/></svg><b>A gift, on us.</b><p>A complimentary tennis bracelet with orders over A$999.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20h16M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6v-3Z"/></svg><b><em>Free</em> engraving.</b><p>Every Cuban clasp is engraved by hand.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILM -->
+<section class="hsec" aria-label="Shop AXIA">
+  <div class="wrapx">
+    <a class="film" href="collection">
+      <video data-media="store" data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
+      <div class="film__copy"><h2>Made for motion.</h2><p>Every piece, filmed as it moves.</p><span class="btn btn--sm">Shop the collection</span></div>
+    </a>
   </div>
 </section>
 
 <!-- THE TITANS -->
-<section class="section on-obsidian titans-sec">
-  <div class="container">
-    <div class="shead reveal"><div><h2 class="h2" style="color:var(--bone)">The Titans</h2></div><a class="btn btn--titans" href="titans">Meet The Titans</a></div>
-    <p class="lead reveal" style="max-width:52ch;color:var(--on-dark-2);margin-bottom:var(--s-6)">Four 18mm Cubans, the highest expression of AXIA.</p>
+<section class="hsec" aria-labelledby="ttH">
+  <div class="wrapx">
+    <div class="hsec__head"><h2 class="tt" id="ttH">The Titans. <span>Four 18mm Cubans, the highest expression of AXIA.</span></h2><a class="link-u" href="titans">Meet the Titans &rsaquo;</a></div>
     <div class="grid grid-4" id="homeTitans"></div>
   </div>
 </section>
 
+<!-- GIVEAWAY -->
+<section class="hsec" aria-label="Giveaway">
+  <div class="wrapx">
+    <div class="gcard">
+      <div class="gcard__m"><img src="assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp" srcset="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp 600w, assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" alt="The 15mm Micro Pavé Cuban chain, worn" loading="lazy" decoding="async" style="object-position:50% 25%"></div>
+      <div class="gcard__t">
+        <span class="tile__eye">The AXIA Giveaway</span>
+        <h2>Win the 15mm Micro Pavé.</h2>
+        <p>Sign up free and follow AXIA on Instagram to go in the draw for a 15mm Micro Pavé Cuban chain.</p>
+        <a class="btn btn--primary" href="giveaway">Enter the giveaway</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CRAFT -->
-<section class="section on-obsidian craft-sec" id="craft" data-band-dark>
-  <div class="container">
-    <div class="shead reveal"><div><h2 class="h3" style="color:var(--bone)">Made to be looked at closely</h2></div></div>
-    <p class="reveal" style="max-width:none;text-wrap:balance;color:var(--on-dark-2);margin:calc(-1*var(--s-3)) 0 var(--s-6);font-size:var(--t-body-l)">Built for long-term wear with proper care. Made to be worn, not replaced.</p>
-    <div class="mat-grid">
-      <div class="mat reveal"><svg aria-hidden="true" class="mat__ico" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M6 6l12 12M18 6 6 18"/></svg><h4 class="h4">925 sterling silver</h4><p>Solid sterling silver, white-gold plated for a bright, lasting finish. Exact spec on every tag.</p></div>
-      <div class="mat reveal" data-d="1"><svg aria-hidden="true" class="mat__ico" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5Z"/><path d="M4 8h16"/></svg><h4 class="h4">VVS D-colour moissanite</h4><p>Hand-set and graded for cut and clarity, and it passes a diamond tester. We tell you exactly what it is, never a diamond game.</p></div>
-      <div class="mat reveal" data-d="2"><svg aria-hidden="true" class="mat__ico" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><h4 class="h4">Australian support</h4><p>Local support and made-to-order care for major pieces. Warranty and returns detailed at checkout.</p></div>
+<section class="hsec hsec--grey" id="craft" aria-labelledby="craftH">
+  <div class="wrapx">
+    <div class="hsec__head"><h2 class="tt" id="craftH">Made to be looked at closely. <span>Built to be worn, not replaced.</span></h2></div>
+    <div class="craft">
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M6 6l12 12M18 6 6 18"/></svg><b>925 sterling silver.</b><p>Solid sterling silver, white-gold plated for a bright, lasting finish. Exact spec on every tag.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5Z"/><path d="M4 8h16"/></svg><b>VVS D-colour moissanite.</b><p>Hand-set and graded for cut and clarity, and it passes a diamond tester. We tell you exactly what it is, never a diamond game.</p></div>
+      <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Australian support.</b><p>Local support and made-to-order care for major pieces. Warranty and returns detailed at checkout.</p></div>
     </div>
   </div>
 </section>
@@ -398,42 +312,6 @@
 </div>
 <div class="toast" id="toast"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m5 13 4 4 10-11"/></svg><span id="tmsg"></span></div>
 
-<script>
-/* ===== Hero slideshow: each dash fills over SLIDE_MS, then the next piece crossfades in.
-   Hovering the copy or focusing inside pauses it; with reduced motion it only moves when a dash is pressed. ===== */
-(function(){
-  var hero=document.getElementById('hero'); if(!hero) return;
-  var slides=[].slice.call(hero.querySelectorAll('.hero__slide'));
-  var photos=[].slice.call(hero.querySelectorAll('.hero__photo'));
-  var dashes=[].slice.call(hero.querySelectorAll('.hero__dash'));
-  var copy=hero.querySelector('.hero__copy');
-  var n=slides.length; if(n<2) return;
-  var SLIDE_MS=6000, at=0;
-  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  hero.style.setProperty('--hero-ms',SLIDE_MS+'ms');
-
-  function show(i){
-    at=(i+n)%n;
-    slides.forEach(function(el,k){ var on=k===at; el.classList.toggle('on',on);
-      if(on){ el.removeAttribute('aria-hidden'); el.inert=false; } else { el.setAttribute('aria-hidden','true'); el.inert=true; } });
-    photos.forEach(function(el,k){ el.classList.toggle('on',k===at); });
-    dashes.forEach(function(el,k){
-      el.classList.remove('on'); el.classList.toggle('done',k<at);
-      if(k===at){ el.setAttribute('aria-current','true'); void el.offsetWidth; el.classList.add('on'); }
-      else el.removeAttribute('aria-current');
-    });
-  }
-  // the dash's fill animation is the clock, so pausing it (hover, focus, hidden tab) pauses the slideshow too
-  dashes.forEach(function(d,k){
-    d.addEventListener('click',function(){ copy.setAttribute('aria-live','polite'); show(k); });
-    d.querySelector('i').addEventListener('animationend',function(){ if(k===at && !still) show(at+1); });
-  });
-  var pause=function(){ hero.classList.add('paused'); }, play=function(){ hero.classList.remove('paused'); };
-  copy.addEventListener('mouseenter',pause); copy.addEventListener('mouseleave',play);
-  hero.addEventListener('focusin',pause);
-  hero.addEventListener('focusout',function(e){ if(!hero.contains(e.relatedTarget)) play(); });
-})();
-</script>
 <script src="assets/js/catalogue.js?v=20261126b"></script>
 <script type="text/axia-deferred" src="assets/js/axia.js?v=20261126b"></script>
 <script type="text/axia-deferred">
@@ -454,7 +332,14 @@
     return '<a class="card" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="card__media">'+bdg+media+'<span class="card__edge"></span></div><div class="card__body"><div class="card__name">'+p.name+'</div><div class="card__meta">'+meta+'</div><div class="card__price num'+(deal?' card__price--deal':'')+'">'+price+'</div></div></a>';
   }
   const fill=(sel,list)=>{const el=$(sel); if(el) el.innerHTML=list.map(card).join('');};
+  const lead='<a class="pcard" href="collection?cat=sets"><div class="pcard__t"><small>MATCHING SETS</small><b>Better together.</b></div><div class="pcard__m"><img src="assets/img/products/cross-set/1-600.webp" alt="" loading="lazy"><span class="pcard__go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></span></div></a>';
   fill('#homeSpotlight',['tennis-chain','two-row-flat-cuban-bracelet-12mm','square-halo-tennis-bracelet','tennis-bracelet','iced-cuban-bracelet-5mm','classic-cuban-bracelet-10mm','cross-set','prong-cuban-bracelet-10mm','floral-bracelet-15mm'].map(byId));
+  { const r=$('#homeSpotlight'); if(r) r.insertAdjacentHTML('afterbegin',lead); }
+  $$('.rail-nav').forEach(nav=>{ const rail=document.getElementById(nav.dataset.rail); if(!rail) return;
+    const [prev,next]=$$('button',nav);
+    const upd=()=>{ prev.disabled=rail.scrollLeft<4; next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-4; };
+    $$('button',nav).forEach(b=>b.addEventListener('click',()=>rail.scrollBy({left:(+b.dataset.dir)*rail.clientWidth*.8,behavior:'smooth'})));
+    rail.addEventListener('scroll',upd,{passive:true}); upd(); });
   fill('#homeTitans',P.filter(p=>p.coll.includes('titans')));
   // render injected arts
   $$('[data-cg="tennis"]').forEach(x=>window.AXIA_art.tennis(x));
@@ -462,53 +347,6 @@
   $$('[data-cg="cubanBracelet"]').forEach(x=>window.AXIA_art.drape(x,{yTop:210,yBot:445,w:50,h:38,n:24,iced:true}));
   $$('[data-cg="cuban"]').forEach(x=>window.AXIA_art.drape(x,{yTop:210,yBot:445,w:70,h:54,n:18,iced:true}));
   $$('.card,.wtile').forEach(c=>c.classList.add('reveal','in'));
-})();
-</script>
-<script type="text/axia-deferred">
-/* ===== First-visit intro + scroll-alive hero ===== */
-(function(){
-  const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-
-  // first-visit logo intro (once per browser session; skippable)
-  const intro=document.getElementById('intro');
-  if(intro){
-    let seen=false; try{ seen=!!sessionStorage.getItem('axia_intro'); }catch(e){}
-    if(seen){ intro.remove(); }
-    else{
-      const root=document.documentElement; root.classList.add('intro-lock');
-      const finish=()=>{ intro.classList.add('intro--out'); root.classList.remove('intro-lock'); try{sessionStorage.setItem('axia_intro','1');}catch(e){} setTimeout(()=>intro.remove(),750); };
-      if(reduce){ finish(); }
-      else{
-        requestAnimationFrame(()=>requestAnimationFrame(()=>intro.classList.add('intro--in')));
-        const hold=setTimeout(finish,2200);
-        const skip=()=>{ clearTimeout(hold); finish(); };
-        intro.addEventListener('click',skip,{once:true});
-        addEventListener('keydown',skip,{once:true});
-        addEventListener('wheel',skip,{once:true,passive:true});
-        addEventListener('touchstart',skip,{once:true,passive:true});
-      }
-    }
-  }
-
-  // Hero parallax lives in CSS (animation-timeline: scroll()), which runs on the compositor.
-  // The old scroll-listener version faded the image to 0 past 720px and lagged behind fast
-  // (momentum) scrolls, so the photo blinked out when scrolling back up to the top.
-
-  // "Made for people with motion", kinetic type: the two lines drift apart + a soft glow blooms as it passes
-  const stake=document.querySelector('#stake'), l1=document.querySelector('.stake__l1'), l2=document.querySelector('.stake__l2'), sglow=document.querySelector('#stakeGlow');
-  if(stake && l1 && l2 && !reduce){
-    let tk=false;
-    const onStake=()=>{ if(tk) return; tk=true; requestAnimationFrame(()=>{
-      const r=stake.getBoundingClientRect(), vh=window.innerHeight||1;
-      // -1 (entering from below) → 0 (centred) → 1 (leaving up)
-      const prog=Math.max(-1,Math.min(1, ((vh/2)-(r.top+r.height/2)) / (vh/2+r.height/2) ));
-      const amt=prog*(window.innerWidth<700?16:46);
-      l1.style.transform='translate3d('+(-amt).toFixed(1)+'px,0,0)';
-      l2.style.transform='translate3d('+(amt).toFixed(1)+'px,0,0)';
-      if(sglow) sglow.style.opacity=(0.18+0.5*(1-Math.abs(prog))).toFixed(3);
-      tk=false; }); };
-    addEventListener('scroll',onStake,{passive:true}); onStake();
-  }
 })();
 </script>
 </body>
