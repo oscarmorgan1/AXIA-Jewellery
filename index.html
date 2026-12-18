@@ -122,6 +122,7 @@
   .rl__dots i{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.18);transition:width .3s,background .3s}
   .rl__dots i.on{width:20px;background:var(--ink)}
   @media(max-width:700px){.rl{--tw:64vw}}
+  .rl--jump .rl__track,.rl--jump .rli{transition:none!important}
   @media(prefers-reduced-motion:reduce){.rl__track,.rli{transition:none}}
   /* --- the Cuban: a pinned panel that grows to fill the screen, swaps its copy, then settles back --- */
   .cx{position:relative;height:300svh;margin-top:clamp(3.5rem,8vw,6rem)}
@@ -278,7 +279,7 @@
 
   <!-- REELS: Instagram-style video carousel, each clip linked to its piece -->
   <section class="hsec reels" aria-labelledby="reelsH">
-    <div class="wrapx hsec__head"><h2 class="tt" id="reelsH">On the wrist. <span>As seen on our Instagram.</span></h2></div>
+    <div class="wrapx hsec__head"><h2 class="tt" id="reelsH">On the wrist. <span>As seen on our Instagram.</span></h2><a class="link-u" href="https://www.instagram.com/axia.jewellery/" target="_blank" rel="noopener">Follow @axia.jewellery &rsaquo;</a></div>
     <div class="rl" id="reels" tabindex="0" aria-roledescription="carousel"><div class="rl__track"></div></div>
     <div class="rl__nav"><button type="button" data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rl__dots" aria-hidden="true"></span><button type="button" data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </section>
@@ -412,20 +413,25 @@
       const track=root.querySelector('.rl__track'), dots=$('.rl__dots'), [prev,next]=$$('.rl__nav button');
       const thumb=p=>(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||'';
       const MUTE='<svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
-      track.innerHTML=R.map((r,i)=>{ const p=r.p, price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
-        return '<div class="rli" data-i="'+i+'"><div class="rli__v"><video muted loop playsinline preload="metadata" src="'+r.v+'#t=0.5" aria-label="'+esc(p.name)+' on the wrist"></video>'
+      const N=R.length, L=[...R,...R,...R];
+      track.innerHTML=L.map((r,i)=>{ const p=r.p, price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+        return '<div class="rli" data-i="'+i+'"'+((i<N||i>=2*N)?' aria-hidden="true"':'')+'><div class="rli__v"><video muted loop playsinline preload="metadata" src="'+r.v+'#t=0.5" aria-label="'+esc(p.name)+' on the wrist"></video>'
           +'<button class="rli__mute" type="button" aria-pressed="false" aria-label="Turn sound on">'+MUTE+'</button></div>'
           +'<a class="rli__p" href="'+(p.linkTo||'product?id='+p.id)+'"><img src="'+thumb(p)+'" alt="" loading="lazy"><div><b>'+esc(p.name)+'</b><span>'+price+'</span></div><i aria-hidden="true">›</i></a></div>'; }).join('');
       dots.innerHTML=R.map(()=>'<i></i>').join('');
       const items=$$('.rli',track), vids=items.map(x=>x.querySelector('video'));
-      let cur=Math.min(1,R.length-1), sound=false, seen=false;
-      const go=i=>{ cur=Math.max(0,Math.min(R.length-1,i));
+      let cur=N, sound=false, seen=false;
+      const go=i=>{ cur=Math.max(0,Math.min(L.length-1,i));
         const it=items[cur]; track.style.setProperty('--x',(root.clientWidth/2-(it.offsetLeft+it.offsetWidth/2))+'px');
-        items.forEach((x,k)=>x.classList.toggle('is-on',k===cur)); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===cur));
-        prev.disabled=cur===0; next.disabled=cur===R.length-1;
+        items.forEach((x,k)=>x.classList.toggle('is-on',k===cur)); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===cur%N));
         vids.forEach((v,k)=>{ if(k===cur&&seen){ v.muted=!sound; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else { v.pause(); v.muted=true; } });
         items.forEach((x,k)=>{ const b=x.querySelector('.rli__mute'); b.setAttribute('aria-pressed',String(k===cur&&sound)); b.setAttribute('aria-label',(k===cur&&sound)?'Mute':'Turn sound on'); });
       };
+      // infinite: three copies; once the move settles in an outer copy, jump silently to the same clip in the middle copy
+      track.addEventListener('transitionend',e=>{ if(e.target!==track||e.propertyName!=='transform'||(cur>=N&&cur<2*N)) return;
+        const t=items[cur].querySelector('video').currentTime; root.classList.add('rl--jump'); go(N+cur%N);
+        try{ items[cur].querySelector('video').currentTime=t; }catch(_){}
+        void track.offsetWidth; requestAnimationFrame(()=>root.classList.remove('rl--jump')); });
       items.forEach((x,k)=>x.addEventListener('click',e=>{ if(k!==cur){ e.preventDefault(); go(k); } }));
       items.forEach(x=>x.querySelector('.rli__mute').addEventListener('click',e=>{ e.stopPropagation(); sound=!sound; go(cur); }));
       [prev,next].forEach(b=>b.addEventListener('click',()=>go(cur+(+b.dataset.dir))));
