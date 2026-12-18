@@ -15,29 +15,15 @@
   [hidden]{display:none!important}
   .wrapx{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
 
-  /* --- hero: one big photograph, the promise over it --- */
-  .bhero{position:relative;display:flex;align-items:flex-end;min-height:min(calc(100svh - var(--nav-h) - 24px),860px);margin:12px clamp(.75rem,1.6vw,1.25rem) 0;border-radius:var(--r-3);overflow:hidden;background:#111315;color:#FFFFFF;isolation:isolate}
+  /* --- hero: one full-bleed photograph, the promise centred at the bottom --- */
+  .bhero{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:calc(100svh - var(--nav-h));background:#111315;color:#FFFFFF;isolation:isolate;text-align:center}
   .bhero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 50%;z-index:-2}
-  .bhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.28) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 45%)}
-  .bhero__in{width:100%;padding:clamp(1.75rem,5vw,4.5rem)}
-  .bhero__eye{display:inline-flex;align-items:center;gap:.5em;font-size:.875rem;font-weight:600;padding:.4em .9em;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .bhero h1{margin-top:1rem;font-family:var(--font-display);font-weight:750;font-size:clamp(3rem,8vw,6.75rem);line-height:.98;letter-spacing:-0.045em;max-width:11ch}
-  .bhero__p{margin-top:1rem;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.45;max-width:38ch;color:rgba(255,255,255,.86)}
-  .bhero__cta{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1.75rem}
-  .bhero .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1D1D1F}
+  .bhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.25) 38%,rgba(0,0,0,0) 62%)}
+  .bhero__in{width:100%;padding:0 var(--gutter) clamp(2.5rem,7vh,4.5rem);display:flex;flex-direction:column;align-items:center}
+  .bhero h1{font-family:var(--font-display);font-weight:750;font-size:clamp(2.8rem,7.5vw,6.5rem);line-height:1;letter-spacing:-0.045em}
+  .bhero .btn{margin-top:clamp(1.25rem,3vh,1.9rem);background:#FFFFFF;border-color:#FFFFFF;color:#1D1D1F}
   .bhero .btn:hover{background:#E8E8ED;border-color:#E8E8ED;color:#1D1D1F}
-  .bhero .btn--glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#FFFFFF;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .bhero .btn--glass:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.6);color:#FFFFFF}
-  .bhero__facts{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem;margin-top:clamp(2rem,5vw,3.5rem);padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.22);font-size:.875rem;color:rgba(255,255,255,.8)}
-  .bhero__facts b{color:#FFFFFF;font-weight:600}
-  @media(max-width:700px){
-    .bhero{margin:8px 8px 0;border-radius:22px;min-height:calc(100svh - var(--nav-h) - 90px)}
-    .bhero__img{object-position:58% 50%}
-    .bhero::after{background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.1) 100%)}
-    .bhero__facts{display:none}
-    .bhero__cta .btn{padding:.7em 1.2em;font-size:.875rem}
-    .bhero__eye{font-size:.75rem}
-  }
+  @media(max-width:700px){.bhero{min-height:calc(100svh - var(--nav-h) - 60px)}.bhero__img{object-position:58% 50%}}
 
   /* --- section heads --- */
   .hsec{padding-top:clamp(3.5rem,8vw,6rem)}
@@ -144,11 +130,8 @@
   <section class="bhero" aria-labelledby="heroH">
     <img class="bhero__img" src="assets/video/axia-hero-poster.jpg" alt="Three hand-set AXIA Cuban bracelets, worn" fetchpriority="high">
     <div class="bhero__in">
-      <span class="bhero__eye">Hand-set VVS moissanite &middot; 925 sterling silver</span>
       <h1 id="heroH">Worth, made visible.</h1>
-      <p class="bhero__p">Cuban chains, tennis pieces and pendants, each one hand-set and made to order for the person wearing it.</p>
-      <div class="bhero__cta"><a class="btn" href="store">Shop the store</a><a class="btn btn--glass" href="cuban">Explore the Cuban</a></div>
-      <div class="bhero__facts"><span><b>Free</b> AU shipping</span><span><b>Lifetime</b> warranty on defects</span><span><b>GRA</b> certified moissanite</span><span><b>Free</b> engraving on every Cuban</span></div>
+      <a class="btn" href="store">Shop the store</a>
     </div>
   </section>
 
