@@ -91,6 +91,38 @@
   .stile:hover .stile__go svg{transform:translateX(4px)}
   @media(max-width:820px){.stile,.stile:nth-child(even){grid-template-columns:1fr;min-height:0}.stile:nth-child(even) .stile__m{order:0}.stile__m{aspect-ratio:4/3;min-height:0}.stile__t{padding:1.75rem 1.5rem 2rem}}
 
+  /* --- reels: centred portrait videos, sides recede --- */
+  .reels{overflow:hidden}
+  .rl{position:relative;outline:none;--tw:clamp(220px,24vw,320px);--gap:clamp(14px,2vw,28px)}
+  .rl__track{display:flex;gap:var(--gap);align-items:flex-start;padding:10px 0 4px;transform:translateX(var(--x,0));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;touch-action:pan-y}
+  .rli{flex:0 0 var(--tw);cursor:pointer;transform:scale(.84);transform-origin:50% 38%;opacity:.42;filter:saturate(.6);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s,filter .5s}
+  .rli.is-on{transform:none;opacity:1;filter:none;cursor:default}
+  .rli__v{position:relative;aspect-ratio:9/16;border-radius:var(--r-3);overflow:hidden;background:#111315;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .rli.is-on .rli__v{box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+  .rli__v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rli__v::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+  .rli__mute{position:absolute;z-index:2;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+  .rli.is-on .rli__mute{opacity:1}
+  .rli__mute:hover{background:rgba(255,255,255,.3)}
+  .rli__mute svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rli__mute .on{display:none}.rli__mute[aria-pressed="true"] .on{display:block}.rli__mute[aria-pressed="true"] .off{display:none}
+  .rli__p{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 14px 8px 8px;border-radius:var(--r-2);background:var(--white);border:1px solid rgba(0,0,0,.07);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .rli.is-on .rli__p{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+  .rli__p:hover{border-color:rgba(0,0,0,.18)}
+  .rli__p img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:var(--bone-2);flex:none}
+  .rli__p b{display:block;font-weight:600;font-size:.9375rem;line-height:1.25}
+  .rli__p span{display:block;margin-top:2px;font-size:.875rem;color:var(--on-dark-2)}
+  .rli__p i{margin-left:auto;font-style:normal;font-size:1.1rem;color:var(--on-dark-2)}
+  .rl__nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(1.4rem,3vw,2.2rem)}
+  .rl__nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bone-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+  .rl__nav button:hover:not(:disabled){background:#E6E6EA}
+  .rl__nav button:disabled{opacity:.35;cursor:default}
+  .rl__nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rl__dots{display:flex;gap:6px}
+  .rl__dots i{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.18);transition:width .3s,background .3s}
+  .rl__dots i.on{width:20px;background:var(--ink)}
+  @media(max-width:700px){.rl{--tw:64vw}}
+  @media(prefers-reduced-motion:reduce){.rl__track,.rli{transition:none}}
   /* --- the Cuban: a pinned panel that grows to fill the screen, swaps its copy, then settles back --- */
   .cx{position:relative;height:300svh;margin-top:clamp(3.5rem,8vw,6rem)}
   .cx__pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));overflow:hidden}
@@ -125,15 +157,6 @@
   @media(max-width:700px){.perks{grid-template-columns:1fr}}
   @media(max-width:560px){.perks{grid-template-columns:1fr}.perk{min-height:0}.perk b{margin-top:1.1rem}}
 
-  /* --- film --- */
-  .film{position:relative;display:block;border-radius:var(--r-3);overflow:hidden;aspect-ratio:16/7;min-height:380px;background:#111315}
-  .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .film::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 55%)}
-  .film__copy{position:absolute;z-index:2;left:clamp(1.4rem,4vw,3rem);right:clamp(1.4rem,4vw,3rem);bottom:clamp(1.4rem,4vw,2.6rem);color:#FFFFFF}
-  .film__copy h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2rem,4.6vw,3.4rem);letter-spacing:-0.04em;line-height:1.02}
-  .film__copy p{margin-top:.4rem;font-size:1.0625rem;opacity:.9}
-  .film__copy .btn{margin-top:1.1rem;background:#FFFFFF;border-color:#FFFFFF;color:var(--ink)}
-  @media(max-width:700px){.film{aspect-ratio:4/5;min-height:0}}
 
   /* --- closing band --- */
   .closer{text-align:center;padding-block:clamp(3.5rem,8vw,6rem)}
@@ -226,6 +249,18 @@
     </div>
   </section>
 
+  <!-- WHY AXIA -->
+  <section class="hsec hsec--grey" aria-labelledby="whyH">
+    <div class="wrapx">
+      <div class="hsec__head"><h2 class="tt" id="whyH">Why AXIA. <span>Bought once, worn for years.</span></h2><a class="link-u" href="about">Our story &rsaquo;</a></div>
+      <div class="perks">
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Lifetime warranty.</b><p>On manufacturing defects, for as long as you own the piece.</p></div>
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b><em>Free</em> AU shipping.</b><p>Standard shipping on every order, tracked to your door.</p></div>
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>One of one.</b><p>Every piece has its own serial and one owner on record. <a class="link-u" href="genuine" style="font-size:inherit;padding:0">Check yours</a></p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- PERSONAL TOUCH: engraving -->
   <section class="hsec" aria-labelledby="engH">
     <div class="wrapx story2">
@@ -241,26 +276,11 @@
     </div>
   </section>
 
-  <!-- WHY AXIA -->
-  <section class="hsec hsec--grey" aria-labelledby="whyH">
-    <div class="wrapx">
-      <div class="hsec__head"><h2 class="tt" id="whyH">Why AXIA. <span>Bought once, worn for years.</span></h2><a class="link-u" href="about">Our story &rsaquo;</a></div>
-      <div class="perks">
-        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Lifetime warranty.</b><p>On manufacturing defects, for as long as you own the piece.</p></div>
-        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b><em>Free</em> AU shipping.</b><p>Standard shipping on every order, tracked to your door.</p></div>
-        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>One of one.</b><p>Every piece has its own serial and one owner on record. <a class="link-u" href="genuine" style="font-size:inherit;padding:0">Check yours</a></p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FILM -->
-  <section class="hsec" aria-label="The AXIA film">
-    <div class="wrapx">
-      <a class="film" href="store">
-        <video data-media="store" data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/mediabreak-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
-        <div class="film__copy"><h2>Made for motion.</h2><p>Every stone catches the light as you move.</p><span class="btn btn--sm">Shop the store</span></div>
-      </a>
-    </div>
+  <!-- REELS: Instagram-style video carousel, each clip linked to its piece -->
+  <section class="hsec reels" aria-labelledby="reelsH">
+    <div class="wrapx hsec__head"><h2 class="tt" id="reelsH">On the wrist. <span>As seen on our Instagram.</span></h2></div>
+    <div class="rl" id="reels" tabindex="0" aria-roledescription="carousel"><div class="rl__track"></div></div>
+    <div class="rl__nav"><button type="button" data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rl__dots" aria-hidden="true"></span><button type="button" data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </section>
 
   <!-- CLOSER: giveaway -->
@@ -381,6 +401,40 @@
       const upd=()=>{ prev.disabled=el.scrollLeft<4; next.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-4; };
       [prev,next].forEach(b=>b.addEventListener('click',()=>{ const it=el.querySelector('.bsi'); el.scrollBy({left:(+b.dataset.dir)*(it?it.offsetWidth+20:el.clientWidth*.6),behavior:'smooth'}); }));
       el.addEventListener('scroll',upd,{passive:true}); upd(); } }
+  { const root=$('#reels'); if(root){
+      const R=[
+        {v:'assets/video/axia-hero-720.mp4?v=2',id:'classic-cuban-bracelet-15mm'},
+        {v:'assets/img/products/micro-pave-cuban-bracelet-15mm/bracelet.mp4',id:'micro-pave-cuban-bracelet-15mm'},
+        {v:'assets/img/products/the-requiem/requiem.mp4',id:'the-requiem'},
+        {v:'assets/img/products/iced-cuban-bracelet-5mm/video.mp4',id:'iced-cuban-bracelet-5mm'},
+        {v:'assets/video/mediabreak.mp4',id:'floral-bracelet-15mm'}
+      ].map(r=>Object.assign(r,{p:byId(r.id)})).filter(r=>r.p);
+      const track=root.querySelector('.rl__track'), dots=$('.rl__dots'), [prev,next]=$$('.rl__nav button');
+      const thumb=p=>(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||'';
+      const MUTE='<svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
+      track.innerHTML=R.map((r,i)=>{ const p=r.p, price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+        return '<div class="rli" data-i="'+i+'"><div class="rli__v"><video muted loop playsinline preload="metadata" src="'+r.v+'#t=0.5" aria-label="'+esc(p.name)+' on the wrist"></video>'
+          +'<button class="rli__mute" type="button" aria-pressed="false" aria-label="Turn sound on">'+MUTE+'</button></div>'
+          +'<a class="rli__p" href="'+(p.linkTo||'product?id='+p.id)+'"><img src="'+thumb(p)+'" alt="" loading="lazy"><div><b>'+esc(p.name)+'</b><span>'+price+'</span></div><i aria-hidden="true">›</i></a></div>'; }).join('');
+      dots.innerHTML=R.map(()=>'<i></i>').join('');
+      const items=$$('.rli',track), vids=items.map(x=>x.querySelector('video'));
+      let cur=Math.min(1,R.length-1), sound=false, seen=false;
+      const go=i=>{ cur=Math.max(0,Math.min(R.length-1,i));
+        const it=items[cur]; track.style.setProperty('--x',(root.clientWidth/2-(it.offsetLeft+it.offsetWidth/2))+'px');
+        items.forEach((x,k)=>x.classList.toggle('is-on',k===cur)); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===cur));
+        prev.disabled=cur===0; next.disabled=cur===R.length-1;
+        vids.forEach((v,k)=>{ if(k===cur&&seen){ v.muted=!sound; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else { v.pause(); v.muted=true; } });
+        items.forEach((x,k)=>{ const b=x.querySelector('.rli__mute'); b.setAttribute('aria-pressed',String(k===cur&&sound)); b.setAttribute('aria-label',(k===cur&&sound)?'Mute':'Turn sound on'); });
+      };
+      items.forEach((x,k)=>x.addEventListener('click',e=>{ if(k!==cur){ e.preventDefault(); go(k); } }));
+      items.forEach(x=>x.querySelector('.rli__mute').addEventListener('click',e=>{ e.stopPropagation(); sound=!sound; go(cur); }));
+      [prev,next].forEach(b=>b.addEventListener('click',()=>go(cur+(+b.dataset.dir))));
+      root.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') go(cur-1); if(e.key==='ArrowRight') go(cur+1); });
+      let sx=null; track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') sx=e.clientX; });
+      track.addEventListener('pointerup',e=>{ if(sx==null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); });
+      new IntersectionObserver(es=>es.forEach(en=>{ seen=en.isIntersecting; go(cur); }),{threshold:.35}).observe(root);
+      addEventListener('resize',()=>go(cur),{passive:true}); go(cur);
+  } }
   // render injected arts
   $$('[data-cg="tennis"]').forEach(x=>window.AXIA_art.tennis(x));
   $$('[data-cg="cross"]').forEach(x=>window.AXIA_art.cross(x));
