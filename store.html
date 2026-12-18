@@ -18,7 +18,7 @@
 
   /* --- store header: big title left, a short promise and two links right --- */
   .shello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:var(--s-6);padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,3vw,2.25rem)}
-  .shello h1{font-family:var(--font-display);font-weight:750;font-size:clamp(3.2rem,8vw,6rem);line-height:.95;letter-spacing:-0.045em;color:var(--ink)}
+  .shello h1{font-family:var(--font-display);font-weight:750;font-size:clamp(2.8rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-0.045em;color:var(--ink)}
   .shello__r{text-align:right;max-width:30ch;justify-self:end}
   .shello__r p{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.18;letter-spacing:-0.025em;color:var(--ink);text-wrap:balance}
   .shello__r p span{color:var(--ink-tertiary)}
@@ -50,6 +50,10 @@
   .tile__media{margin-top:clamp(1.75rem,4vw,2.75rem);width:100%;max-width:1040px;aspect-ratio:16/8;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bone-3)}
   .tiles--2 .tile__media{aspect-ratio:4/3.4;max-width:520px}
   .tile__media img{width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .tile--hero{background:transparent;border-radius:0;overflow:visible;padding:clamp(1.5rem,4vw,3rem) 0 0}
+  .tile--hero .tile__h{font-size:clamp(2.8rem,7vw,5rem)}
+  .tile--hero .trip{max-width:none;padding-bottom:0;margin-top:clamp(2rem,5vw,3.5rem)}
+  .tile--hero .trip figure{border-radius:var(--r-3)}
   .trip{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:12px;width:100%;max-width:1080px;margin-top:clamp(1.75rem,4vw,2.75rem);padding-bottom:clamp(1.25rem,3vw,2rem)}
   .trip figure{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:var(--bone-3)}
   .trip figure:nth-child(2){aspect-ratio:4/5.4}
@@ -104,14 +108,9 @@
   @media(max-width:760px){.film{aspect-ratio:4/5;min-height:0}}
 
   /* --- giveaway split card --- */
-  .gcard{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--r-3);overflow:hidden;background:var(--bone-2)}
-  .gcard__m{position:relative;min-height:340px;background:var(--bone-3)}
-  .gcard__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
-  .gcard__t{padding:clamp(2rem,5vw,4rem);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-  .gcard__t .tile__eye{margin-bottom:.5rem}
-  .gcard__t h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2rem,4vw,3rem);letter-spacing:-0.04em;line-height:1.04}
-  .gcard__t p{margin:.8rem 0 1.4rem;color:var(--ink-secondary);font-size:1.0625rem;max-width:40ch}
-  @media(max-width:760px){.gcard{grid-template-columns:1fr}.gcard__m{min-height:0;aspect-ratio:4/3.4}}
+  .closer{display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(3.5rem,8vw,6rem)}
+  .closer h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2.2rem,5vw,3.75rem);letter-spacing:-0.045em;line-height:1.02}
+  .closer p{margin:.8rem auto 1.6rem;color:var(--ink-secondary);font-size:1.125rem;max-width:44ch}
 
   /* --- craft --- */
   .craft{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -154,7 +153,7 @@
 <main class="wrapx">
   <!-- STORE HEADER -->
   <section class="shello" aria-label="AXIA store">
-    <h1>Store</h1>
+    <h1>A piece for<br>every moment.</h1>
     <div class="shello__r">
       <p>Moissanite, hand-set in sterling silver. <span>Made to order for you.</span></p>
       <div class="shello__links">
@@ -172,7 +171,6 @@
     <a class="catx" href="collection?cat=sets"><div class="catx__m"><img src="assets/img/products/floral-bracelet-15mm/silver-blue/2-600.webp" alt="" loading="lazy" decoding="async"></div><span>Sets</span></a>
     <a class="catx" href="titans"><div class="catx__m"><img src="assets/img/products/the-titan/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>The Titans</span></a>
     <a class="catx" href="collection?price=u200"><div class="catx__m"><img src="assets/img/products/tennis-bracelet-4mm/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Under A$200</span></a>
-    <a class="catx" href="genuine"><div class="catx__m"><img src="assets/img/diamond-tester-600.webp" alt="" loading="lazy" decoding="async"></div><span>Authenticity</span></a>
     <a class="catx catx--all" href="collection"><div class="catx__m"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>Shop all</span></a>
   </nav>
 
@@ -186,7 +184,7 @@
       <div class="trip"><figure><img src="assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp" srcset="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp 600w, assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Micro Pavé Cuban chain, worn" style="object-position:50% 25%"></figure><figure><img src="assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-1200.webp" srcset="assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-600.webp 600w, assets/img/products/two-row-flat-cuban-chain-12mm/silver/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Iced Cuban Chain, hand-set moissanite" style="object-position:50% 40%" fetchpriority="high"></figure><figure><img src="assets/img/products/classic-cuban-bracelet-10mm/silver/1-1200.webp" srcset="assets/img/products/classic-cuban-bracelet-10mm/silver/1-600.webp 600w, assets/img/products/classic-cuban-bracelet-10mm/silver/1-1200.webp 1200w" sizes="(max-width: 820px) 33vw, 340px" alt="The Iced Cuban Bracelet, worn" style="object-position:50% 40%"></figure></div>
     </article>
   </section>
-  <div class="tiles tiles--2" style="margin-top:12px">
+  <div class="tiles tiles--2" style="margin-top:clamp(2.5rem,6vw,4.5rem)">
     <article class="tile">
       <h2 class="tile__h">Tennis.</h2>
       <p class="tile__p">One unbroken line of moissanite, from 2mm to 5mm.</p>
@@ -194,7 +192,6 @@
       <div class="tile__media"><img src="assets/img/products/tennis-chain-4mm/1-1200.webp" srcset="assets/img/products/tennis-chain-4mm/1-600.webp 600w, assets/img/products/tennis-chain-4mm/1-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 520px" alt="The Classic Tennis Chain, worn" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
     </article>
     <article class="tile">
-      <span class="tile__eye">Coming soon</span>
       <h2 class="tile__h">The Titans.</h2>
       <p class="tile__p">Four 18mm Cubans, each built for one person.</p>
       <div class="tile__cta"><a class="btn btn--primary btn--sm" href="titans">Meet the Titans</a><a class="btn btn--sm" href="giveaway">Win the Micro Pavé</a></div>
@@ -202,8 +199,6 @@
     </article>
   </div>
 </main>
-
-<div data-giveaway-slot data-giveaway-link="giveaway"></div>
 
 <!-- BESTSELLERS RAIL -->
 <section class="hsec" aria-labelledby="bsH">
@@ -249,19 +244,12 @@
   </div>
 </section>
 
-<!-- GIVEAWAY -->
-<section class="hsec" aria-label="Giveaway">
-  <div class="wrapx">
-    <div class="gcard">
-      <div class="gcard__m"><img src="assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp" srcset="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp 600w, assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 50vw" alt="The 15mm Micro Pavé Cuban chain, worn" loading="lazy" decoding="async" style="object-position:50% 25%"></div>
-      <div class="gcard__t">
-        <span class="tile__eye">The AXIA Giveaway</span>
-        <h2>Win the 15mm Micro Pavé.</h2>
-        <p>Sign up free and follow AXIA on Instagram to go in the draw for a 15mm Micro Pavé Cuban chain.</p>
-        <a class="btn btn--primary" href="giveaway">Enter the giveaway</a>
-      </div>
-    </div>
-  </div>
+<!-- GIVEAWAY: same closer as the homepage -->
+<section class="closer wrapx" aria-labelledby="gwH">
+  <span class="tile__eye">The AXIA Giveaway</span>
+  <h2 id="gwH">Win the 15mm Micro Pavé.</h2>
+  <p>Sign up free and follow AXIA on Instagram to go in the draw for a 15mm Micro Pavé Cuban chain.</p>
+  <div class="tile__cta"><a class="btn btn--primary" href="giveaway">Enter the giveaway</a><a class="btn" href="collection">Shop all</a></div>
 </section>
 
 <!-- CRAFT -->
