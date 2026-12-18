@@ -18,7 +18,7 @@
 
   /* --- store header: big title left, a short promise and two links right --- */
   .shello{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:var(--s-6);padding-block:clamp(2.5rem,6vw,4.5rem) clamp(1.5rem,3vw,2.25rem)}
-  .shello h1{font-family:var(--font-display);font-weight:750;font-size:clamp(2.8rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-0.045em;color:var(--ink)}
+  .sintro h1{font-family:var(--font-display);font-weight:750;font-size:clamp(2.8rem,6.4vw,5.25rem);line-height:.98;letter-spacing:-0.045em;color:var(--ink)}
   .shello__r{text-align:right;max-width:30ch;justify-self:end}
   .shello__r p{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.18;letter-spacing:-0.025em;color:var(--ink);text-wrap:balance}
   .shello__r p span{color:var(--ink-tertiary)}
@@ -28,10 +28,13 @@
   @media(max-width:760px){.shello{grid-template-columns:1fr;gap:var(--s-4)}.shello__r{text-align:left;justify-self:start}.shello__links{align-items:flex-start}}
 
   /* --- category strip --- */
-  .sintro{min-height:calc(100svh - var(--nav-h) - 52px);display:flex;flex-direction:column;justify-content:center;gap:clamp(2rem,6vh,4.5rem);padding-block:clamp(2rem,6vh,4rem)}
-  .sintro .shello{padding-block:0}
+  .sintro{min-height:calc(100svh - var(--nav-h) - 52px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(2rem,6vh,4.5rem);padding-block:clamp(1.5rem,4vh,2.5rem) clamp(1rem,3vh,2rem)}
+  .sintro>.shello__r{align-self:flex-end}
+  .sintro h1{margin-bottom:clamp(1.25rem,3.5vh,2.5rem)}
+  @media(min-width:761px){.sintro h1{font-size:min(clamp(2.8rem,6.4vw,5.25rem),10vh)}}
   .sintro .catx{width:clamp(104px,12.5vw,156px)}
-  @media(max-width:760px){.sintro{min-height:calc(100svh - var(--nav-h) - 110px);justify-content:flex-end}}
+  @media(min-width:761px){.sintro .catx{width:min(clamp(104px,12.5vw,156px),17vh)}}
+  @media(max-width:760px){.sintro{min-height:calc(100svh - var(--nav-h) - 110px)}.sintro>.shello__r{align-self:flex-start;text-align:left}.sintro .shello__links{align-items:flex-start}}
   .catstrip{display:flex;gap:clamp(.75rem,2vw,1.5rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s-2) 0 var(--s-5);scrollbar-width:none}
   .catstrip::-webkit-scrollbar{display:none}
   .catx{flex:0 0 auto;width:clamp(96px,11vw,132px);scroll-snap-align:start;text-align:center}
@@ -157,8 +160,6 @@
 <main class="wrapx">
   <!-- STORE HEADER: heading + shortcuts fill the first screen -->
   <div class="sintro">
-  <section class="shello" aria-label="AXIA store">
-    <h1>A piece for<br>every moment.</h1>
     <div class="shello__r">
       <p>Moissanite, hand-set in sterling silver. <span>Made to order for you.</span></p>
       <div class="shello__links">
@@ -166,7 +167,8 @@
         <a href="genuine">Check a piece is genuine &#8599;</a>
       </div>
     </div>
-  </section>
+  <div class="sintro__b">
+    <h1>A piece for<br>every moment.</h1>
 
   <!-- CATEGORY STRIP -->
   <nav class="catstrip" aria-label="Shop by category">
@@ -178,6 +180,7 @@
     <a class="catx" href="collection?price=u200"><div class="catx__m"><img src="assets/img/products/tennis-bracelet-4mm/1-600.webp" alt="" loading="lazy" decoding="async"></div><span>Under A$200</span></a>
     <a class="catx catx--all" href="collection"><div class="catx__m"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><span>Shop all</span></a>
   </nav>
+  </div>
   </div>
 
   <!-- HERO TILE -->
