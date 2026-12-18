@@ -38,7 +38,7 @@
   .name h2{margin-top:.6rem;font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,5vw,3.75rem);line-height:1.04;letter-spacing:-0.045em}
   .name p{margin:1rem auto 0;color:var(--ink-secondary);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;max-width:50ch}
   /* --- story rows (same split as the homepage) --- */
-  .rows{display:grid;gap:12px;padding-top:clamp(2.5rem,6vw,4.5rem)}
+  .rows{display:grid;gap:clamp(1.25rem,2.6vw,2.25rem);padding-top:clamp(3.5rem,8vw,6rem)}
   .row{display:grid;grid-template-columns:1.1fr 1fr;background:var(--bone-2);border-radius:var(--r-3);overflow:hidden;min-height:520px}
   .row:nth-child(even){grid-template-columns:1fr 1.1fr}
   .row:nth-child(even) .row__m{order:2}
@@ -47,10 +47,10 @@
   .row__t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,5vw,4.5rem)}
   .row__eye{display:block;font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.5rem}
   .row h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.06;letter-spacing:-0.04em;max-width:16ch}
-  .row p{margin-top:.9rem;color:var(--ink-secondary);font-size:1.0625rem;line-height:1.6;max-width:44ch}
+  .row p{margin-top:1.1rem;color:var(--ink-secondary);font-size:1.0625rem;line-height:1.6;max-width:44ch}
   .row p strong{color:var(--ink);font-weight:600}
   .row .note{color:var(--ink);font-weight:500}
-  .row .link-u{margin-top:1.5rem}
+  .row .link-u{margin-top:2rem}
   @media(max-width:860px){.row,.row:nth-child(even){grid-template-columns:1fr;min-height:0}.row:nth-child(even) .row__m{order:0}.row__m{aspect-ratio:4/3;min-height:0}}
   /* engraving: live text on the clasp photo, as on the product page */
   .engrave-show{position:absolute;inset:0;line-height:0}
