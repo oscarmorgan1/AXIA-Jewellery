@@ -11,59 +11,79 @@
 <link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  .about-hero{background:var(--obsidian);color:var(--on-dark);position:relative;overflow:hidden;padding-block:clamp(var(--s-9),13vw,var(--s-10));text-align:center}
-  .about-hero .glow{position:absolute;inset:0;background:radial-gradient(52% 46% at 50% 40%,var(--ice-glow),transparent 62%);opacity:.4;pointer-events:none;mix-blend-mode:screen;z-index:1}
-  .grk-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.05;color:var(--ice);pointer-events:none;z-index:0}
-  .grk-frieze{position:absolute;left:0;right:0;bottom:0;width:100%;height:28px;opacity:.16;color:var(--ice);z-index:1}
-  .about-hero .in{position:relative;z-index:2;max-width:60ch;margin-inline:auto}
-  .ax-eye{display:block;font-size:var(--t-label);color:var(--ice)}
-  .ax-mark{font-family:var(--font-display);font-weight:700;font-size:clamp(4.2rem,16vw,11rem);line-height:.82;letter-spacing:.03em;margin:var(--s-4) 0 0;display:inline-flex;flex-direction:column;align-items:center}
-  .ax-mark .gr{font-family:var(--font-serif);font-weight:500;font-size:clamp(1.5rem,4.4vw,2.8rem);letter-spacing:.14em;color:var(--ice);margin-top:.06em;text-transform:none}
-  .ax-lead{color:var(--on-dark-2);max-width:42ch;margin:var(--s-6) auto 0;font-size:var(--t-body-l)}
-  .lede{max-width:64ch;margin-inline:auto;text-align:center}
-  .lede p{font-family:var(--font-sans);font-weight:300;font-size:clamp(1.4rem,2.8vw,2.1rem);line-height:1.4}
-  .lede p em{font-style:normal;color:inherit}
-  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
-  .two__media{aspect-ratio:4/5;border-radius:var(--r-2);overflow:hidden;background:radial-gradient(120% 100% at 50% 30%,var(--deep-27),var(--deep-11));display:grid;place-items:center;position:relative}
-  .two__media::after{content:"";position:absolute;inset:0;background:radial-gradient(55% 44% at 50% 34%,var(--ice-soft),transparent 70%)}
-  .two__media svg{width:80%;position:relative;z-index:2}
-  .two__media .two__photo{width:100%;height:100%;object-fit:cover;position:relative;z-index:3;display:block;transform:scale(var(--wm-crop));transform-origin:50% 0}
-  @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr);gap:2rem}.two__media{order:-1}}
-  .values{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.5rem,3vw,3rem)}
-  .value svg{width:30px;height:30px;stroke:var(--ice);fill:none;stroke-width:1.3;margin-bottom:var(--s-4)}
-  .on-obsidian .value h4{color:var(--on-dark)}
-  .value h4{margin-bottom:var(--s-2)}
-  .value p{font-size:var(--t-body-s);color:var(--on-dark-2);max-width:26ch}
-  @media(max-width:860px){.values{grid-template-columns:1fr 1fr;gap:var(--s-6) var(--s-4)}}
-  .cta-band{text-align:center}
-  .cta-band h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);margin-bottom:var(--s-5)}
-  /* --- cosy dark page, very subtle greek theme throughout --- */
-  body{background-color:var(--obsidian);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M9 55 V13 H47 V43 H27 V31 H39' fill='none' stroke='%23C7EAF7' stroke-opacity='0.04' stroke-width='1.15'/%3E%3C/svg%3E");color:var(--on-dark);--focus:var(--ice)}
-  .about-hero{background:transparent}
-  .grk-bg{display:none}
-  .grk-frieze{display:none}
-  .section{position:relative;z-index:1}
-  .section .eyebrow--ice,.section--tight .eyebrow--ice{color:var(--ice)}
-  .section h2,.section .h3,.section h4,.section .h4,.section--tight h2,.section--tight .h3,.section--tight h4,.section--tight .h4{color:var(--on-dark)}
-  .section p,.section .lead,.section--tight p,.section--tight .lead{color:var(--on-dark-2)}
-  .section strong,.section--tight strong{color:var(--on-dark);font-weight:600}
-  .section .link-u,.section--tight .link-u{color:var(--ice)}
-  /* keep the fixed nav / menu / drawer legible over the dark page */
-  .mm a.big,.mm__h button{color:var(--ink)}
-  .drw,.drw__h .t,.drw__h button{color:var(--ink)}
-  .section.on-obsidian{background:transparent}
-  .two__media{background:var(--deep-05);border:1px solid var(--line-dark-strong)}
-  .two__media::after{display:none}
-  .phbox{border-color:var(--line-dark-strong)}
-  /* engraving showcase - same live SVG-on-photo technique as the product page */
-  .engrave-show{position:relative;line-height:0;border-radius:var(--r-2);overflow:hidden;border:1px solid var(--line-dark-strong)}
-  .engrave-show img{width:100%;height:auto;display:block}
+  .wrapx{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+  /* --- hero: pinned film, "Made for motion." rises away into the brand line --- */
+  .mh{position:relative;height:240svh;background:#000}
+  .mh__pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));overflow:hidden;color:#FFFFFF;isolation:isolate}
+  .mh__pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(var(--vs,1.06));will-change:transform}
+  .mh__pin::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.05) 65%);transition:none}
+  .mh__dim{position:absolute;inset:0;z-index:-1;background:#000;opacity:var(--dim,0);pointer-events:none}
+  .mh__a,.mh__b{position:absolute;left:0;right:0;padding-inline:var(--gutter);text-align:center;will-change:transform,opacity}
+  .mh__a{bottom:clamp(3rem,9vh,6rem)}
+  .mh__a .eye{display:block;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.72);margin-bottom:.8rem}
+  .mh__a h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.8rem,7vw,6rem);line-height:1;letter-spacing:-0.04em}
+  .mh__cue{display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;margin-top:1.6rem;font-size:.8125rem;color:rgba(255,255,255,.7)}
+  .mh__cue i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:cue 1.8s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .mh__b{top:50%;transform:translateY(-50%);opacity:0;display:flex;flex-direction:column;align-items:center}
+  .mh__b h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-0.035em;max-width:20ch}
+  .mh__b p{margin-top:1.2rem;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;color:rgba(255,255,255,.78);max-width:38ch}
+  .mh--still{height:auto}
+  .mh--still .mh__pin{position:relative;top:auto;height:auto;min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:flex-end;gap:2.5rem;padding-block:clamp(3rem,9vh,6rem)}
+  .mh--still .mh__a,.mh--still .mh__b{position:relative;inset:auto;transform:none;opacity:1;bottom:auto;top:auto}
+  .mh--still .mh__cue{display:none}
+  /* --- the name --- */
+  .name{text-align:center;padding-block:clamp(4rem,10vw,7.5rem) clamp(1rem,3vw,2rem)}
+  .name .gr{display:block;font-family:var(--font-serif);font-size:clamp(1.6rem,3.6vw,2.6rem);color:var(--warm);letter-spacing:.06em}
+  .name h2{margin-top:.6rem;font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,5vw,3.75rem);line-height:1.04;letter-spacing:-0.045em}
+  .name p{margin:1rem auto 0;color:var(--ink-secondary);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55;max-width:50ch}
+  /* --- story rows (same split as the homepage) --- */
+  .rows{display:grid;gap:12px;padding-top:clamp(2.5rem,6vw,4.5rem)}
+  .row{display:grid;grid-template-columns:1.1fr 1fr;background:var(--bone-2);border-radius:var(--r-3);overflow:hidden;min-height:520px}
+  .row:nth-child(even){grid-template-columns:1fr 1.1fr}
+  .row:nth-child(even) .row__m{order:2}
+  .row__m{position:relative;overflow:hidden;min-height:340px;background:#111315}
+  .row__m>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .row__t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,5vw,4.5rem)}
+  .row__eye{display:block;font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.5rem}
+  .row h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.9rem,3.4vw,2.75rem);line-height:1.06;letter-spacing:-0.04em;max-width:16ch}
+  .row p{margin-top:.9rem;color:var(--ink-secondary);font-size:1.0625rem;line-height:1.6;max-width:44ch}
+  .row p strong{color:var(--ink);font-weight:600}
+  .row .note{color:var(--ink);font-weight:500}
+  .row .link-u{margin-top:1.5rem}
+  @media(max-width:860px){.row,.row:nth-child(even){grid-template-columns:1fr;min-height:0}.row:nth-child(even) .row__m{order:0}.row__m{aspect-ratio:4/3;min-height:0}}
+  /* engraving: live text on the clasp photo, as on the product page */
+  .engrave-show{position:absolute;inset:0;line-height:0}
+  .engrave-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .engrave-show svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
   .engrave-show text{font-family:var(--font-engrave);fill:color-mix(in srgb, var(--deep-25) 92%, transparent);mix-blend-mode:multiply;filter:drop-shadow(0 .35px 0 color-mix(in srgb, var(--white) 50%, transparent))}
+  /* --- what every piece has to earn --- */
+  .earn{background:var(--bone-2);padding-block:clamp(3.5rem,8vw,6rem);margin-top:clamp(3.5rem,8vw,6rem)}
+  .earn__h{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.4vw,3.25rem);letter-spacing:-0.045em;line-height:1.04;margin-bottom:clamp(1.25rem,3vw,2rem)}
+  .earn__h span{color:var(--on-dark-2)}
+  .vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .val{background:var(--white);border-radius:var(--r-3);padding:1.75rem 1.6rem 1.9rem;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 18px rgba(0,0,0,.04);display:flex;flex-direction:column;min-height:220px}
+  .val svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:auto}
+  .val b{display:block;margin-top:1.75rem;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em}
+  .val p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.45}
+  @media(max-width:960px){.vals{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.vals{grid-template-columns:1fr}.val{min-height:0}}
+  /* --- closer --- */
+  .closer{padding-block:clamp(3.5rem,8vw,6rem)}
+  .closer__card{position:relative;border-radius:var(--r-3);overflow:hidden;background:#000;color:#FFFFFF;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:clamp(2rem,6vw,4rem);isolation:isolate}
+  .closer__card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.85}
+  .closer__card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.15) 65%)}
+  .closer__card h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2.2rem,5vw,3.75rem);letter-spacing:-0.045em;line-height:1.02}
+  .closer__card p{margin:.8rem auto 1.6rem;color:rgba(255,255,255,.8);font-size:1.0625rem;max-width:46ch;line-height:1.55}
+  .closer__cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+  .closer__card .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1D1D1F}
+  .closer__card .btn:hover{background:#E8E8ED;border-color:#E8E8ED}
+  .closer__card .btn--glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#FFFFFF;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .closer__card .btn--glass:hover{background:rgba(255,255,255,.22);color:#FFFFFF}
 </style>
 <link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
-<body class="chrome-dark chrome-adaptive show-carousel">
+<body class="chrome-light">
 
 <header class="nav" id="nav">
   <nav class="nav__links" aria-label="Primary"><a class="nav__link" href="store">Store</a><a class="nav__link" href="cuban">The Cuban</a><a class="nav__link" href="collection?cat=tennis">Tennis</a><a class="nav__link" href="collection?cat=pendants">Pendants</a><a class="nav__link" href="about" aria-current="page">About</a><a class="nav__link" href="support">Support</a></nav>
@@ -77,90 +97,92 @@
 </header>
 <div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
-<!-- hero -->
-<section class="about-hero">
-  <div class="glow"></div>
-  <div class="in container">
-    <span class="ax-eye reveal">Ancient Greek &middot; worthy</span>
-    <h1 class="ax-mark reveal" data-d="1" aria-label="AXIA, from the Greek axia meaning worthy">AXIA<span class="gr">ἀξία</span></h1>
-    <p class="ax-lead reveal" data-d="2">Jewellery worthy of the name, made for the version of you worth wearing it. Every piece has to earn its place before it earns yours.</p>
-  </div>
-  <svg class="grk-frieze" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 28"><defs><pattern id="meanderF" width="40" height="28" patternUnits="userSpaceOnUse"><path d="M4 24 V6 H30 V20 H16 V13 H23" fill="none" stroke="currentColor" stroke-width="2.4"/></pattern></defs><rect width="400" height="28" fill="url(#meanderF)"/></svg>
-</section>
-
-<!-- design first -->
-<section class="section--tight container">
-  <div class="two">
-    <div class="two__media reveal"><img class="two__photo" src="assets/img/products/the-ascendant/2.jpg" alt="Hand-set moissanite, close up"></div>
-    <div>
-      <h2 class="h3 reveal" data-d="1" style="margin:var(--s-3) 0 var(--s-4)">Hand-set, one at a time</h2>
-      <p class="lead reveal" data-d="1">Nothing sits in a warehouse. Every piece is made to order and set stone by stone by hand, then heavily inspected for stone security, plating and finish before it goes anywhere. It takes a few weeks, and it's meant to. What lands in your AXIA box is a single finished piece, built for you and worth actually owning.</p>
-      <a class="link-u reveal" data-d="2" href="collection" style="margin-top:var(--s-5)">See the collection</a>
+<!-- hero: the film, pinned. "Made for motion." rises away into the brand line -->
+<section class="mh mh--still" id="mh" aria-labelledby="mhH">
+  <div class="mh__pin">
+    <video data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <div class="mh__dim"></div>
+    <div class="mh__a">
+      <span class="eye">About AXIA</span>
+      <h1 id="mhH">Made for motion.</h1>
+      <span class="mh__cue" aria-hidden="true">Scroll<i></i></span>
+    </div>
+    <div class="mh__b">
+      <h2>Jewellery worthy of the name, made for the version of you worth wearing it.</h2>
+      <p>Every piece has to earn its place before it earns yours.</p>
     </div>
   </div>
 </section>
 
-<!-- engraving / made for you -->
-<section class="section--tight container">
-  <div class="two">
-    <div>
-      <h2 class="h3 reveal" data-d="1" style="margin:var(--s-3) 0 var(--s-4)">Free engraving, made for you</h2>
-      <p class="lead reveal" data-d="1">Every Cuban clasp is engraved by hand, free. The outside carries the AXIA mark; the inside is yours. A name, a date, the words you want kept close. No add-on, no upsell. It&rsquo;s part of why a piece takes a few weeks: it isn&rsquo;t pulled off a shelf, it&rsquo;s made for you.</p>
-      <p class="reveal" data-d="2" style="color:var(--on-dark);font-weight:500;margin-top:var(--s-4)">Add yours when you choose your Cuban. The preview shows exactly how it&rsquo;ll read.</p>
-      <a class="link-u reveal" data-d="2" href="cuban" style="margin-top:var(--s-5)">Engrave a Cuban</a>
+<!-- the name -->
+<section class="name wrapx">
+  <span class="gr" lang="grc">ἀξία</span>
+  <h2>Ancient Greek for worthy.</h2>
+  <p>We named the brand after the standard we hold it to. Real silver, real stones, set by hand, and nothing leaves us until it's worth wearing.</p>
+</section>
+
+<div class="wrapx rows">
+  <!-- hand-set -->
+  <article class="row">
+    <div class="row__m"><img src="assets/img/products/the-ascendant/2.jpg" alt="Hand-set moissanite, close up" loading="lazy"></div>
+    <div class="row__t">
+      <span class="row__eye">Made to order</span>
+      <h3>Hand-set, one at a time.</h3>
+      <p>Nothing sits in a warehouse. Every piece is made to order and set stone by stone by hand, then inspected for stone security, plating and finish before it goes anywhere.</p>
+      <p>It takes a few weeks, and it's meant to. What lands in your AXIA box is a single finished piece, built for you and worth owning.</p>
+      <a class="link-u" href="collection">See the collection &rsaquo;</a>
     </div>
-    <div class="two__media reveal" data-d="1" style="background:transparent;border:0">
+  </article>
+  <!-- engraving -->
+  <article class="row">
+    <div class="row__m">
       <div class="engrave-show">
-        <img src="assets/img/engraving/clasp-gold.jpg" alt="A gold AXIA Cuban clasp, engraved by hand on the inside">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <g id="abEngG" transform="rotate(36 60 50)"><text id="abEngT" x="60" y="50" text-anchor="middle">Marco</text></g>
-        </svg>
+        <img src="assets/img/engraving/clasp-gold.jpg" alt="A gold AXIA Cuban clasp, engraved by hand on the inside" loading="lazy">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><g id="abEngG" transform="rotate(36 60 50)"><text id="abEngT" x="60" y="50" text-anchor="middle">Marco</text></g></svg>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- materials / moissanite -->
-<section class="section--tight container">
-  <div class="two">
-    <div>
-      <h2 class="h3 reveal" data-d="1" style="margin:var(--s-3) 0 var(--s-4)">925 silver. Hand-set moissanite.</h2>
-      <p class="lead reveal" data-d="1">Every AXIA piece is solid <strong>925 sterling silver</strong>, plated in white gold to stay bright and resist tarnish. Not plated brass. Not steel pretending to be silver. The metal is real, it has weight, and the exact spec is printed on every tag.</p>
-      <p class="reveal" data-d="1" style="margin-top:var(--s-4)">The stones are <strong>VVS clarity, D-colour moissanite</strong>, hand-set one at a time. Moissanite is a genuinely hard, brilliant stone that throws more fire than a diamond, and ours passes a diamond tester. The difference is the price: a diamond version of one of these chains runs well into five figures. We would rather you wear this one every day and never think twice about it.</p>
-      <p class="reveal" data-d="2" style="color:var(--on-dark);font-weight:500;margin-top:var(--s-4)">We will always tell you exactly what it is. We are not selling you a diamond and hoping you don't ask.</p>
-      <a class="link-u reveal" data-d="2" href="collection" style="margin-top:var(--s-5)">Shop the collection</a>
+    <div class="row__t">
+      <span class="row__eye">Free on every Cuban</span>
+      <h3>Engraved by hand, made for you.</h3>
+      <p>The outside of every Cuban clasp carries the AXIA mark. The inside is yours: a name, a date, the words you want kept close. No add-on, no upsell.</p>
+      <p class="note">Add yours when you choose your Cuban. The preview shows exactly how it'll read.</p>
+      <a class="link-u" href="cuban">Engrave a Cuban &rsaquo;</a>
     </div>
-    <img class="reveal" data-d="1" src="assets/img/diamond-tester.jpg" alt="An AXIA iced Cuban chain passing a diamond tester, the needle reading in the diamond range" loading="lazy" style="aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:var(--r-2);display:block;border:1px solid var(--line-dark-strong)">
-  </div>
-</section>
+  </article>
+  <!-- materials -->
+  <article class="row">
+    <div class="row__m"><img src="assets/img/diamond-tester.jpg" alt="An AXIA iced Cuban chain passing a diamond tester, the needle reading in the diamond range" loading="lazy"></div>
+    <div class="row__t">
+      <span class="row__eye">What it's made of</span>
+      <h3>925 silver. Hand-set moissanite.</h3>
+      <p>Every piece is solid <strong>925 sterling silver</strong>, plated in white gold to stay bright and resist tarnish. Not plated brass, not steel pretending to be silver.</p>
+      <p>The stones are <strong>VVS clarity, D-colour moissanite</strong>. It's hard, brilliant, throws more fire than a diamond and passes a diamond tester, for a fraction of the price.</p>
+      <p class="note">We will always tell you exactly what it is.</p>
+      <a class="link-u" href="support#materials">Materials and care &rsaquo;</a>
+    </div>
+  </article>
+</div>
 
-<!-- the standard (values) -->
-<section class="section on-obsidian">
-  <div class="container">
-    <div style="text-align:center;margin-bottom:clamp(2.5rem,5vw,4rem)"><h2 class="h3 reveal" data-d="1" style="color:var(--on-dark);margin-top:var(--s-3)">What every piece has to earn</h2></div>
-    <div class="values">
-      <div class="value reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg><h4 class="h4">Precision</h4><p>Engineered proportions and finishing, checked before it leaves.</p></div>
-      <div class="value reveal" data-d="1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg><h4 class="h4">Durability</h4><p>Solid 925 sterling silver, white-gold plated to hold its shine and resist tarnish.</p></div>
-      <div class="value reveal" data-d="2"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 8l10 6 10-6-10-6ZM2 16l10 6 10-6"/></svg><h4 class="h4">Value</h4><p>Diamond looks without the five-figure price. Made to wear every day, not to vault.</p></div>
-      <div class="value reveal" data-d="3"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5ZM4 8h16"/></svg><h4 class="h4">Honesty</h4><p>Exact materials and stones, stated plainly. We always tell you it's moissanite.</p></div>
+<!-- what every piece has to earn -->
+<section class="earn">
+  <div class="wrapx">
+    <h2 class="earn__h">What every piece has to earn. <span>Before it's yours.</span></h2>
+    <div class="vals">
+      <div class="val"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><b>Precision.</b><p>Engineered proportions and finishing, checked before it leaves.</p></div>
+      <div class="val"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/></svg><b>Durability.</b><p>Solid 925 sterling silver, white-gold plated to hold its shine.</p></div>
+      <div class="val"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 8l10 6 10-6-10-6ZM2 16l10 6 10-6"/></svg><b>Value.</b><p>Diamond looks without the five-figure price. Made to wear every day.</p></div>
+      <div class="val"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5ZM4 8h16"/></svg><b>Honesty.</b><p>Exact materials and stones, stated plainly. Always moissanite, always said so.</p></div>
     </div>
   </div>
 </section>
 
-<!-- the service -->
-<section class="section container">
-  <div style="max-width:60ch">
-    <h2 class="h3 reveal" data-d="1" style="margin:var(--s-3) 0 var(--s-4)">Buying online, without the risk</h2>
-    <p class="lead reveal" data-d="1">Fast worldwide dispatch, insured shipping, real support and easy exchanges. Buying a serious piece online shouldn't feel like a gamble, so we make sure it doesn't.</p>
-    <a class="link-u reveal" data-d="2" href="support" style="margin-top:var(--s-5)">Shipping, warranty &amp; returns</a>
-  </div>
-</section>
-
-<!-- cta -->
-<section class="section on-obsidian cta-band">
-  <div class="container">
-    <h2 class="reveal" style="color:var(--on-dark)">Start with the Cuban</h2>
-    <a class="btn reveal" data-d="1" href="collection" style="border-color:var(--line-dark-strong);color:var(--on-dark)">Shop the collection</a>
+<!-- closer -->
+<section class="closer wrapx">
+  <div class="closer__card">
+    <img src="assets/img/products/micro-pave-cuban-bracelet-15mm/4.jpg" alt="" loading="lazy">
+    <h2>Start with the Cuban.</h2>
+    <p>Fast dispatch, insured shipping, real support and easy exchanges. Buying a serious piece online shouldn't feel like a gamble.</p>
+    <div class="closer__cta"><a class="btn" href="cuban">Shop the Cuban</a><a class="btn btn--glass" href="support">Shipping and returns</a></div>
   </div>
 </section>
 
@@ -210,24 +232,26 @@
 <script src="assets/js/catalogue.js?v=20261126b"></script>
 <script type="text/axia-deferred" src="assets/js/axia.js?v=20261218a"></script>
 <script type="text/axia-deferred">
-/* subtle parallax on media as you scroll (reveals are handled by axia.js) */
+/* hero: film pinned; "Made for motion." rises and fades, the brand line rises in */
 (function(){
+  var sec=document.getElementById('mh'); if(!sec) return;
+  var v=sec.querySelector('video');
+  if(v&&!v.getAttribute('src')){ var src=(innerWidth<760&&v.dataset.srcMobile)||v.dataset.src; if(src){ v.src=src; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } }
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var media = [].slice.call(document.querySelectorAll('.two__media'));
-  if(!media.length) return;
-  var ticking = false;
-  var update = function(){
-    var vh = window.innerHeight || 1;
-    media.forEach(function(el){
-      var r = el.getBoundingClientRect();
-      if(r.bottom < -80 || r.top > vh + 80) return;
-      var prog = ((vh/2) - (r.top + r.height/2)) / vh; // -~0.5 .. ~0.5
-      el.style.transform = 'translate3d(0,' + (prog * -14).toFixed(1) + 'px,0)';
-    });
-    ticking = false;
-  };
-  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
-  update();
+  sec.classList.remove('mh--still');
+  var pin=sec.firstElementChild, A=sec.querySelector('.mh__a'), B=sec.querySelector('.mh__b');
+  var ease=function(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  var seg=function(p,a,b){ return Math.max(0,Math.min(1,(p-a)/(b-a))); };
+  var tick=false;
+  function frame(){ tick=false;
+    var r=sec.getBoundingClientRect(), p=seg(-r.top,0,Math.max(1,r.height-pin.offsetHeight));
+    var a=ease(seg(p,.08,.4)), b=ease(seg(p,.34,.7));
+    A.style.opacity=(1-a).toFixed(3); A.style.transform='translateY('+(-90*a).toFixed(1)+'px)';
+    B.style.opacity=b.toFixed(3); B.style.transform='translateY(calc(-50% + '+(70*(1-b)).toFixed(1)+'px))';
+    pin.style.setProperty('--dim',(.38*b).toFixed(3)); pin.style.setProperty('--vs',(1.06-.06*p).toFixed(4));
+  }
+  var req=function(){ if(!tick){ tick=true; requestAnimationFrame(frame); } };
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
 })();
 /* centre the engraving sample on the clasp plate via true ink bounds (getBBox) */
 (function(){
