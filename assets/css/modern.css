@@ -142,3 +142,13 @@ body.chrome-dark .nav__brand,body.chrome-dark .nav__link,body.chrome-dark .nav__
 .gw__in{background:var(--bone-2);border-radius:var(--r-3);overflow:hidden;min-height:min(calc(100svh - var(--nav-h) - 24px),760px)!important}
 @media(max-width:700px){.gw{padding:8px 8px 0}.gw__in{border-radius:22px}}
 .reg__form h2{margin-bottom:var(--s-4)}
+
+/* nav: keep the links clear of the centred logo; below 1100px the menu button takes over */
+@media(min-width:861px){.nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:var(--s-5)}}
+.nav__links{gap:clamp(1rem,1.9vw,1.75rem);min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+@media(max-width:1100px){.nav__links{display:none}.menu-btn{display:grid}}
+@media(min-width:861px) and (max-width:1100px){.nav__brand{grid-column:2}.nav__right{grid-column:3}}
+
+/* section heads with a link: the link drops under the heading on phones */
+.hsec__head .link-u{white-space:nowrap}
+@media(max-width:700px){.hsec__head{flex-direction:column;align-items:flex-start;gap:.6rem}}
