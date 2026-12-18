@@ -406,7 +406,7 @@
 (function () {
   try {
     var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-    if (page === 'giveaway' || page === 'sale' || page === 'cuban' || page === 'index' || page === '' || page === 'about' || page === 'support' || page === 'product' || page === 'collection') return;
+    if (page === 'giveaway' || page === 'sale' || page === 'cuban' || page === 'waitlist' || page === 'index' || page === '' || page === 'about' || page === 'support' || page === 'product' || page === 'collection') return;
     if (document.querySelector('.give-strip, .cdbar') || !window.AXIA_CD) return;
     var a = null, built = '';
     window.AXIA_CD.run(function (st) {
@@ -523,8 +523,8 @@
    bracelet with orders over A$999 (no code: the bag adds it). */
 (function () {
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
-  // Skip the landing (root/index), the register page, product pages (size picker), checkout, legal pages, and the authenticity check.
-  if (page === '' || page === 'index' || page === 'giveaway' || page === 'product' || page === 'checkout' || page === 'terms' || page === 'privacy' || page === 'genuine') return;
+  // Skip the homepage, the waitlist, the register page, product pages (size picker), checkout, legal pages, and the authenticity check.
+  if (page === '' || page === 'index' || page === 'waitlist' || page === 'giveaway' || page === 'product' || page === 'checkout' || page === 'terms' || page === 'privacy' || page === 'genuine') return;
   var KEY = 'axia_promo';
   function suppressed() {
     try { if (sessionStorage.getItem('axia_promo_s')) return true; } catch (e) {}

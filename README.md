@@ -3,7 +3,7 @@
 The storefront is the static site in this folder (HTML/CSS/vanilla JS). Products now come from **Cloud Firestore** and are managed in the **admin portal** (React + TypeScript, Vite) at `/admin`. Everything is served by a small Node server (`server/`) on **Firebase App Hosting** in the `axia-jewellery` project, which also runs Stripe checkout and sends order emails through Resend. App Hosting is connected to GitHub, so merging to `main` deploys.
 
 ```
-home.html, store.html, ...      storefront pages: / is home.html (the brand homepage), /store the store, /waitlist index.html (the sign-up page)
+index.html, store.html, ...     storefront pages: / is index.html (the brand homepage), /store the store, /waitlist the sign-up page
 assets/js/catalogue.js          loads products from Firestore, then runs page scripts
 assets/data/products.js         offline fallback: the public view (Coming soon pieces as teasers)
 private/catalogue.json          full catalogue, the seed source (git-ignored, written by export:products)

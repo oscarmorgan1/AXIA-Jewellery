@@ -112,13 +112,11 @@ export function staticSite(root) {
     }
     // The First Drop page became the giveaway page; old links and ads still land on it.
     if (m && m[1] === 'first-drop') return res.redirect(301, '/giveaway' + qs);
-    // The main address is the brand homepage (home.html); the store lives at /store whether the shop is open
+    // The main address is the brand homepage (index.html); the store lives at /store whether the shop is open
     // or not (the Open shop switch only decides whether checkout works). The sign-up page is /waitlist.
-    if (req.path === '/') return sendSitePage(req, res, 'home');
-    if (m && m[1] === 'waitlist' && !m[2]) return sendSitePage(req, res, 'index', '/waitlist').catch(next);
+    if (req.path === '/') return sendSitePage(req, res, 'index');
     if (!m || !pages.has(m[1])) return next();
-    if (m[1] === 'index') return res.redirect(301, '/waitlist' + qs);
-    if (m[1] === 'home') return res.redirect(301, '/' + qs);
+    if (m[1] === 'index') return res.redirect(301, '/' + qs);
     if (m[2]) return res.redirect(301, '/' + m[1] + qs);
     // A product merged into another: send its old link to the new page, on the width it was.
     if (m[1] === 'product' && typeof req.query.id === 'string') {
