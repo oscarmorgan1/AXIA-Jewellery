@@ -51,11 +51,30 @@
   .catc__t span{display:block;margin-top:.15rem;font-size:.875rem;color:rgba(255,255,255,.82)}
   @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-  /* --- products --- */
-  .home-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.5vw,20px)}
-  @media(max-width:1024px){.home-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(max-width:700px){.home-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.home-grid .card__body{padding:12px 14px 16px}}
-  .more{text-align:center;margin-top:clamp(1.5rem,3vw,2.25rem)}
+  /* --- bestsellers: warm panels, each holding an inset white card, with a caption underneath --- */
+  .bs{display:grid;grid-auto-flow:column;grid-auto-columns:min(52%,640px);gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:4px clamp(1rem,4vw,2.5rem) 8px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
+  .bs::-webkit-scrollbar{display:none}
+  .bsi{scroll-snap-align:start;display:block;color:inherit}
+  .bsi__panel{position:relative;aspect-ratio:4/3;border-radius:var(--r-3);overflow:hidden;display:grid;place-items:center;
+    background:radial-gradient(70% 60% at 80% 10%,rgba(232,214,196,.55),transparent 70%),#F1F0EE}
+  .bsi__card{width:min(58%,360px);background:#FFFFFF;border-radius:22px;padding:clamp(1rem,2vw,1.6rem);box-shadow:0 2px 6px rgba(0,0,0,.04),0 18px 40px rgba(0,0,0,.08);transition:transform .5s var(--ease-out)}
+  .bsi:hover .bsi__card{transform:translateY(-4px)}
+  .bsi__k{font-size:clamp(.95rem,1.3vw,1.15rem);font-weight:600;letter-spacing:-0.015em;margin-bottom:.8rem}
+  .bsi__ph{position:relative;aspect-ratio:1/.95;border-radius:18px 18px 56px 18px;overflow:hidden;background:#1D1D1F;color:#FFFFFF}
+  .bsi__ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0}
+  .bsi__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,0) 55%)}
+  .bsi__tag{position:absolute;z-index:2;top:12px;left:12px;font-size:.72rem;font-weight:700;color:#1D1D1F;background:#E7B36A;border-radius:999px;padding:.35em .75em}
+  .bsi__ov{position:absolute;z-index:2;left:clamp(.8rem,1.6vw,1.1rem);right:1rem;bottom:clamp(.8rem,1.6vw,1rem)}
+  .bsi__ov b{display:block;font-family:var(--font-display);font-size:clamp(1.05rem,1.8vw,1.45rem);font-weight:700;letter-spacing:-0.025em;line-height:1.1}
+  .bsi__ov span{display:block;margin-top:.2rem;font-size:.8125rem;color:rgba(255,255,255,.82)}
+  .bsi__cap{margin-top:1.1rem;font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.5;color:var(--ink-tertiary);max-width:46ch;letter-spacing:-0.01em}
+  .bsi__cap b{color:var(--ink);font-weight:650}
+  .bs-nav{display:flex;justify-content:flex-end;gap:.6rem;margin-top:clamp(1rem,2.5vw,1.75rem)}
+  .bs-nav button{width:44px;height:44px;border-radius:50%;background:#F1F0EE;display:grid;place-items:center;transition:background var(--dur-2) var(--ease),opacity var(--dur-2)}
+  .bs-nav button:hover{background:#E6E4E1}
+  .bs-nav button:disabled{opacity:.4;cursor:default}
+  .bs-nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
+  @media(max-width:760px){.bs{grid-auto-columns:86%}.bsi__card{width:72%}}
 
   /* --- story tiles: two big rounded cards --- */
   .story2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -166,8 +185,8 @@
   <section class="hsec" aria-labelledby="bsH">
     <div class="wrapx">
       <div class="hsec__head"><h2 class="tt" id="bsH">Bestsellers. <span>The pieces people come back for.</span></h2><a class="link-u" href="collection">Shop all &rsaquo;</a></div>
-      <div class="home-grid" id="homeBest"></div>
-      <div class="more"><a class="btn btn--primary" href="collection">See every piece</a></div>
+      <div class="bs" id="homeBest"></div>
+      <div class="bs-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
   </section>
 
@@ -300,7 +319,25 @@
     return '<a class="card" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="card__media">'+bdg+media+'<span class="card__edge"></span></div><div class="card__body"><div class="card__name">'+p.name+'</div><div class="card__meta">'+meta+'</div><div class="card__price num'+(deal?' card__price--deal':'')+'">'+price+'</div></div></a>';
   }
   const fill=(sel,list)=>{const el=$(sel); if(el) el.innerHTML=list.map(card).join('');};
-  fill('#homeBest',['tennis-chain','two-row-flat-cuban-bracelet-12mm','cross-set','tennis-bracelet','iced-cuban-bracelet-5mm','square-halo-tennis-bracelet','classic-cuban-bracelet-10mm','prong-cuban-bracelet-10mm'].map(byId));
+  const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const KIND={chain:'Chain',bracelet:'Bracelet',pendant:'Pendant',necklace:'Necklace',ring:'Ring',earrings:'Earrings'};
+  function bsItem(p){ if(!p) return '';
+    const ph=(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||(p.widths&&((p.widths.find(w=>w.image)||{}).image))||'';
+    const price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+    const kind=(p.set?'Matching set':(KIND[p.cat]||'Piece'))+' · '+((p.col&&p.col.length>1)?p.col.length+' colours':'925 silver');
+    const desc=String(p.desc||'').split(/(?<=\.)\s/)[0]||'Hand-set VVS moissanite in 925 sterling silver.';
+    const w=p.width?' '+esc(p.width):'';
+    return '<a class="bsi" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="bsi__panel"><div class="bsi__card"><div class="bsi__k">'+esc(kind)+'</div><div class="bsi__ph">'
+      +(p.badge?'<span class="bsi__tag">'+esc(p.badge)+'</span>':'')
+      +(ph?'<img data-src '+AXIA_IMG(ph,'(max-width: 760px) 60vw, 360px')+' alt="'+esc(p.name)+'" loading="lazy">':'')
+      +'<div class="bsi__ov"><b>'+esc(p.name)+'</b><span>'+price+'</span></div></div></div></div>'
+      +'<p class="bsi__cap"><b>'+esc(p.name)+'.</b> '+esc(desc)+'</p></a>';
+  }
+  { const el=$('#homeBest'); if(el){ el.innerHTML=['tennis-chain','two-row-flat-cuban-bracelet-12mm','cross-set','tennis-bracelet','iced-cuban-bracelet-5mm','square-halo-tennis-bracelet','classic-cuban-bracelet-10mm','prong-cuban-bracelet-10mm'].map(byId).map(bsItem).join('');
+      const [prev,next]=$$('.bs-nav button');
+      const upd=()=>{ prev.disabled=el.scrollLeft<4; next.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-4; };
+      [prev,next].forEach(b=>b.addEventListener('click',()=>{ const it=el.querySelector('.bsi'); el.scrollBy({left:(+b.dataset.dir)*(it?it.offsetWidth+20:el.clientWidth*.6),behavior:'smooth'}); }));
+      el.addEventListener('scroll',upd,{passive:true}); upd(); } }
   // render injected arts
   $$('[data-cg="tennis"]').forEach(x=>window.AXIA_art.tennis(x));
   $$('[data-cg="cross"]').forEach(x=>window.AXIA_art.cross(x));
