@@ -73,22 +73,23 @@
   .bs-nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
   @media(max-width:760px){.bs{grid-auto-columns:78%}}
 
-  /* --- story tiles: full-bleed photo rectangles, copy over the bottom --- */
-  .story2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-  .stile{position:relative;display:flex;align-items:flex-end;aspect-ratio:1/1;overflow:hidden;color:#FFFFFF;background:#1D1D1F;isolation:isolate}
-  .stile__m{position:absolute;inset:0;z-index:-2}
-  .stile__m img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
-  .stile:hover .stile__m img{transform:scale(1.04)}
-  .stile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 65%)}
-  .stile__t{padding:clamp(1.5rem,3.5vw,2.75rem)}
-  .stile__eye{display:block;font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.35rem}
-  .stile .stile__eye{color:#F0B27A}
-  .stile h3{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-0.04em}
-  .stile p{margin-top:.6rem;color:rgba(255,255,255,.82);font-size:1.0625rem;max-width:38ch;line-height:1.5}
-  .stile__go{display:inline-flex;align-items:center;gap:.4em;margin-top:1.1rem;font-weight:600;font-size:.9375rem;color:#FFFFFF}
+  /* --- story rows: editorial split, photo one side and copy the other, alternating --- */
+  .story2{display:grid;gap:12px;margin-top:12px}
+  .stile{display:grid;grid-template-columns:1.15fr 1fr;background:var(--white);color:var(--ink);min-height:440px}
+  .stile:nth-child(even){grid-template-columns:1fr 1.15fr}
+  .stile:nth-child(even) .stile__m{order:2}
+  .stile__m{position:relative;overflow:hidden;min-height:320px}
+  .stile__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+  .stile:hover .stile__m img{transform:scale(1.03)}
+  .stile__t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,5vw,4.5rem)}
+  .stile__eye{display:block;font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.5rem}
+  .stile h3{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,3.8vw,3rem);line-height:1.04;letter-spacing:-0.04em}
+  .stile p{margin-top:.8rem;color:var(--ink-secondary);font-size:1.0625rem;max-width:36ch;line-height:1.55}
+  .stile__go{display:inline-flex;align-items:center;gap:.45em;margin-top:1.5rem;font-weight:600;font-size:.9375rem;color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:.3em;transition:border-color var(--dur-2) var(--ease)}
+  .stile:hover .stile__go{border-color:var(--ink)}
   .stile__go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform var(--dur-3) var(--ease)}
   .stile:hover .stile__go svg{transform:translateX(4px)}
-  @media(max-width:820px){.story2{grid-template-columns:1fr}.stile{aspect-ratio:4/5}}
+  @media(max-width:820px){.stile,.stile:nth-child(even){grid-template-columns:1fr;min-height:0}.stile:nth-child(even) .stile__m{order:0}.stile__m{aspect-ratio:4/3;min-height:0}.stile__t{padding:1.75rem 1.5rem 2rem}}
 
   /* --- the Cuban: a pinned panel that grows to fill the screen, swaps its copy, then settles back --- */
   .cx{position:relative;height:300svh;margin-top:clamp(3.5rem,8vw,6rem)}
@@ -240,7 +241,7 @@
           <div class="stile__t">
             <span class="stile__eye">Free on every Cuban</span>
             <h3>Engraved by hand.</h3>
-            <p>A name, a date, the words you want kept close, inside the clasp.</p>
+            <p>A name, a date, the words you want kept close, engraved inside the clasp. Add it when you choose your Cuban.</p>
             <span class="stile__go">Engrave a Cuban <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
@@ -249,7 +250,7 @@
           <div class="stile__t">
             <span class="stile__eye">In every order</span>
             <h3>Ready to give.</h3>
-            <p>Every order ships in an AXIA box with a pouch and a care card.</p>
+            <p>Every order ships in a proper AXIA box with a pouch and a care card, ready to keep or to give.</p>
             <span class="stile__go">Packaging and gifting <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
