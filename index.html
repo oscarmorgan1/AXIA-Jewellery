@@ -74,8 +74,8 @@
   @media(max-width:760px){.bs{grid-auto-columns:78%}}
 
   /* --- story rows: editorial split, photo one side and copy the other, alternating --- */
-  .story2{display:grid;gap:12px;margin-top:12px}
-  .stile{display:grid;grid-template-columns:1.15fr 1fr;background:var(--white);color:var(--ink);min-height:460px}
+  .story2{display:grid;gap:12px;margin-top:clamp(2rem,4vw,3rem)}
+  .stile{display:grid;grid-template-columns:1.15fr 1fr;background:var(--white);color:var(--ink);min-height:460px;border-radius:var(--r-3);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 18px rgba(0,0,0,.04)}
   .stile:nth-child(even){grid-template-columns:1fr 1.15fr}
   .stile:nth-child(even) .stile__m{order:2}
   .stile__m{position:relative;overflow:hidden;min-height:320px}
