@@ -120,7 +120,7 @@ body.chrome-dark .nav__brand,body.chrome-dark .nav__link,body.chrome-dark .nav__
 .reveal.is-armed:not(.in){transform:translateY(12px)}
 
 /* ---------- Photo heroes: the dark photography stays dark, framed as a rounded media card ---------- */
-.chero,.shophero,.ttn-hero,.filmhero,.media-dark,.slide__link,.dark-vars{
+.chero,.shophero,.ttn-hero,.filmhero,.media-dark,.slide__link,.dark-vars,.sbn--photo,.sbn--obsidian{
   --obsidian:#111315; --obsidian-2:#191C1F; --obsidian-3:#22262A; --bone:#F4F1EA;
   --deep-01:#06080A; --deep-02:#07090C; --deep-03:#070A0E; --deep-04:#080A0E; --deep-05:#0A0C10; --deep-06:#0A0E13; --deep-07:#0B0E13; --deep-08:#0C0E12; --deep-09:#0D0F11; --deep-10:#0C0F14; --deep-11:#0E1012; --deep-12:#0D1015; --deep-13:#0F1114; --deep-14:#10141B; --deep-15:#12161B; --deep-16:#12161C; --deep-17:#141619; --deep-18:#13161C; --deep-19:#14171B; --deep-20:#14181E; --deep-21:#141B23; --deep-22:#171C23; --deep-23:#181C21; --deep-24:#171D26; --deep-25:#1C1E22; --deep-26:#1B1F26; --deep-27:#1C2024; --deep-28:#1A212C; --deep-29:#1C222A; --deep-30:#1A2230; --deep-31:#1C2A3A; --deep-32:#222933; --deep-33:#232A37; --deep-34:#2C343E; --deep-35:#2B3846;
   --on-dark:#FFFFFF; --on-dark-2:rgba(255,255,255,.80); --on-dark-3:rgba(255,255,255,.64);
@@ -173,3 +173,12 @@ body.chrome-dark .nav__brand,body.chrome-dark .nav__link,body.chrome-dark .nav__
 .xmas .nav .nav__brand::after,.xmas .foot__brand .nav__brand::after{content:"";position:absolute;z-index:1;pointer-events:none;right:-1.95em;bottom:-0.12em;width:1.75em;height:1.02em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cdefs%3E%3CradialGradient id='r' cx='.35' cy='.33' r='.75'%3E%3Cstop offset='0' stop-color='%23FF6B6B'/%3E%3Cstop offset='.55' stop-color='%23C8202F'/%3E%3Cstop offset='1' stop-color='%237A0F1A'/%3E%3C/radialGradient%3E%3CradialGradient id='o' cx='.35' cy='.33' r='.75'%3E%3Cstop offset='0' stop-color='%23FFF1B8'/%3E%3Cstop offset='.55' stop-color='%23D4A93E'/%3E%3Cstop offset='1' stop-color='%238A6418'/%3E%3C/radialGradient%3E%3CradialGradient id='s' cx='.35' cy='.33' r='.75'%3E%3Cstop offset='0' stop-color='%23FFFFFF'/%3E%3Cstop offset='.55' stop-color='%23C9D6DE'/%3E%3Cstop offset='1' stop-color='%237C8A94'/%3E%3C/radialGradient%3E%3ClinearGradient id='t' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23D4A93E'/%3E%3Cstop offset='.5' stop-color='%23FFF1B8'/%3E%3Cstop offset='1' stop-color='%23D4A93E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M1 25 Q8 20 15 24 T29 24 T47 22' fill='none' stroke='url(%23t)' stroke-width='2.2' stroke-linecap='round' stroke-dasharray='1.2 1.1'/%3E%3Cpath d='M1 25 Q8 20 15 24 T29 24 T47 22' fill='none' stroke='%23E9C76A' stroke-width='.7' stroke-linecap='round'/%3E%3Crect x='12.2' y='5.2' width='4.6' height='2.6' rx='.7' fill='%23C9A24B'/%3E%3Ccircle cx='14.5' cy='15.4' r='8' fill='url(%23r)'/%3E%3Cellipse cx='11.7' cy='12.2' rx='2.2' ry='1.4' fill='%23fff' opacity='.55' transform='rotate(-30 11.7 12.2)'/%3E%3Crect x='26.6' y='10.4' width='3.8' height='2.2' rx='.6' fill='%23C9A24B'/%3E%3Ccircle cx='28.5' cy='18.6' r='6.4' fill='url(%23o)'/%3E%3Cellipse cx='26.3' cy='16.1' rx='1.7' ry='1.1' fill='%23fff' opacity='.6' transform='rotate(-30 26.3 16.1)'/%3E%3Crect x='38.3' y='12.6' width='3.2' height='1.9' rx='.5' fill='%23C9A24B'/%3E%3Ccircle cx='39.9' cy='19.4' r='5.2' fill='url(%23s)'/%3E%3Cellipse cx='38.1' cy='17.4' rx='1.4' ry='.9' fill='%23fff' opacity='.7' transform='rotate(-30 38.1 17.4)'/%3E%3C/svg%3E") center bottom/contain no-repeat}
 @media(max-width:860px){.xmas .nav .nav__brand::after{display:none}}
 .xmas .foot__brand .nav__brand::after{bottom:0.22em}
+
+/* sale banner (Admin > Promotions): dark themes keep white type; the button changes colour on hover instead of moving,
+   because a transform made it the containing block of the whole-banner link and the hover flickered */
+.sbn__cta{transition:background-color .2s ease,color .2s ease!important}
+.sbn__cta:hover{transform:none!important;opacity:1!important;filter:brightness(.94)}
+.sbn--photo .sbn__cta,.sbn--obsidian .sbn__cta{background:#FFFFFF;color:#1D1D1F}
+.sbn--photo .sbn__h,.sbn--obsidian .sbn__h,.sbn--photo .sbn__cd b,.sbn--obsidian .sbn__cd b{color:#FFFFFF}
+.sbn{isolation:isolate}
+.sbn--photo::before{z-index:-1}
