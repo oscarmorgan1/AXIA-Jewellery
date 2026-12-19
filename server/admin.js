@@ -22,6 +22,7 @@ import { adminReturnRoutes } from './returns.js';
 import { deletePromo, deleteSupplier, deleteOrder, eraseCustomer } from './deletes.js';
 import { systemStatus } from './status.js';
 import { adminMarketingRoutes } from './marketing.js';
+import { adminManualOrderRoutes } from './manual-orders.js';
 import { previewMigration, applyMigration, undoMigration, listMigrations } from './migrate-variants.js';
 
 /**
@@ -447,6 +448,7 @@ export function adminRoutes() {
   router.post('/api/admin/media/reset', handle(req => resetVideo(str(req.body.slot, 20))));
   router.use(adminReturnRoutes(handle));
   router.use(adminMarketingRoutes(handle));
+  router.use(adminManualOrderRoutes(handle));
   router.get('/api/admin/promos', handle(listPromos));
   router.post('/api/admin/promos', handle(createPromo));
   router.post('/api/admin/promos/:id/active', handle(setPromoActive));

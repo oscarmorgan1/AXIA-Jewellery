@@ -13,6 +13,7 @@ const ProductEdit = lazy(() => import('./pages/ProductEdit'));
 const Margins = lazy(() => import('./pages/Margins'));
 const Orders = lazy(() => import('./pages/Orders'));
 const OrderDetail = lazy(() => import('./pages/OrderDetail'));
+const NewOrder = lazy(() => import('./pages/NewOrder'));
 const Promos = lazy(() => import('./pages/Promos'));
 const Promotions = lazy(() => import('./pages/Promotions'));
 const Giveaways = lazy(() => import('./pages/Giveaways'));
@@ -69,6 +70,7 @@ export default function App() {
         <Route path="inbox" element={<InboxPage />} />
         <Route path="margins" element={<Margins />} />
         <Route path="orders" element={<Orders />} />
+        <Route path="orders/new" element={<NewOrder />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="returns" element={<Returns />} />
         <Route path="returns/:id" element={<ReturnDetail />} />

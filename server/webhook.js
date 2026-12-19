@@ -16,6 +16,7 @@ import { emailEntry, historyEntry, push, upsertCustomer, customerId } from './or
 import { sendAccountInvite } from './account.js';
 import { syncOrder } from './sync.js';
 import { wasDeleted } from './deletes.js';
+import { markStripePaid } from './manual-orders.js';
 
 const cents = n => (n || 0) / 100;
 
@@ -66,6 +67,8 @@ async function buildOrder(sessionId) {
   return {
     orderNumber: orderNumber(s.id),
     status: paid ? 'paid' : 'pending',
+    source: 'online',
+    payment: { method: 'stripe', status: paid ? 'paid' : 'unpaid' },
     customer: { name: cd.name || ship.name || '', email: cd.email || '', phone: cd.phone || '' },
     shipping: {
       name: ship.name || '',
@@ -106,7 +109,7 @@ async function recordCheckout(sessionId, siteUrl) {
     // A later event (e.g. a delayed payment clearing) only moves the status forward.
     const prev = existing.data().status;
     if (prev === 'pending' && order.status === 'paid') {
-      await ref.update({ status: 'paid', statusHistory: push(historyEntry('paid', 'stripe')), updatedAt: FieldValue.serverTimestamp() });
+      await ref.update({ status: 'paid', 'payment.status': 'paid', statusHistory: push(historyEntry('paid', 'stripe')), updatedAt: FieldValue.serverTimestamp() });
     }
   }
   // Every order creates or updates its customer record (repeat events are harmless).
@@ -180,9 +183,12 @@ export function webhookRoutes() {
       switch (event.type) {
         case 'checkout.session.completed':
         case 'checkout.session.async_payment_succeeded':
-          await recordCheckout(obj.id, siteUrl);
+          // A payment link for a manual order (server/manual-orders.js): that order is marked paid.
+          if (obj.metadata && obj.metadata.manualOrderId) await markStripePaid(obj.id, siteUrl);
+          else await recordCheckout(obj.id, siteUrl);
           break;
         case 'checkout.session.async_payment_failed': {
+          if (obj.metadata && obj.metadata.manualOrderId) break; // the manual order stays unpaid; a new link can be sent
           const ref = db.collection('orders').doc(obj.id);
           if ((await ref.get()).exists) {
             await ref.update({ status: 'cancelled', statusHistory: push(historyEntry('cancelled', 'stripe')), updatedAt: FieldValue.serverTimestamp() });
@@ -193,7 +199,7 @@ export function webhookRoutes() {
         case 'charge.refunded': {
           const pi = typeof obj.payment_intent === 'string' ? obj.payment_intent : obj.payment_intent && obj.payment_intent.id;
           const refundedAUD = Math.round(Number(obj.amount_refunded) || 0) / 100; // what Stripe has refunded so far, partial or full
-          if (obj.refunded) await setStatusByPaymentIntent(pi, 'refunded', { 'stripe.refundedAUD': refundedAUD });
+          if (obj.refunded) await setStatusByPaymentIntent(pi, 'refunded', { 'stripe.refundedAUD': refundedAUD, 'payment.status': 'refunded' });
           else if (pi) {
             const snap = await db.collection('orders').where('stripe.paymentIntent', '==', pi).limit(1).get();
             if (!snap.empty) await snap.docs[0].ref.update({ 'stripe.refundedAUD': refundedAUD, updatedAt: FieldValue.serverTimestamp() });

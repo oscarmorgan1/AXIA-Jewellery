@@ -1,10 +1,10 @@
 import { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { PenLine, Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { PenLine, Plus, Search } from 'lucide-react';
 import { useOrders, usePieces } from '../lib/data';
 import { orderPieceStage, stageLabel } from '../lib/pieces';
 import { aud } from '../lib/format';
-import { STATUS_LABEL, hasEngraving, itemCount, orderNo, statusClass } from '../lib/orders';
+import { STATUS_LABEL, hasEngraving, itemCount, orderNo, paymentOf, sourceOf, statusClass } from '../lib/orders';
 import type { Order, Piece } from '../types';
 import { SkeletonRows } from '../components/Skeleton';
 
@@ -22,14 +22,14 @@ export function OrdersTable({ orders, empty, pieces }: { orders: Order[]; empty:
         <tbody>
           {orders.map(o => (
             <tr key={o.id} className="clickable" onClick={() => nav(`/orders/${encodeURIComponent(o.id)}`)}>
-              <td>#{orderNo(o)}{o.stripe && o.stripe.livemode === false && <span className="chip chip--muted chip--plain" style={{ marginLeft: 6 }}>Test</span>}</td>
+              <td>#{orderNo(o)}{o.stripe && o.stripe.livemode === false && <span className="chip chip--muted chip--plain" style={{ marginLeft: 6 }}>Test</span>}{sourceOf(o) === 'manual' && <span className="chip chip--muted chip--plain" style={{ marginLeft: 6 }} title={o.createdBy ? `Made in the portal by ${o.createdBy}` : 'Made in the portal'}>Manual</span>}</td>
               <td>{o.createdAt ? o.createdAt.toDate().toLocaleDateString('en-AU', { day: 'numeric', month: 'short', year: 'numeric' }) : '–'}</td>
               <td>{o.customer?.name || o.customer?.email || '–'}</td>
               <td>
                 {(o.items || []).map(i => i.name).join(', ') || '–'}
                 {hasEngraving(o) && <span className="chip chip--ice chip--plain" style={{ marginLeft: 6 }} title="Has custom engraving"><PenLine size={12} /> Engraving</span>}
               </td>
-              <td>{statusChip(o.status)}{pieces && ['paid', 'in_progress'].includes(o.status || '') && (() => {
+              <td>{statusChip(o.status)}{sourceOf(o) === 'manual' && paymentOf(o).status === 'unpaid' && o.status !== 'pending' && !['cancelled', 'refunded'].includes(o.status || '') && <span className="chip chip--warn chip--plain" style={{ marginLeft: 6 }}>Not paid</span>}{pieces && ['paid', 'in_progress'].includes(o.status || '') && (() => {
                 const st = stageLabel(orderPieceStage(o, pieces));
                 return <small className="muted" style={{ display: 'block', marginTop: 4 }}>{st.text}</small>;
               })()}</td>
@@ -44,6 +44,7 @@ export function OrdersTable({ orders, empty, pieces }: { orders: Order[]; empty:
 }
 
 type Filter = 'open' | 'shipped' | 'done' | 'all';
+type Source = 'any' | 'online' | 'manual';
 const OPEN = ['pending', 'paid', 'in_progress', 'in_return'];
 
 export default function Orders() {
@@ -51,6 +52,7 @@ export default function Orders() {
   const { data: pieces } = usePieces();
   const [q, setQ] = useState('');
   const [filter, setFilter] = useState<Filter>('open');
+  const [source, setSource] = useState<Source>('any');
   const counts = {
     open: data.filter(o => OPEN.includes(o.status || 'pending')).length,
     shipped: data.filter(o => o.status === 'shipped').length,
@@ -64,12 +66,13 @@ export default function Orders() {
       if (filter === 'open' && !OPEN.includes(st)) return false;
       if (filter === 'shipped' && st !== 'shipped') return false;
       if (filter === 'done' && !['fulfilled', 'cancelled', 'refunded'].includes(st)) return false;
+      if (source !== 'any' && sourceOf(o) !== source) return false;
       return !s || JSON.stringify([o.id, o.orderNumber, o.customer, o.promotionCode, o.items?.map(i => [i.name, i.engraving])]).toLowerCase().includes(s);
     });
-  }, [data, q, filter]);
+  }, [data, q, filter, source]);
   return (
     <>
-      <div className="page-head"><h1>Orders</h1></div>
+      <div className="page-head"><h1>Orders</h1><span className="spacer" /><Link className="btn btn--primary" to="/orders/new"><Plus size={16} /> New order</Link></div>
       <div className="card">
         <div className="card__head">
           <div className="segmented">
@@ -78,6 +81,9 @@ export default function Orders() {
             ))}
           </div>
           <span className="spacer" />
+          <select className="select" style={{ width: 150, borderRadius: 999 }} value={source} onChange={e => setSource(e.target.value as Source)} aria-label="Source">
+            <option value="any">All sources</option><option value="online">Online</option><option value="manual">Manual</option>
+          </select>
           <div className="search"><Search size={16} /><input aria-label="Search orders" placeholder="Search orders, customers, engraving" value={q} onChange={e => setQ(e.target.value)} /></div>
         </div>
         {error && <div className="notice notice--error">{error.message}</div>}

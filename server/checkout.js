@@ -119,7 +119,7 @@ export function checkoutRoutes() {
     try {
       const s = await stripe.checkout.sessions.retrieve(id, { expand: ['line_items'] });
       res.set('Cache-Control', 'no-store').json({
-        orderNumber: orderNumber(s.id),
+        orderNumber: (s.metadata && s.metadata.orderNumber) || orderNumber(s.id),
         paid: s.payment_status === 'paid' || s.payment_status === 'no_payment_required',
         status: s.status,
         email: (s.customer_details && s.customer_details.email) || '',

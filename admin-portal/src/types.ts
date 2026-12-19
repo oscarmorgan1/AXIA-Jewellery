@@ -185,6 +185,28 @@ export interface Order {
   emails?: OrderEmail[];
   statusHistory?: OrderHistory[];
   stripe?: { sessionId?: string; paymentIntent?: string; livemode?: boolean; receiptUrl?: string; card?: { brand: string; last4: string } | null; refundedAUD?: number };
+  /** Where it came from: the online checkout, or made in the portal (server/manual-orders.js). Missing means online. */
+  source?: 'online' | 'manual';
+  /** How it's paid and whether it has been. Older online orders may not have it: see paymentOf in lib/orders. */
+  payment?: OrderPayment;
+  /** No automatic emails for this order ("Don't send emails" when it was made, or no email address). */
+  emailsOff?: boolean;
+  /** Internal note, for manual orders. */
+  note?: string;
+  createdBy?: string;
+}
+
+export interface OrderPayment {
+  method: 'stripe' | 'manual';
+  status: 'paid' | 'unpaid' | 'refunded';
+  /** Cash, Bank transfer, Card in person, Stripe, Other. */
+  via?: string;
+  reference?: string;
+  paidAt?: Stamp | null;
+  recordedBy?: string;
+  paidTwice?: boolean;
+  /** The latest Stripe payment page for a manual order. */
+  link?: { url: string; sessionId: string; expiresAt?: Stamp; createdAt?: Stamp; emailedTo?: string | null } | null;
 }
 
 export type ReturnStatus = 'requested' | 'label_created' | 'received' | 'refunded' | 'replacement_sent' | 'closed' | 'declined' | 'withdrawn';
