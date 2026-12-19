@@ -52,7 +52,6 @@ export default function Reviews() {
       <div className="card">
         <div className="card__head"><div>
           <h2>Review videos</h2>
-          <p className="card__sub">The same videos play on every product page, under the written reviews.</p>
         </div></div>
         {(error || reviews.error) && <div className="notice notice--error">{error || reviews.error?.message}</div>}
         {reviews.loading ? <div className="skeleton" style={{ height: 120 }} aria-hidden="true" />

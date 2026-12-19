@@ -35,7 +35,6 @@ export default function Login() {
   return (
     <AuthShell>
       <h1>Welcome back</h1>
-      <p className="auth__lede">Sign in to run the AXIA store.</p>
       {usingEmulators && <span className="env-badge">Local emulators</span>}
       <button type="button" className="btn auth__btn" disabled={busy} onClick={() => run(() => signInWithPopup(auth, new GoogleAuthProvider()))}>
         <GoogleG /> Continue with Google

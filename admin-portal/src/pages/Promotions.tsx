@@ -266,7 +266,7 @@ export default function Promotions() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Promotions</h1><p className="lede" style={{ margin: 0 }}>Sales that take a percentage off every piece, some collections or pieces you pick, with a banner and countdown on the home page. Your prices aren’t changed: the site and checkout work the sale price out from them.</p></div>
+        <h1>Promotions</h1>
         <span className="spacer" />
         <a className="btn" href={siteUrl('/')} target="_blank" rel="noreferrer">Open site <ArrowUpRight size={15} /></a>
         <button className="btn btn--primary" onClick={() => setPicking(true)}><Plus size={15} /> New promotion</button>

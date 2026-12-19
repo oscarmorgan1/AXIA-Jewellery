@@ -17,7 +17,7 @@ export default function OrderMargin({ order }: { order: Order }) {
 
   return (
     <div className="card order-margin">
-      <div className="card__head"><div><h2>Margin</h2><div className="card__sub">From what the customer paid{discounted ? ', after discounts' : ''}.</div></div></div>
+      <div className="card__head"><h2>Margin</h2></div>
       {none ? <div className="card__sub">Add factory costs on <Link to="/margins">Margins</Link> to see this order’s margin.</div> : (
         <dl className="kv">
           {discounted && <><dt>Full price</dt><dd>{aud(m.listAUD, 2)}</dd></>}
@@ -34,7 +34,6 @@ export default function OrderMargin({ order }: { order: Order }) {
         </dl>
       )}
       {!none && m.missing.length > 0 && <div className="card__sub" style={{ marginTop: 10, color: 'var(--warn)' }}>Leaves out {m.missing.join(', ')}: no factory cost.</div>}
-      {!none && <div className="card__sub" style={{ marginTop: 10 }}>GST off, then fees on the total paid and packaging per piece, as in Settings. Shipping charged isn’t counted.</div>}
     </div>
   );
 }

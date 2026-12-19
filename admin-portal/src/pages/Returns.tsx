@@ -26,7 +26,7 @@ function ReturnAddress() {
   }
   return (
     <div className="card" style={{ marginTop: 20 }}>
-      <div className="card__head"><div><h2><MapPin size={16} style={{ verticalAlign: -2 }} /> Return address</h2><div className="card__sub">Printed on return slips, and shown to customers once their label is ready.</div></div></div>
+      <div className="card__head"><div><h2><MapPin size={16} style={{ verticalAlign: -2 }} /> Return address</h2></div></div>
       <textarea className="textarea" rows={4} value={value} disabled={saved.loading} onChange={e => setValue(e.target.value)} placeholder={'AXIA Jewellery Returns\nStreet address\nSuburb STATE 2000'} />
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 12 }}>
         <button className="btn btn--primary" onClick={save} disabled={busy || saved.loading || value.trim() === saved.data.trim()}>{busy ? 'Saving…' : 'Save address'}</button>

@@ -183,7 +183,7 @@ export default function Giveaways() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Giveaways</h1><p className="lede" style={{ margin: 0 }}>Prize draws on the giveaway page, with a live countdown there and on the home page. Entering is signing up. The site shows the running giveaway that closes soonest.</p></div>
+        <h1>Giveaways</h1>
         <span className="spacer" />
         <a className="btn" href={siteUrl('/giveaway')} target="_blank" rel="noreferrer">Open giveaway page <ArrowUpRight size={15} /></a>
         <button className="btn btn--primary" onClick={() => setEditing(blank())}><Plus size={15} /> New giveaway</button>

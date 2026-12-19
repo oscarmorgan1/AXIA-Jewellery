@@ -64,7 +64,7 @@ export default function Inbox() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Inbox</h1><p className="lede" style={{ margin: 0 }}>Messages from the contact form on the Support page and from customer accounts.</p></div>
+        <h1>Inbox</h1>
         <span className="spacer" />
         <div className="segmented">
           {([['new', 'New'], ['done', 'Done'], ['all', 'All']] as [Filter, string][]).map(([k, l]) => (

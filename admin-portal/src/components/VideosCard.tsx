@@ -49,8 +49,7 @@ export default function VideosCard() {
   return (
     <div className="card">
       <div className="card__head">
-        <div><h2><Film size={18} style={{ verticalAlign: -3, marginRight: 6 }} />Site film</h2>
-          <div className="card__sub">One video for the waitlist (home) page and the store page. Upload any video and it’s converted for the web: sound removed, at most 20 seconds, a 1080p version for computers and a smaller 720p one for phones. Visitors only load it when it’s about to be seen.</div></div>
+        <div><h2><Film size={18} style={{ verticalAlign: -3, marginRight: 6 }} />Site film</h2></div>
       </div>
       {loadError && <div className="notice notice--error">{loadError.message}</div>}
       <div className="video-slot">

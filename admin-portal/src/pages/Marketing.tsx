@@ -48,8 +48,7 @@ export function TrackingCard({ tracking, onChange }: { tracking: Tracking; onCha
   }
   return (
     <div className="card mk-tracking">
-      <div className="card__head"><div><h2><Radio size={16} /> Connect results</h2>
-        <div className="card__sub">Emails send without this, but you’d only see how many went out. Connecting adds a webhook in Resend so deliveries, opens and clicks show up here, and turns on open and click tracking for {tracking.domain || 'your sending domain'}.</div></div>
+      <div className="card__head"><div><h2><Radio size={16} /> Connect results</h2></div>
         <button className="btn btn--primary" onClick={setUp} disabled={busy || !tracking.emailReady}>{busy ? 'Connecting…' : 'Connect Resend'}</button>
       </div>
       {!tracking.emailReady && <div className="notice notice--warn">Email isn’t set up on the server yet (RESEND_API_KEY or ORDER_EMAIL_FROM is missing).</div>}
@@ -85,7 +84,6 @@ function NewEmail({ onClose }: { onClose: () => void }) {
   }
   return (
     <Drawer title="New email" onClose={onClose}>
-      <div className="card__sub">Pick a starting point. Everything in it can be changed before anything is sent.</div>
       {error && <div className="notice notice--error">{error}</div>}
       <div className="mk-templates">
         {(templates || []).map(t => (
@@ -124,7 +122,6 @@ export default function Marketing() {
       <div className="page-head">
         <h1>Marketing</h1><span className="spacer" />
         <button className="btn btn--primary" onClick={() => setCreating(true)}><Plus size={16} /> New email</button>
-        <p className="lede">Email the waitlist in the AXIA style and see who opened and clicked. People who unsubscribed are never emailed.</p>
       </div>
       {error && <div className="notice notice--error">{error}</div>}
 

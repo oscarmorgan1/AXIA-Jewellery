@@ -101,7 +101,7 @@ export default function CustomerDetail() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20, minWidth: 0 }}>
           {p.open.length > 0 && (
             <div className="card">
-              <div className="card__head"><div><h2>Open orders</h2><div className="card__sub">New, in progress or shipped, not yet delivered.</div></div></div>
+              <div className="card__head"><div><h2>Open orders</h2></div></div>
               <OrdersTable orders={p.open} empty="" />
             </div>
           )}

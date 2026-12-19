@@ -75,7 +75,6 @@ export default function ReviewVideos({ videos, products, onError }: { videos: Re
 
   return (
     <div className="review-videos">
-      <small className="review-videos__help">Shown in this order in a carousel under the written reviews, on every product page. Pick the product in each video and a small card under it links to that product. Film them portrait. Any video works: it’s converted to a small 720p file with its sound kept, at most a minute long.</small>
       {videos.length > 0 && (
         <ul className="review-videos__list">
           {videos.map((v, i) => (
