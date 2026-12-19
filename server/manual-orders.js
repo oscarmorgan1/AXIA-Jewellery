@@ -24,7 +24,7 @@ import express from 'express';
 import { randomBytes } from 'node:crypto';
 import { FieldValue, Timestamp } from 'firebase-admin/firestore';
 import { db, stripe, getProduct, getPromotions } from './services.js';
-import { priceCart, CartError, GIFT_PRODUCT_ID } from './pricing.js';
+import { priceCart, CartError, GIFT_PRODUCT_ID, GIFT_THRESHOLD_AUD } from './pricing.js';
 import { SHIPPING, setMeta } from './checkout.js';
 import { confirmationEmail, paymentLinkEmail, sendEmail } from './email.js';
 import { emailEntry, historyEntry, push, upsertCustomer, customerId } from './orders.js';
@@ -113,9 +113,50 @@ async function findPromo(code) {
  * A promo code that can't be used comes back as `promoError`, so the form can
  * still show the rest.
  */
+/** A discount the admin typed: { type: 'pct' | 'amount', value }, or null. `max` caps an amount (cents). */
+function cleanDiscount(raw, maxCents) {
+  if (!raw || typeof raw !== 'object') return null;
+  const type = raw.type === 'amount' ? 'amount' : 'pct';
+  const value = Math.round(Number(raw.value) * 100) / 100;
+  if (!(value > 0)) return null;
+  const off = type === 'pct' ? Math.round(maxCents * Math.min(value, 100) / 100) : Math.min(cents(value), maxCents);
+  return { type, value: type === 'pct' ? Math.min(value, 100) : value, cents: off };
+}
+
+/**
+ * The admin's own changes to each line: a custom unit price (replaces the catalogue
+ * and promotion price) and a discount off the line (% or A$ off the line's total).
+ * `listPriceAUD` keeps the catalogue price so the order shows what came off.
+ */
+function adjustLines(lines, raws) {
+  for (const [i, l] of lines.entries()) {
+    const a = (raws && raws[i]) || {};
+    const catalogue = l.listPriceAUD || l.priceAUD;
+    const custom = a.priceAUD === '' || a.priceAUD == null ? NaN : Number(a.priceAUD);
+    if (Number.isFinite(custom) && custom >= 0 && Math.round(custom * 100) !== cents(l.priceAUD)) {
+      l.priceAUD = money(cents(custom));
+      l.customPrice = true;
+      l.promo = null; // their price is the price
+      delete l.listPriceAUD;
+    }
+    const d = cleanDiscount(a.discount, cents(l.priceAUD) * l.qty);
+    if (d) {
+      l.lineDiscount = { type: d.type, value: d.value, amountAUD: money(d.cents) };
+      l.priceAUD = money(Math.round((cents(l.priceAUD) * l.qty - d.cents) / l.qty));
+    }
+    if (catalogue > l.priceAUD) l.listPriceAUD = catalogue;
+    else delete l.listPriceAUD;
+  }
+  return lines;
+}
+
 export async function quoteManual(body = {}) {
   const promotions = await getPromotions();
-  const { lines, subtotalAUD, gift } = await priceCart(body.items, getProduct, { giftLength: body.giftLength, promotions });
+  const priced = await priceCart(body.items, getProduct, { giftLength: body.giftLength, promotions });
+  const lines = adjustLines(priced.lines, Array.isArray(body.items) ? body.items : []);
+  const subtotalAUD = money(lines.reduce((a, l) => a + cents(l.priceAUD) * l.qty, 0));
+  // The free gift goes with what's actually charged, as at checkout.
+  const gift = priced.gift && subtotalAUD > GIFT_THRESHOLD_AUD ? priced.gift : null;
   const used = lines.filter(l => l.promo).map(l => l.promo);
   const ship = MANUAL_SHIPPING.find(s => s.id === str(body.shipping && body.shipping.method, 20)) || MANUAL_SHIPPING[0];
 
@@ -132,7 +173,10 @@ export async function quoteManual(body = {}) {
     }
   }
   const subtotal = cents(subtotalAUD);
-  const discount = promo ? Math.round(subtotal * promo.percentOff / 100) : 0;
+  const promoCents = promo ? Math.round(subtotal * promo.percentOff / 100) : 0;
+  // A discount off the whole order, after the promo code.
+  const od = cleanDiscount(body.discount, subtotal - promoCents);
+  const discount = promoCents + (od ? od.cents : 0);
   const shipping = cents(ship.amountAUD);
 
   // The free gift's lengths, so the form can offer them.
@@ -146,7 +190,9 @@ export async function quoteManual(body = {}) {
     promotions: [...new Set(used.map(p => p.name))],
     storeDiscountPct: used.reduce((a, p) => Math.max(a, p.pct), 0),
     shipping: { id: ship.id, name: ship.name, amountAUD: ship.amountAUD },
-    subtotalAUD: money(subtotal), discountAUD: money(discount), shippingAUD: money(shipping),
+    subtotalAUD: money(subtotal), discountAUD: money(discount), promoDiscountAUD: money(promoCents),
+    orderDiscount: od ? { type: od.type, value: od.value, amountAUD: money(od.cents) } : null,
+    shippingAUD: money(shipping),
     totalAUD: money(subtotal - discount + shipping),
   };
 }
@@ -242,7 +288,7 @@ async function createPaymentLink(ref, req, { notify = true } = {}) {
   if (o.discountAUD > 0) {
     const coupon = await stripe.coupons.create({
       amount_off: cents(o.discountAUD), currency: 'aud', duration: 'once', max_redemptions: 1,
-      name: `${o.promotionCode || 'Discount'}`.slice(0, 40), metadata: { manualOrderId: ref.id },
+      name: [o.promotionCode, o.orderDiscount && 'Discount'].filter(Boolean).join(' + ').slice(0, 40) || 'Discount', metadata: { manualOrderId: ref.id },
     });
     discounts = [{ coupon: coupon.id }];
   }
@@ -297,7 +343,10 @@ async function createManualOrder(req) {
   const items = q.lines.map(l => ({
     id: l.id, name: l.name, options: l.options || '', width: l.width || '', length: l.length || '', colour: l.colour || '', engraving: l.engraving || '',
     qty: l.qty, priceAUD: l.priceAUD,
-    ...(l.listPriceAUD > l.priceAUD ? { listPriceAUD: l.listPriceAUD, promotion: `${l.promo.name} (${l.promo.pct}%)` } : {}),
+    ...(l.listPriceAUD > l.priceAUD ? { listPriceAUD: l.listPriceAUD } : {}),
+    ...(l.promo ? { promotion: `${l.promo.name} (${l.promo.pct}%)` } : {}),
+    ...(l.customPrice ? { customPrice: true } : {}),
+    ...(l.lineDiscount ? { lineDiscount: l.lineDiscount } : {}),
     image: l.image || '',
     ...(l.components ? { components: l.components.map(c => ({ id: c.id, name: c.name || c.id, width: c.width || '', length: c.length || '', colour: c.colour || 'Silver', priceAUD: c.priceAUD })) } : {}),
   }));
@@ -308,6 +357,7 @@ async function createManualOrder(req) {
     items,
     gift: q.gift ? { id: q.gift.id, name: q.gift.name, length: q.gift.length || '' } : null,
     subtotalAUD: q.subtotalAUD, discountAUD: q.discountAUD,
+    ...(q.orderDiscount ? { orderDiscount: q.orderDiscount, promoDiscountAUD: q.promoDiscountAUD } : {}),
     ...(q.storeDiscountPct ? { storeDiscountPct: q.storeDiscountPct } : {}),
     ...(q.promotions.length ? { promotions: q.promotions.join(', ') } : {}),
     promotionCode: q.promo ? q.promo.code : '', promotionCodeId: q.promo ? q.promo.promotionCodeId : '',

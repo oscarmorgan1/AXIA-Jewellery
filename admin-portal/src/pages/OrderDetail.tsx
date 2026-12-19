@@ -443,6 +443,7 @@ export default function OrderDetail() {
                       </ul>
                     )}
                     {(i.listPriceAUD || 0) > i.priceAUD && i.promotion && <small className="muted">{i.promotion}</small>}
+                    {(i.customPrice || i.lineDiscount) && <small className="muted">{[i.customPrice && 'Custom price', i.lineDiscount && `Line discount −${aud(i.lineDiscount.amountAUD, 2)}${i.lineDiscount.type === 'pct' ? ` (${i.lineDiscount.value}%)` : ''}`].filter(Boolean).join(' · ')}</small>}
                     {i.engraving && <div className="engrave-line"><PenLine size={13} /> Engraving: <span className="engrave-text">{i.engraving}</span></div>}
                     <div className="piece-slots">
                       {slots[n]?.assigned.map(p => (
@@ -472,7 +473,10 @@ export default function OrderDetail() {
             </div>
             <dl className="kv" style={{ marginTop: 16 }}>
               <dt>Subtotal</dt><dd>{aud(order.subtotalAUD, 2)}</dd>
-              {(order.discountAUD || 0) > 0 && <><dt>Discount{order.promotionCode ? ` (${order.promotionCode})` : ''}</dt><dd>−{aud(order.discountAUD, 2)}</dd></>}
+              {order.orderDiscount ? <>
+                {(order.promoDiscountAUD || 0) > 0 && <><dt>Promo code ({order.promotionCode})</dt><dd>−{aud(order.promoDiscountAUD, 2)}</dd></>}
+                <dt>Order discount{order.orderDiscount.type === 'pct' ? ` (${order.orderDiscount.value}%)` : ''}</dt><dd>−{aud(order.orderDiscount.amountAUD, 2)}</dd>
+              </> : (order.discountAUD || 0) > 0 && <><dt>Discount{order.promotionCode ? ` (${order.promotionCode})` : ''}</dt><dd>−{aud(order.discountAUD, 2)}</dd></>}
               <dt>Shipping{order.shipping?.method ? ` (${order.shipping.method})` : ''}</dt><dd>{order.shipping?.amountAUD ? aud(order.shipping.amountAUD, 2) : 'Free'}</dd>
               <dt><b>{paymentOf(order).status === 'unpaid' ? 'Total to pay' : 'Total paid'}</b></dt><dd>{aud(order.totalAUD, 2)}</dd>
             </dl>

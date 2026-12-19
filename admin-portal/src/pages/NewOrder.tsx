@@ -16,15 +16,17 @@ import type { Product } from '../types';
  */
 
 type Part = { width: string; length: string };
-type Line = { key: number; id: string; width: string; length: string; colour: string; engraving: string; q: number; parts: Part[] };
+type Discount = { type: 'pct' | 'amount'; value: string };
+type Line = { key: number; id: string; width: string; length: string; colour: string; engraving: string; q: number; parts: Part[]; price: string; discount: Discount };
 type Address = { line1: string; line2: string; city: string; state: string; postal_code: string; country: string };
 type Options = { shipping: { id: string; name: string; amountAUD: number }[]; paidVia: string[]; stripe: boolean };
-type QuoteLine = { id: string; name: string; options?: string; qty: number; priceAUD: number; listPriceAUD?: number; promo?: { name: string; pct: number } | null };
+type QuoteLine = { id: string; name: string; options?: string; qty: number; priceAUD: number; listPriceAUD?: number; promo?: { name: string; pct: number } | null; customPrice?: boolean; lineDiscount?: { type: string; value: number; amountAUD: number } };
 type Quote = {
   lines: QuoteLine[]; gift: { id: string; name: string; length: string } | null; giftLengths: string[];
   promo: { code: string; percentOff: number } | null; promoError: string; promotions: string[];
   shipping: { id: string; name: string; amountAUD: number };
-  subtotalAUD: number; discountAUD: number; shippingAUD: number; totalAUD: number;
+  subtotalAUD: number; discountAUD: number; promoDiscountAUD: number; shippingAUD: number; totalAUD: number;
+  orderDiscount: { type: string; value: number; amountAUD: number } | null;
 };
 type Created = { id: string; orderNumber: string; emails: string[]; link?: { url: string; emailed: boolean; emailTo: string | null }; linkError?: string };
 
@@ -32,7 +34,29 @@ const EMPTY_ADDRESS: Address = { line1: '', line2: '', city: '', state: '', post
 const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'];
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Sydney' });
 let nextKey = 1;
-const newLine = (): Line => ({ key: nextKey++, id: '', width: '', length: '', colour: '', engraving: '', q: 1, parts: [] });
+const NO_DISCOUNT: Discount = { type: 'pct', value: '' };
+const newLine = (): Line => ({ key: nextKey++, id: '', width: '', length: '', colour: '', engraving: '', q: 1, parts: [], price: '', discount: NO_DISCOUNT });
+const discountBody = (d: Discount) => (Number(d.value) > 0 ? { type: d.type, value: Number(d.value) } : null);
+
+/** "30% off", plus the promotion's name when it says more than the number. */
+export function promoLabel(p: { name: string; pct: number }) {
+  const name = (p.name || '').trim();
+  return name && !/^[\d\s%]*(off)?$/i.test(name) && !name.includes(`${p.pct}%`) ? `${name} · ${p.pct}% off` : name.includes(`${p.pct}%`) ? name : `${p.pct}% off`;
+}
+
+/** An amount box with a % / A$ switch, for line and order discounts. */
+function DiscountInput({ value, onChange, label }: { value: Discount; onChange: (d: Discount) => void; label: string }) {
+  return (
+    <div className="mo-disc">
+      <input className="input" inputMode="decimal" aria-label={label} placeholder="0" value={value.value}
+        onChange={e => onChange({ ...value, value: e.target.value.replace(/[^\d.]/g, '') })} />
+      <div className="segmented" role="group" aria-label={`${label} type`}>
+        <button type="button" className={value.type === 'pct' ? 'on' : ''} onClick={() => onChange({ ...value, type: 'pct' })}>%</button>
+        <button type="button" className={value.type === 'amount' ? 'on' : ''} onClick={() => onChange({ ...value, type: 'amount' })}>A$</button>
+      </div>
+    </div>
+  );
+}
 
 // Same rules as checkout (server/pricing.js isBuyable, canEngrave).
 const isBuyable = (p: Product) => !p.archived && !p.hidden && !p.titan && !(p.coll || []).includes('titans') && !p.mergedInto && !p.linkTo;
@@ -83,7 +107,7 @@ function LineEditor({ line, products, byId, priced, onChange, onRemove }: {
         <label className="field mo-line__product">Piece
           <select className="select" value={line.id} onChange={e => {
             const np = byId.get(e.target.value);
-            onChange({ id: e.target.value, ...(np ? defaults(np, byId) : {}) });
+            onChange({ id: e.target.value, price: '', discount: NO_DISCOUNT, ...(np ? defaults(np, byId) : {}) });
           }}>
             <option value="">Choose a piece…</option>
             {products.map(x => <option key={x.id} value={x.id}>{x.name}{x.set ? ' (set)' : ''}</option>)}
@@ -166,12 +190,24 @@ function LineEditor({ line, products, byId, priced, onChange, onRemove }: {
           <input className="input" maxLength={14} value={line.engraving} onChange={e => onChange({ engraving: e.target.value })} placeholder="Leave empty for none" />
         </label>
       )}
+      {p && (
+        <div className="mo-line__adjust">
+          <label className="field">Price each (A$)
+            <input className="input" inputMode="decimal" placeholder={priced && !priced.customPrice && !priced.lineDiscount ? String(priced.priceAUD) : 'Catalogue price'}
+              value={line.price} onChange={e => onChange({ price: e.target.value.replace(/[^\d.]/g, '') })} />
+          </label>
+          <label className="field">Line discount<DiscountInput label="Line discount" value={line.discount} onChange={d => onChange({ discount: d })} /></label>
+          {(line.price || line.discount.value) && <button className="btn btn--sm btn--ghost mo-line__reset" onClick={() => onChange({ price: '', discount: NO_DISCOUNT })}>Use catalogue price</button>}
+        </div>
+      )}
       <div className="mo-line__price">
         <button className="btn btn--sm btn--ghost" onClick={onRemove}><Trash2 size={14} /> Remove</button>
         {priced?.options && <small className="muted">{priced.options}</small>}
         <span className="spacer" />
-        {priced?.promo && <span className="chip chip--ice chip--plain">{priced.promo.name} {priced.promo.pct}% off</span>}
-        {priced && (priced.listPriceAUD || 0) > priced.priceAUD && <s className="muted">{aud(priced.listPriceAUD! * priced.qty)}</s>}
+        {priced?.promo && <span className="chip chip--ice chip--plain" title={priced.promo.name}>{promoLabel(priced.promo)}</span>}
+        {priced?.customPrice && <span className="chip chip--muted chip--plain">Custom price</span>}
+        {priced?.lineDiscount && <span className="chip chip--ice chip--plain">−{aud(priced.lineDiscount.amountAUD, 2)}{priced.lineDiscount.type === 'pct' ? ` (${priced.lineDiscount.value}%)` : ''}</span>}
+        {priced && (priced.listPriceAUD || 0) > priced.priceAUD && <s className="muted">{aud(priced.listPriceAUD! * priced.qty, 2)}</s>}
         {priced && <b>{aud(priced.priceAUD * priced.qty, 2)}</b>}
       </div>
     </div>
@@ -216,6 +252,7 @@ export default function NewOrder() {
   const [lines, setLines] = useState<Line[]>([newLine()]);
   const [shipping, setShipping] = useState('standard');
   const [promoCode, setPromoCode] = useState('');
+  const [orderDiscount, setOrderDiscount] = useState<Discount>(NO_DISCOUNT);
   const [giftLength, setGiftLength] = useState('');
   const [payMethod, setPayMethod] = useState<'stripe' | 'manual'>('stripe');
   const [paid, setPaid] = useState(true);
@@ -232,8 +269,9 @@ export default function NewOrder() {
 
   useEffect(() => { adminApi<Options>('/manual-orders/options').then(o => { setOpts(o); if (!o.stripe) setPayMethod('manual'); }).catch(e => setError(e.message)); }, []);
 
-  const items = lines.filter(l => l.id).map(l => ({ id: l.id, width: l.width, length: l.length, colour: l.colour, engraving: l.engraving, q: l.q, ...(l.parts.length ? { parts: l.parts } : {}) }));
-  const quoteBody = JSON.stringify({ items, shipping: { method: shipping }, promoCode: promoCode.trim(), giftLength });
+  const items = lines.filter(l => l.id).map(l => ({ id: l.id, width: l.width, length: l.length, colour: l.colour, engraving: l.engraving, q: l.q, ...(l.parts.length ? { parts: l.parts } : {}),
+    ...(l.price !== '' && Number.isFinite(Number(l.price)) ? { priceAUD: Number(l.price) } : {}), ...(discountBody(l.discount) ? { discount: discountBody(l.discount) } : {}) }));
+  const quoteBody = JSON.stringify({ items, shipping: { method: shipping }, promoCode: promoCode.trim(), giftLength, discount: discountBody(orderDiscount) });
   const seq = useRef(0);
   useEffect(() => {
     if (!items.length) { setQuote(null); setQuoteError(''); return; }
@@ -304,7 +342,7 @@ export default function NewOrder() {
       const r = await adminApi<Created>('/manual-orders', {
         customer: { name: customer.name, email, phone: customer.phone },
         shipping: { method: shipping, name: customer.name, address: pickup ? null : address },
-        items, giftLength, promoCode: promoCode.trim(),
+        items, giftLength, promoCode: promoCode.trim(), discount: discountBody(orderDiscount),
         payment: { method: payMethod, paid: payMethod === 'manual' && paid, via, reference },
         sendEmails, placedAt, note,
       });
@@ -432,7 +470,7 @@ export default function NewOrder() {
             </div>
             {!usingStripe && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 12 }}>
-                <div className="segmented">
+                <div className="segmented segmented--full">
                   <button className={paid ? 'on' : ''} onClick={() => setPaid(true)}>Paid</button>
                   <button className={!paid ? 'on' : ''} onClick={() => setPaid(false)}>Not paid yet</button>
                 </div>
@@ -454,11 +492,13 @@ export default function NewOrder() {
               <input className="input" style={{ textTransform: 'uppercase' }} placeholder="e.g. FREE15" value={promoCode} onChange={e => setPromoCode(e.target.value)} />
             </label>
             {quote?.promoError && <small className="mo-error">{quote.promoError}</small>}
+            <label className="field" style={{ marginTop: 12 }}>Order discount<DiscountInput label="Order discount" value={orderDiscount} onChange={setOrderDiscount} /></label>
             {quote ? (
               <dl className="kv" style={{ marginTop: 14 }}>
                 <dt>Subtotal</dt><dd>{aud(quote.subtotalAUD, 2)}</dd>
-                {quote.promotions.length > 0 && <><dt className="muted">Includes {quote.promotions.join(', ')}</dt><dd /></>}
-                {quote.discountAUD > 0 && <><dt>Discount ({quote.promo?.code}, {quote.promo?.percentOff}%)</dt><dd>−{aud(quote.discountAUD, 2)}</dd></>}
+                {quote.promotions.length > 0 && <><dt className="muted">Includes promotion: {[...new Set(quote.lines.filter(l => l.promo).map(l => promoLabel(l.promo!)))].join(', ')}</dt><dd /></>}
+                {quote.promoDiscountAUD > 0 && <><dt>Promo code ({quote.promo?.code}, {quote.promo?.percentOff}%)</dt><dd>−{aud(quote.promoDiscountAUD, 2)}</dd></>}
+                {quote.orderDiscount && <><dt>Order discount{quote.orderDiscount.type === 'pct' ? ` (${quote.orderDiscount.value}%)` : ''}</dt><dd>−{aud(quote.orderDiscount.amountAUD, 2)}</dd></>}
                 <dt>{quote.shipping.name.replace(/,.*$/, '')}</dt><dd>{quote.shippingAUD ? aud(quote.shippingAUD, 2) : 'Free'}</dd>
                 <dt><b>Total</b></dt><dd><b>{aud(quote.totalAUD, 2)}</b></dd>
               </dl>

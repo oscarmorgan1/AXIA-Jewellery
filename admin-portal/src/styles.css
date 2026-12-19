@@ -1007,3 +1007,11 @@ table.table { width: 100%; border-collapse: collapse; font-size: var(--text-md);
   .mo-line__main .mo-line__product { flex-basis: 100%; }
 }
 .mo-line__price .spacer { flex: 1; }
+.segmented--full { display: flex; }
+.segmented--full button { flex: 1; justify-content: center; }
+.mo-line__adjust { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.mo-line__adjust .field { flex: 0 1 180px; min-width: 140px; }
+.mo-disc { display: flex; gap: 6px; align-items: center; }
+.mo-disc .input { min-width: 0; flex: 1; }
+.mo-disc .segmented { flex: none; }
+.mo-line__reset { margin-bottom: 4px; }

@@ -94,7 +94,7 @@ function totals(order, label = 'Total paid (AUD)') {
   const row = (l, r, strong) => `<tr><td style="padding:5px 0;${font};font-size:14px;color:${strong ? C.ink : C.soft};${strong ? 'font-weight:700;' : ''}">${l}</td><td style="padding:5px 0;text-align:right;${font};font-size:14px;color:${C.ink};${strong ? 'font-weight:700;' : ''}">${r}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px">
     ${row('Subtotal', aud(order.subtotalAUD))}
-    ${order.discountAUD ? row('Discount' + (order.promotionCode ? ` (${esc(order.promotionCode)})` : ''), '-' + aud(order.discountAUD)) : ''}
+    ${order.discountAUD ? row((order.orderDiscount && order.promotionCode ? 'Discounts' : 'Discount') + (order.promotionCode ? ` (${esc(order.promotionCode)})` : ''), '-' + aud(order.discountAUD)) : ''}
     ${row(esc((order.shipping && order.shipping.method) || 'Shipping'), order.shipping && order.shipping.amountAUD ? aud(order.shipping.amountAUD) : 'Free')}
     <tr><td colspan="2" style="padding-top:8px;border-bottom:1px solid ${C.line}"></td></tr>
     ${row(label, aud(order.totalAUD), true)}
