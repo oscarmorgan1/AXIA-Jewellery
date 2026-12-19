@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Check, ChevronDown, ExternalLink, FileText, Gem, Gift, Mail, Package, PenLine, Plus, Receipt, Send, Trash2, Truck, Undo2 } from 'lucide-react';
+import { ArrowLeft, Check, ChevronDown, Copy, CreditCard, ExternalLink, FileText, Gem, Gift, Mail, Package, PenLine, Plus, Receipt, Send, StickyNote, Trash2, Truck, Undo2, Wallet } from 'lucide-react';
 import { siteUrl } from '../firebase';
 import { useOrders, usePieces, useReturns } from '../lib/data';
 import { OUTCOME_LABEL, RETURNABLE, isOpen, outcomeOf, returnChip, statusText, stepIndex, trackerSteps } from '../lib/returns';
@@ -10,7 +10,8 @@ import { isMaking, orderPieceStage, orderSlots, shortDate, stageLabel } from '..
 import { AssignPieceDrawer, PieceDrawer } from '../components/PieceDrawer';
 import { adminApi } from '../lib/api';
 import { aud } from '../lib/format';
-import { STATUS_LABEL, STATUS_OPTIONS, itemCount, orderNo } from '../lib/orders';
+import { PAYMENT_LABEL, STATUS_LABEL, STATUS_OPTIONS, itemCount, orderNo, paymentOf, sourceOf } from '../lib/orders';
+import { useConfirm } from '../components/Confirm';
 import Drawer from '../components/Drawer';
 import ConfirmDelete from '../components/ConfirmDelete';
 import { useToast } from '../components/Toast';
@@ -28,7 +29,8 @@ const BLOCKED = 'Your browser blocked the new tab. Allow pop-ups for the admin p
 function OrderActions({ order, pieces, stripeUrl, onMessage, onReturn, onDelete }: { order: Order; pieces: Piece[]; stripeUrl: string; onMessage: (m: string) => void; onReturn: () => void; onDelete: () => void }) {
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
-  const paid = !!order.stripe?.paymentIntent && order.status !== 'pending';
+  const stripePaid = !!order.stripe?.paymentIntent && order.status !== 'pending';
+  const paid = paymentOf(order).status !== 'unpaid' && order.status !== 'pending';
 
   useEffect(() => {
     if (!open) return;
@@ -55,7 +57,7 @@ function OrderActions({ order, pieces, stripeUrl, onMessage, onReturn, onDelete 
     if (!w) return onMessage(BLOCKED);
     let o = order;
     // The card used is on the Stripe charge; fetch it once so the invoice can name it.
-    if (paid && !order.stripe?.card) {
+    if (stripePaid && !order.stripe?.card) {
       try { const r = await receipt(); o = { ...order, stripe: { ...order.stripe, card: r.card } }; } catch { /* the invoice still works without it */ }
     }
     writeDocument(w, taxInvoiceHtml(o));
@@ -93,7 +95,7 @@ function OrderActions({ order, pieces, stripeUrl, onMessage, onReturn, onDelete 
           <button role="menuitem" onClick={invoice} disabled={!paid}><FileText size={16} /><span>Print tax invoice<small>{paid ? 'GST invoice for the customer' : 'Once the order is paid'}</small></span></button>
           <button role="menuitem" onClick={() => { setOpen(false); onReturn(); }} disabled={!RETURNABLE.includes(order.status || '')}><Undo2 size={16} /><span>Start a return<small>{RETURNABLE.includes(order.status || '') ? 'Pieces coming back, with a return slip' : order.status === 'in_return' ? 'A return is already open' : 'Once the order has shipped'}</small></span></button>
           <div className="menu__rule" role="separator" />
-          <button role="menuitem" onClick={stripeReceipt} disabled={!paid}><Receipt size={16} /><span>Stripe receipt<small>{paid ? 'The receipt Stripe emailed' : 'No payment yet'}</small></span></button>
+          <button role="menuitem" onClick={stripeReceipt} disabled={!stripePaid}><Receipt size={16} /><span>Stripe receipt<small>{stripePaid ? 'The receipt Stripe emailed' : paid ? 'Paid outside Stripe' : 'No payment yet'}</small></span></button>
           {stripeUrl && <a role="menuitem" href={stripeUrl} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}><ExternalLink size={16} /><span>Open in Stripe<small>Payment, refunds and disputes</small></span></a>}
           <div className="menu__rule" role="separator" />
           <button role="menuitem" className="menu__danger" onClick={() => { setOpen(false); onDelete(); }}><Trash2 size={16} /><span>Delete order<small>For test orders. Removes it everywhere</small></span></button>
@@ -109,13 +111,15 @@ const img = (src?: string) => !src ? '' : /^https?:/.test(src) ? src : siteUrl('
 const EMAIL_LABEL: Record<string, string> = {
   confirmation: 'Order confirmation', 'status:in_progress': 'In progress', 'status:shipped': 'Shipped',
   'status:fulfilled': 'Delivered', 'status:cancelled': 'Cancelled', message: 'Message from you', reply: 'Reply to inquiry',
+  'payment-link': 'Payment link', 'account-invite': 'Account invite',
 };
 
 /** Pick a new status, then confirm exactly what (if anything) gets emailed before it's saved. */
 function StatusDrawer({ order, pieces, initial, onClose, onDone, onAssign, onReturn }: { order: Order; pieces: Piece[]; initial?: string; onClose: () => void; onDone: (msg: string) => void; onAssign: (line: number) => void; onReturn: () => void }) {
   const current = order.status || 'pending';
   const [status, setStatus] = useState(initial || STATUS_OPTIONS.find(o => o.key !== current && o.key !== 'paid')?.key || 'in_progress');
-  const [notify, setNotify] = useState(true);
+  // "Don't send emails" on a manual order: status changes start with the email off too.
+  const [notify, setNotify] = useState(!order.emailsOff);
   const [tracking, setTracking] = useState<Tracking>({ carrier: order.tracking?.carrier || (/hand delivered/i.test(order.shipping?.method || '') ? 'Hand delivered by CEO' : 'Australia Post'), number: order.tracking?.number || '', url: order.tracking?.url || '' });
   const [note, setNote] = useState('');
   const [confirming, setConfirming] = useState(false);
@@ -256,6 +260,118 @@ function ReturnCard({ ret }: { ret: Return }) {
   );
 }
 
+const PAID_VIA = ['Cash', 'Bank transfer', 'Card in person', 'Other'];
+
+/** Records a payment made outside Stripe on a manual order. */
+function MarkPaidDrawer({ order, onClose, onDone }: { order: Order; onClose: () => void; onDone: (m: string) => void }) {
+  const [via, setVia] = useState('Cash');
+  const [reference, setReference] = useState('');
+  const email = order.customer?.email || '';
+  const canEmail = !!email && !order.emailsOff && !(order.emails || []).some(e => e.type === 'confirmation' && e.status === 'sent');
+  const [notify, setNotify] = useState(canEmail);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  async function save() {
+    setBusy(true); setError('');
+    try {
+      const r = await adminApi<{ emails?: string[] }>(`/orders/${encodeURIComponent(order.id)}/payment`, { status: 'paid', via, reference, notify: notify && canEmail });
+      onDone(`Marked paid (${via.toLowerCase()})${r.emails?.length ? `, emailed the ${r.emails.join(' and ')} to ${email}` : ''}`);
+    } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+  return (
+    <Drawer title={`Mark #${orderNo(order)} paid`} onClose={onClose} footer={<>
+      <button className="btn" onClick={onClose} disabled={busy}>Cancel</button>
+      <span className="spacer" style={{ flex: 1 }} />
+      <button className="btn btn--primary" onClick={save} disabled={busy}>{busy ? 'Saving…' : notify && canEmail ? 'Mark paid and email' : 'Mark paid'}</button>
+    </>}>
+      {error && <div className="notice notice--error">{error}</div>}
+      <p className="card__sub">{aud(order.totalAUD, 2)} received outside Stripe.{order.payment?.link ? ' The open Stripe link is closed so it can’t be paid twice.' : ''}</p>
+      <label className="field">Paid by
+        <select className="select" value={via} onChange={e => setVia(e.target.value)}>{PAID_VIA.map(v => <option key={v}>{v}</option>)}</select>
+      </label>
+      <label className="field">Reference (optional)<input className="input" placeholder="Receipt or transfer reference" value={reference} onChange={e => setReference(e.target.value)} /></label>
+      <label className="check"><input type="checkbox" checked={notify && canEmail} disabled={!canEmail} onChange={e => setNotify(e.target.checked)} />
+        {canEmail ? `Email the order confirmation to ${email}` : !email ? 'No email on this order' : order.emailsOff ? 'Emails are off for this order' : 'They’ve already had the confirmation'}</label>
+      {order.status === 'pending' && <div className="notice notice--ok">The order moves from Awaiting payment to New.</div>}
+    </Drawer>
+  );
+}
+
+/** How the order is paid: Stripe at checkout, a Stripe link, or recorded by hand. */
+function PaymentCard({ order, stripeUrl, test, onMessage }: { order: Order; stripeUrl: string; test: boolean; onMessage: (m: string) => void }) {
+  const confirm = useConfirm();
+  const [marking, setMarking] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const manual = sourceOf(order) === 'manual';
+  const pay = paymentOf(order);
+  const link = order.payment?.link;
+  const linkExpired = !!link?.expiresAt && link.expiresAt.toDate().getTime() < Date.now();
+  const email = order.customer?.email || '';
+  const closed = ['cancelled', 'refunded'].includes(order.status || '');
+  const canEmail = !!email && !order.emailsOff;
+
+  async function sendLink() {
+    const ok = await confirm({
+      title: link ? 'Make a new payment link?' : 'Make a Stripe payment link?',
+      body: <>
+        <p>A Stripe page to pay {aud(order.totalAUD, 2)} by card, open for about 24 hours.{link && !linkExpired ? ' The current link stops working.' : ''}</p>
+        <div className={`notice ${canEmail ? 'notice--warn' : 'notice--ok'}`}>{canEmail ? <>It’s emailed to <b>{email}</b> straight away.</> : 'Nothing is emailed: copy the link and send it yourself.'}</div>
+      </>,
+      confirmLabel: canEmail ? 'Make and email link' : 'Make link', tone: 'primary',
+    });
+    if (!ok) return;
+    setBusy(true);
+    try {
+      const r = await adminApi<{ url: string; emailed: boolean; emailTo: string | null }>(`/orders/${encodeURIComponent(order.id)}/payment-link`, { notify: canEmail });
+      onMessage(r.emailed ? `Payment link emailed to ${r.emailTo}` : 'Payment link ready to copy');
+    } catch (e) { onMessage((e as Error).message); } finally { setBusy(false); }
+  }
+
+  async function markUnpaid() {
+    const ok = await confirm({ title: 'Mark as not paid?', body: <p>Takes the recorded payment off.{order.status === 'paid' ? ' The order goes back to Awaiting payment.' : ''} Nothing is emailed.</p>, confirmLabel: 'Mark not paid', tone: 'warn' });
+    if (!ok) return;
+    setBusy(true);
+    try { await adminApi(`/orders/${encodeURIComponent(order.id)}/payment`, { status: 'unpaid' }); onMessage('Marked not paid'); }
+    catch (e) { onMessage((e as Error).message); } finally { setBusy(false); }
+  }
+
+  const copy = (url: string) => navigator.clipboard.writeText(url).then(() => onMessage('Payment link copied'), () => onMessage('Couldn’t copy. Select the link and copy it.'));
+
+  return (
+    <div className="card">
+      <div className="card__head"><h2>Payment</h2><span className="spacer" />
+        <span className={`chip ${pay.status === 'paid' ? 'chip--good' : pay.status === 'refunded' ? 'chip--bad' : 'chip--warn'}`}>{PAYMENT_LABEL[pay.status]}</span>
+      </div>
+      <dl className="kv">
+        <dt>Source</dt><dd>{manual ? 'Manual order' : 'Online checkout'}</dd>
+        <dt>Method</dt><dd>{pay.method === 'stripe' ? (manual ? 'Stripe payment link' : 'Stripe checkout') : 'Manual payment'}</dd>
+        {pay.status === 'paid' && pay.via && <><dt>Paid by</dt><dd>{pay.via}</dd></>}
+        {order.payment?.reference && <><dt>Reference</dt><dd>{order.payment.reference}</dd></>}
+        {order.payment?.paidAt && <><dt>Paid</dt><dd>{when(order.payment.paidAt)}</dd></>}
+        <dt>Promo code</dt><dd>{order.promotionCode || '–'}</dd>
+        {order.promotions && <><dt>Promotion</dt><dd>{order.promotions}{order.storeDiscountPct ? ` (up to ${order.storeDiscountPct}% off)` : ''}</dd></>}
+        {(!manual || order.stripe?.paymentIntent) && <><dt>Mode</dt><dd>{test ? 'Test' : 'Live'}</dd></>}
+        {stripeUrl && <><dt>Stripe</dt><dd><a href={stripeUrl} target="_blank" rel="noreferrer">{order.stripe!.paymentIntent!.slice(0, 14)}…</a></dd></>}
+      </dl>
+      {order.payment?.paidTwice && <div className="notice notice--error" style={{ marginTop: 12 }}>Paid twice: once recorded by hand and once through the Stripe link. Refund one of them in Stripe.</div>}
+      {manual && pay.status === 'unpaid' && link && (
+        <div style={{ marginTop: 12 }}>
+          <small className="muted">{linkExpired ? 'The last payment link has run out.' : `Payment link${link.emailedTo ? ` emailed to ${link.emailedTo}` : ''}, works until ${when(link.expiresAt)}.`}</small>
+          {!linkExpired && <div className="mo-link"><input className="input" readOnly value={link.url} onFocus={e => e.currentTarget.select()} aria-label="Payment link" /><button className="btn btn--sm" onClick={() => copy(link.url)}><Copy size={14} /> Copy</button></div>}
+        </div>
+      )}
+      {manual && !closed && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
+          {pay.status === 'unpaid' && <button className="btn btn--sm btn--primary" disabled={busy} onClick={() => setMarking(true)}><Wallet size={14} /> Mark paid</button>}
+          {pay.status === 'unpaid' && <button className="btn btn--sm" disabled={busy} onClick={sendLink}><CreditCard size={14} /> {link ? 'New payment link' : 'Send payment link'}</button>}
+          {pay.status === 'paid' && pay.method === 'manual' && <button className="btn btn--sm" disabled={busy} onClick={markUnpaid}>Mark not paid</button>}
+        </div>
+      )}
+      {marking && <MarkPaidDrawer order={order} onClose={() => setMarking(false)} onDone={m => { setMarking(false); onMessage(m); }} />}
+    </div>
+  );
+}
+
 export default function OrderDetail() {
   const { id = '' } = useParams();
   const { data, loading, error } = useOrders();
@@ -296,14 +412,17 @@ export default function OrderDetail() {
         {engraved.length > 0 && <span className="chip chip--ice" title={engraved.map(i => `${i.name}: ${i.engraving}`).join('\n')}><PenLine size={12} /> Custom engraving</span>}
         {stage && <span className={`chip ${stage.chip} chip--plain`}><Gem size={12} /> {stage.text}</span>}
         {test && <span className="chip chip--muted">Test</span>}
+        {sourceOf(order) === 'manual' && <span className="chip chip--muted">Manual</span>}
+        {sourceOf(order) === 'manual' && paymentOf(order).status === 'unpaid' && order.status !== 'pending' && <span className="chip chip--warn">Not paid</span>}
+        {order.emailsOff && <span className="chip chip--muted chip--plain" title="Made with “Don’t send emails”: no automatic emails">Emails off</span>}
         <span className="spacer" />
         <OrderActions order={order} pieces={pieces} stripeUrl={stripeUrl} onMessage={toast.show} onReturn={() => setReturning(true)} onDelete={() => setDeleting(true)} />
         {order.customer?.email && <button className="btn" onClick={() => setComposing(true)}><Send size={16} /> Message customer</button>}
         {order.status === 'in_return'
           ? openReturn && <Link className="btn btn--primary" to={`/returns/${encodeURIComponent(openReturn.id)}`}><Undo2 size={16} /> Manage return</Link>
-          : !['pending', 'refunded'].includes(order.status || 'pending') && <button className="btn btn--primary" onClick={() => setChanging(true)}>Change status</button>}
+          : (sourceOf(order) === 'manual' ? order.status !== 'refunded' : !['pending', 'refunded'].includes(order.status || 'pending')) && <button className="btn btn--primary" onClick={() => setChanging(true)}>Change status</button>}
       </div>
-      <p className="card__sub" style={{ marginTop: -8 }}>Placed {when(order.createdAt)} · {itemCount(order)} items · {aud(order.totalAUD, 2)}</p>
+      <p className="card__sub" style={{ marginTop: -8 }}>{sourceOf(order) === 'manual' ? `Manual order${order.createdBy ? ` by ${order.createdBy}` : ''}, dated` : 'Placed online'} {when(order.createdAt)} · {itemCount(order)} items · {aud(order.totalAUD, 2)}</p>
 
 
       <div className="editor">
@@ -355,7 +474,7 @@ export default function OrderDetail() {
               <dt>Subtotal</dt><dd>{aud(order.subtotalAUD, 2)}</dd>
               {(order.discountAUD || 0) > 0 && <><dt>Discount{order.promotionCode ? ` (${order.promotionCode})` : ''}</dt><dd>−{aud(order.discountAUD, 2)}</dd></>}
               <dt>Shipping{order.shipping?.method ? ` (${order.shipping.method})` : ''}</dt><dd>{order.shipping?.amountAUD ? aud(order.shipping.amountAUD, 2) : 'Free'}</dd>
-              <dt><b>Total paid</b></dt><dd>{aud(order.totalAUD, 2)}</dd>
+              <dt><b>{paymentOf(order).status === 'unpaid' ? 'Total to pay' : 'Total paid'}</b></dt><dd>{aud(order.totalAUD, 2)}</dd>
             </dl>
           </div>
 
@@ -425,15 +544,13 @@ export default function OrderDetail() {
                 ? <a href={order.tracking.url} target="_blank" rel="noreferrer">{order.tracking.number}</a> : order.tracking.number}</div>
             )}
           </div>
-          <div className="card">
-            <div className="card__head"><h2>Payment</h2></div>
-            <dl className="kv">
-              <dt>Promo code</dt><dd>{order.promotionCode || '–'}</dd>
-              {order.promotions && <><dt>Promotion</dt><dd>{order.promotions}{order.storeDiscountPct ? ` (up to ${order.storeDiscountPct}% off)` : ''}</dd></>}
-              <dt>Mode</dt><dd>{test ? 'Test' : 'Live'}</dd>
-              <dt>Payment</dt><dd>{stripeUrl ? <a href={stripeUrl} target="_blank" rel="noreferrer">{order.stripe!.paymentIntent!.slice(0, 14)}…</a> : '–'}</dd>
-            </dl>
-          </div>
+          <PaymentCard order={order} stripeUrl={stripeUrl} test={test} onMessage={toast.show} />
+          {order.note && (
+            <div className="card">
+              <div className="card__head"><h2><StickyNote size={16} /> Note</h2></div>
+              <p className="card__sub" style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{order.note}</p>
+            </div>
+          )}
           <OrderMargin order={order} />
         </div>
       </div>

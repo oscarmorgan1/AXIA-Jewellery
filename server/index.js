@@ -20,6 +20,7 @@ import { transferRoutes, sweepExpiredTransfers } from './transfers.js';
 import { returnRoutes } from './returns.js';
 import { resendWebhookRoutes } from './marketing.js';
 import { catalogueRoutes } from './catalogue.js';
+import { tagOrderSources } from './manual-orders.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const app = express();
@@ -77,4 +78,6 @@ app.listen(port, () => console.log(`AXIA listening on http://localhost:${port}`)
 // Piece transfers run out after 14 days. Signing in settles a customer's own as
 // well, so an instance that sleeps through this still never shows a stale offer.
 setTimeout(sweepExpiredTransfers, 30 * 1000).unref();
+// Orders made before manual orders existed are all online ones: tag them (once each).
+setTimeout(tagOrderSources, 20 * 1000).unref();
 setInterval(sweepExpiredTransfers, 6 * 60 * 60 * 1000).unref();

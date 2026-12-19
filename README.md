@@ -63,7 +63,7 @@ Pages show web-sized WebP copies of the photos in `assets/img` (600px and 1200px
 | `internal/costAssumptions` | admins | admins | Payment fee, packaging, returns reserve, GST, freight per piece (US$) and the USD rate |
 | `migrations/{id}` | nobody | server only (`/api/admin/migrations`) | Runs of the temporary catalogue migration (Settings > Catalogue migration): what changed and a copy of every document before, for Undo |
 | `internal/firstDropPlan` | admins | admins | Internal unit plan |
-| `orders/{id}` | admins | admins | Paid Stripe orders, keyed by Checkout session id. Written by the webhook and the admin API with the Admin SDK. Holds each line's engraving, the promo code used, `statusHistory`, and `emails` (every customer email with its Resend ID) |
+| `orders/{id}` | admins | admins | Online orders keyed by Stripe Checkout session id, and manual orders keyed `manual_…` (see "Manual orders" below). Written by the webhook and the admin API with the Admin SDK. Holds each line's engraving, the promo code used, `source` (`online` or `manual`), `payment` (`method`: stripe or manual, `status`: paid, unpaid or refunded, `via`, `reference`, `paidAt`, and a manual order's Stripe `link`), `emailsOff`, `statusHistory`, and `emails` (every customer email with its Resend ID) |
 | `pieces/{key}` | admins | admins | The piece registry: one physical piece per serial (key = serial in capitals, letters and digits only), with its product, supplier, supplier order date, the order line it fills and its shipped date (set when the order is marked Shipped). The public `/genuine` check goes through `GET /api/genuine`, which returns only the product name and the customer's purchase date (the order's date), and only for a piece in a paid order that wasn't cancelled or refunded; anything else is a 404. Rate limited |
 | `suppliers/{id}` | admins | admins | Manufacturers and suppliers (name, contact, usual lead time, notes), picked when adding a piece. A piece also keeps the supplier's order number, the date it was ordered from them and `receivedOn` (null while it's still being made) |
 | `returns/{id}` | admins | server only (`/api/admin/returns`, `/api/account/returns`) | Returns of shipped pieces: the order, the units coming back (order line and registry serial), reason, step, return label, refund and history. See "Returns" below |
@@ -177,6 +177,19 @@ Verify the sending domain in Resend (Domains > Add domain, then add the DNS reco
 ### Order status and customer emails
 
 Open an order in the portal to see everything about it and change its status: New, In progress, Shipped (with carrier, tracking number and link), Fulfilled or Cancelled. The portal shows exactly which email will go to which address and asks you to confirm before anything is saved. Changes go through `POST /api/admin/orders/:id/status`, which needs the signed-in admin's Firebase ID token. Each email sent (confirmation and status updates) is logged on the order with its Resend ID. Cancelling doesn't refund; do that in Stripe, which then marks the order Refunded.
+
+### Manual orders
+
+**Orders > New order** makes an order for someone who isn't buying online (in person, by phone or message). Pick an existing customer or add a new one (the email is optional), choose the pieces, sizes, colours and engraving, the shipping (checkout's choices, or Collected in person) and a promo code. `POST /api/admin/manual-orders/quote` prices it with the same code as checkout (`priceCart` in `server/pricing.js`), so running promotions, sets, the free gift over A$999 and promo code rules (a promotion that refuses codes, switched off, ended, use limit) all work exactly as online. The order is saved in `orders/` with `source: 'manual'` and the same fields as an online one, so it shows everywhere orders do (dashboard, customers, margins, pieces, returns, the customer portal).
+
+Payment is either:
+
+- **Stripe payment link:** the server makes a Stripe Checkout page for the order's exact total (its lines at the order's prices, shipping as a line, the promo discount as a one-off amount-off coupon), open for about 24 hours, and emails the customer a "Pay for your AXIA order" link. When they pay, the webhook (`checkout.session.completed`, `metadata.manualOrderId`) marks the order paid and sends the confirmation and account invite like an online order. The order page shows the link to copy and can make a new one (which closes the old one).
+- **Manual payment:** recorded as paid (cash, bank transfer, card in person, other, with an optional reference) or not paid yet. **Mark paid** and **Mark not paid** on the order page change it later.
+
+Unpaid orders show as Awaiting payment, and their status can still be moved on. **Don't send any emails** (or no email address) sends nothing automatic for the order (no confirmation, payment link or invite), and status changes on it default to no email. An order date can be set for orders recorded after the fact.
+
+Existing orders without a `source` are tagged `online`, with their payment status, when the server starts (`tagOrderSources()` in `server/manual-orders.js`). Tests: `npm run test:manual` (Firestore emulator, Stripe faked).
 
 ### Customers and search
 

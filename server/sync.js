@@ -55,7 +55,7 @@ export function customerOrder(o) {
     },
     tracking,
     // Each step and when. A note is shown only if it went to them by email.
-    timeline: (o.statusHistory || []).map(h => ({
+    timeline: (o.statusHistory || []).filter(h => h.status !== 'payment').map(h => ({
       status: h.status, at: ms(h.at), ...(h.emailed && h.note ? { note: h.note } : {}),
     })),
     receiptUrl: (o.stripe && /^https:\/\//.test(o.stripe.receiptUrl || '') && o.stripe.receiptUrl) || '',

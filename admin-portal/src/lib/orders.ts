@@ -2,7 +2,7 @@ import type { Order, OrderItem } from '../types';
 
 export const STATUS_LABEL: Record<string, string> = {
   pending: 'Awaiting payment', paid: 'New', in_progress: 'In progress', shipped: 'Shipped',
-  fulfilled: 'Fulfilled', in_return: 'In return', refunded: 'Refunded', cancelled: 'Cancelled',
+  fulfilled: 'Fulfilled', in_return: 'In return', refunded: 'Refunded', cancelled: 'Cancelled', payment: 'Payment',
 };
 
 /** What an admin can move an order to, and the email each one sends. */
@@ -13,6 +13,18 @@ export const STATUS_OPTIONS: { key: string; label: string; email: string | null;
   { key: 'fulfilled', label: 'Fulfilled', email: '“Delivered. Wear it well.”', hint: 'Delivered.' },
   { key: 'cancelled', label: 'Cancelled', email: '“Your order has been cancelled”', hint: 'Refund the payment in Stripe separately. Once shipped, cancelling starts a return.' },
 ];
+
+/** Where an order came from. Orders from before sources existed are online ones. */
+export const sourceOf = (o: Order): 'online' | 'manual' => (o.source === 'manual' ? 'manual' : 'online');
+export const SOURCE_LABEL = { online: 'Online', manual: 'Manual' } as const;
+
+/** Payment status, also for orders saved before it was recorded. */
+export function paymentOf(o: Order): { method: 'stripe' | 'manual'; status: 'paid' | 'unpaid' | 'refunded'; via: string } {
+  const p = o.payment;
+  const status = p?.status || (o.status === 'pending' ? 'unpaid' : o.status === 'refunded' ? 'refunded' : 'paid');
+  return { method: p?.method || 'stripe', status, via: p?.via || (sourceOf(o) === 'online' ? 'Stripe' : '') };
+}
+export const PAYMENT_LABEL = { paid: 'Paid', unpaid: 'Not paid', refunded: 'Refunded' } as const;
 
 export function statusClass(s?: string) {
   return s === 'fulfilled' || s === 'shipped' ? 'chip--good' : s === 'refunded' || s === 'cancelled' ? 'chip--bad' : s === 'in_progress' || s === 'in_return' ? 'chip--ice' : 'chip--warn';

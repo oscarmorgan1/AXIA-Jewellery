@@ -90,14 +90,14 @@ function itemsTable(order, siteUrl) {
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}${gift}</table>`;
 }
 
-function totals(order) {
+function totals(order, label = 'Total paid (AUD)') {
   const row = (l, r, strong) => `<tr><td style="padding:5px 0;${font};font-size:14px;color:${strong ? C.ink : C.soft};${strong ? 'font-weight:700;' : ''}">${l}</td><td style="padding:5px 0;text-align:right;${font};font-size:14px;color:${C.ink};${strong ? 'font-weight:700;' : ''}">${r}</td></tr>`;
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px">
     ${row('Subtotal', aud(order.subtotalAUD))}
     ${order.discountAUD ? row('Discount' + (order.promotionCode ? ` (${esc(order.promotionCode)})` : ''), '-' + aud(order.discountAUD)) : ''}
     ${row(esc((order.shipping && order.shipping.method) || 'Shipping'), order.shipping && order.shipping.amountAUD ? aud(order.shipping.amountAUD) : 'Free')}
     <tr><td colspan="2" style="padding-top:8px;border-bottom:1px solid ${C.line}"></td></tr>
-    ${row('Total paid (AUD)', aud(order.totalAUD), true)}
+    ${row(label, aud(order.totalAUD), true)}
   </table>`;
 }
 
@@ -175,6 +175,38 @@ export function confirmationEmail(order, siteUrl) {
   return {
     subject: `Your AXIA order #${order.orderNumber} is confirmed`,
     html: layout({ siteUrl, preheader: `Order #${order.orderNumber} confirmed. Allow 20 to 30 business days for your hand-set piece.`, heading: 'Order confirmed', body }),
+    text,
+  };
+}
+
+/**
+ * A manual order (made in the admin portal) to pay for online: the order as it
+ * stands and a button to Stripe's payment page. The link works until `expiresAt`.
+ */
+export function paymentLinkEmail(order, url, siteUrl, { expiresAt } = {}) {
+  const first = (order.customer.name || '').split(' ')[0];
+  const until = expiresAt ? new Date(expiresAt).toLocaleString('en-AU', { timeZone: 'Australia/Sydney', weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }) : '';
+  const body = [
+    p(`${first ? `Hi ${esc(first)},` : 'Hi,'}`),
+    p(`Your AXIA order <b>#${esc(order.orderNumber)}</b> is ready. Pay securely online to confirm it, and we’ll start making your piece.`),
+    button(url, `Pay ${aud(order.totalAUD)}`),
+    until ? p(`<span style="font-size:13px">This link works until ${esc(until)} (Sydney time). If it runs out, reply to this email and we’ll send a new one.</span>`, C.soft) : '',
+    sectionTitle('Your order'),
+    itemsTable(order, siteUrl),
+    totals(order, 'Total to pay (AUD)'),
+    address(order),
+  ].join('');
+  const text = [
+    first ? `Hi ${first},` : 'Hi,', '',
+    `Your AXIA order #${order.orderNumber} is ready. Pay securely online to confirm it:`, url, '',
+    ...order.items.map(i => `${i.name}${i.qty > 1 ? ' x ' + i.qty : ''}${i.options ? ' (' + i.options + ')' : ''}: ${aud(i.priceAUD * i.qty)}`),
+    ...(order.gift ? [`${order.gift.name}${order.gift.length ? ' (' + order.gift.length + ')' : ''}: free gift`] : []),
+    '', `Total to pay: ${aud(order.totalAUD)} AUD`,
+    ...(until ? ['', `This link works until ${until} (Sydney time).`] : []),
+  ].join('\n');
+  return {
+    subject: `Pay for your AXIA order #${order.orderNumber}`,
+    html: layout({ siteUrl, preheader: `Your order #${order.orderNumber} is ready to pay: ${aud(order.totalAUD)}.`, heading: 'Your order is ready', body }),
     text,
   };
 }

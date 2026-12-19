@@ -116,7 +116,8 @@ export function taxInvoiceHtml(o: Order): string {
     <tr><td><b>${esc(i.name)}</b>${opts(i) ? `<small>${esc(opts(i))}</small>` : ''}${i.engraving ? `<small>Engraving: ${esc(i.engraving)}</small>` : ''}</td>
       <td class="n">${esc(i.qty || 1)}</td><td class="n">${money(i.priceAUD)}</td><td class="n">${money((i.priceAUD || 0) * (i.qty || 1))}</td></tr>`).join('')
     + (o.gift ? `<tr><td><b>${esc(o.gift.name)}</b><small>Free gift</small></td><td class="n">1</td><td class="n">${money(0)}</td><td class="n">${money(0)}</td></tr>` : '');
-  const card = o.stripe?.card ? `${o.stripe.card.brand ? o.stripe.card.brand[0].toUpperCase() + o.stripe.card.brand.slice(1) : 'Card'} ending ${o.stripe.card.last4}` : 'Card, via Stripe';
+  const card = o.stripe?.card ? `${o.stripe.card.brand ? o.stripe.card.brand[0].toUpperCase() + o.stripe.card.brand.slice(1) : 'Card'} ending ${o.stripe.card.last4}`
+    : o.payment?.method === 'manual' ? `${o.payment.via || 'Paid in person'}${o.payment.reference ? `, ref ${o.payment.reference}` : ''}` : 'Card, via Stripe';
   return page(`Tax invoice #${orderNo(o)}`, `
 ${head('Tax invoice', o, `<div class="no">Issued ${esc(day(o))}</div>`)}
 <section class="meta">
