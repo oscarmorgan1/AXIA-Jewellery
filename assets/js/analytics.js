@@ -56,6 +56,14 @@
     root.querySelectorAll(PRIVATE).forEach(function (el) { el.setAttribute('data-clarity-mask', 'True'); });
   }
 
+  /* Clarity's Consent API v2: tell it when the visitor tapped OK, so it can use
+     its cookies. Without that (notice mode, no choice yet) Clarity runs
+     cookieless where the law asks it to. */
+  function clarityConsent() {
+    if (!CLARITY || !window.clarity || get(KEY) !== 'yes') return;
+    try { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); } catch (e) {}
+  }
+
   /* Meta events from the page: [name, params, {eventID}] */
   function send(e) {
     if (!e || !e[0] || !window.fbq) return;
@@ -68,6 +76,7 @@
     if (started) { /* turned back on after a decline on this page */
       if (GA) window['ga-disable-' + GA] = false;
       if (META && window.fbq) { window.fbq('consent', 'grant'); window.axiaPx = { push: send }; }
+      clarityConsent();
       return;
     }
     started = true;
@@ -89,6 +98,7 @@
         list.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) mask(n); }); });
       }).observe(document.documentElement, { childList: true, subtree: true });
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+      clarityConsent();
       add('https://www.clarity.ms/tag/' + encodeURIComponent(CLARITY));
     }
     if (META) {
@@ -109,7 +119,10 @@
   /* Turning it off: stop sending now, and clear the tools' cookies. */
   function stop() {
     if (GA) window['ga-disable-' + GA] = true;
-    if (CLARITY && window.clarity) { try { window.clarity('consent', false); } catch (e) {} }
+    if (CLARITY && window.clarity) {
+      try { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' }); } catch (e) {}
+      try { window.clarity('consent', false); } catch (e) {}
+    }
     if (META && window.fbq) { try { window.fbq('consent', 'revoke'); } catch (e) {} }
     window.axiaPx = { push: function () {} };
     var host = location.hostname.split('.').slice(-2).join('.');
