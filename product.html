@@ -82,13 +82,14 @@
   .inbox li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.45;margin-right:.7em;vertical-align:middle}
   .third{padding-block:clamp(var(--s-8),7vw,var(--s-9));border-top:1px solid var(--line)}
   .third h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-44);line-height:1;margin:var(--s-3) 0 var(--s-6)}
-  .third__t{width:100%;border-collapse:collapse;font-size:var(--t-body-s)}
-  .third__t th,.third__t td{text-align:left;padding:var(--s-4) var(--s-4) var(--s-4) 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-secondary)}
+  .third__t{width:100%;border-collapse:collapse;font-size:var(--t-body-s);table-layout:fixed}
+  .third__t th,.third__t td{text-align:left;padding:var(--s-5) clamp(1rem,2.4vw,1.75rem);line-height:1.5;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-secondary)}
   .third__t th{font-size:var(--t-label);font-weight:600;color:var(--ink);letter-spacing:var(--ls-mid);}
-  .third__t td:first-child{color:var(--ink);font-weight:500;width:20%}
-  .third__t .us{color:var(--ink);background:var(--bone-2);padding-left:var(--s-4)}
-  .third__note{margin-top:var(--s-4);font-size:var(--t-label);color:var(--ink-tertiary);max-width:70ch}
-  @media(max-width:600px){.deliv__steps{grid-template-columns:1fr}.deliv__steps li{border-right:0;border-bottom:1px solid var(--line)}.third__t{font-size:.8rem}.third__t td:first-child{width:auto}}
+  .third__t td:first-child,.third__t th:first-child{color:var(--ink);font-weight:500;width:16%;padding-left:0}
+  .third__t .us{color:var(--ink);background:var(--bone-2)}
+  .third__note{margin-top:var(--s-4);font-size:var(--t-label);color:var(--ink-tertiary)}
+  @media(min-width:761px){.third__note{white-space:nowrap}}
+  @media(max-width:600px){.deliv__steps{grid-template-columns:1fr}.deliv__steps li{border-right:0;border-bottom:1px solid var(--line)}.third__t{font-size:.8rem}.third__t th,.third__t td{padding:var(--s-4) .6rem}.third__t td:first-child,.third__t th:first-child{width:22%}}
   .info .config{font-size:var(--t-body-s);color:var(--ink-secondary);margin-top:var(--s-2)}
   .rating{display:flex;align-items:center;gap:.6rem;margin-top:var(--s-3);font-size:var(--t-body-s);color:var(--ink-secondary)}
   .rating .stars{display:flex;gap:2px}.rating svg{width:14px;height:14px;fill:var(--magenta)}
