@@ -243,6 +243,8 @@
     </div>
   </div>
 </section>
+<script>/* go straight to the scroll layout, so the Cuban story doesn't show while the page loads (the scroll script below runs after the catalogue) */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches) document.getElementById('mh').classList.remove('mh--still');</script>
 
 
 <!-- CUBAN CATALOGUE -->
