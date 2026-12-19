@@ -100,7 +100,7 @@
 <!-- hero: the film, pinned. "Made for motion." rises away into the brand line -->
 <section class="mh mh--still" id="mh" aria-labelledby="mhH">
   <div class="mh__pin">
-    <video data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video data-media="store" data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="mh__dim"></div>
     <div class="mh__a">
       <span class="eye">About AXIA</span>
@@ -247,8 +247,7 @@
 /* hero: film pinned; "Made for motion." rises and fades, the brand line rises in */
 (function(){
   var sec=document.getElementById('mh'); if(!sec) return;
-  var v=sec.querySelector('video');
-  if(v&&!v.getAttribute('src')){ var src=(innerWidth<760&&v.dataset.srcMobile)||v.dataset.src; if(src){ v.src=src; var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); } }
+  // the film itself is loaded by catalogue.js: the site film set in Admin > Website > Videos, or the built-in one
   if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
   sec.classList.remove('mh--still');
   var pin=sec.firstElementChild, A=sec.querySelector('.mh__a'), B=sec.querySelector('.mh__b');
