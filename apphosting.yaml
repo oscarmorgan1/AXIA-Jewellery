@@ -89,9 +89,13 @@ env:
     secret: ga-measurement-id
     availability: [RUNTIME]
 
-  # Microsoft Clarity (heatmaps, recordings) is built in but off. To turn it on:
-  # create the Clarity project, set the secret clarity-project-id, add it here as
-  # CLARITY_PROJECT_ID (RUNTIME), and add Clarity back to privacy.html.
+  # Microsoft Clarity (heatmaps and session recordings), same consent and
+  # exclusions as GA, with every form field masked and never on /genuine.
+  # A public ID (the one in Clarity's tracking code), so a plain value.
+  # Remove this to turn Clarity off, and take it out of privacy.html.
+  - variable: CLARITY_PROJECT_ID
+    value: "zvc3xaq16x"
+    availability: [RUNTIME]
 
   # Meta Pixel (Meta Events Manager > Data sources), for measuring Meta ads:
   # PageView on storefront pages, plus ViewContent, AddToCart, InitiateCheckout
