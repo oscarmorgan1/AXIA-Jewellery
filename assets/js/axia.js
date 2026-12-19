@@ -583,3 +583,9 @@
   }
   addEventListener('scroll', onScroll, { passive: true });
 })();
+
+/* holiday season: a subtle Santa hat on the header logo (see modern.css .xmas) */
+(function () {
+  var d = new Date(), m = d.getMonth(), day = d.getDate();
+  if (m === 11 || (m === 0 && day <= 6)) document.documentElement.classList.add('xmas');
+})();

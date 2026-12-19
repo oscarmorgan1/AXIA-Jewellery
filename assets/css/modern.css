@@ -165,3 +165,8 @@ body.chrome-dark .nav__brand,body.chrome-dark .nav__link,body.chrome-dark .nav__
 .closely__c p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.45}
 @media(max-width:860px){.closely__g{grid-template-columns:1fr}}
 .closely+.foot{margin-top:0}
+
+/* --- holiday: a small Santa hat on the first A of the header wordmark (html.xmas, set by axia.js from 1 Dec to 6 Jan) --- */
+.xmas .nav .nav__brand{position:relative}
+.xmas .nav .nav__brand::before{content:"";position:absolute;z-index:1;pointer-events:none;left:0.1em;top:-0.5em;width:1.02em;height:1.02em;transform:rotate(-24deg);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 24 C7 13 14 6 22 7 C26 8 27 12 27 16 C24 13 21 13 19 15 C17 17 15 21 15 24 Z' fill='%23C8202F'/%3E%3Crect x='3' y='22' width='15' height='5.4' rx='2.7' fill='%23FFFFFF' stroke='%23E2E2E6' stroke-width='.8'/%3E%3Ccircle cx='27.2' cy='17.2' r='3' fill='%23FFFFFF' stroke='%23E2E2E6' stroke-width='.8'/%3E%3C/svg%3E") center/contain no-repeat}
