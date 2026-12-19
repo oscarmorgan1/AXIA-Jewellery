@@ -174,6 +174,8 @@
   .mh--still .mh__pin{position:relative;top:auto;height:auto;min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:flex-end;gap:2.5rem;padding-block:clamp(3rem,9vh,6rem)}
   .mh--still .mh__a,.mh--still .mh__b{position:relative;inset:auto;transform:none;opacity:1;bottom:auto;top:auto}
   .mh--still .mh__cue{display:none}
+  .mh__pin .mh__img2{opacity:var(--c2,0);transform:scale(calc(var(--vs,1.06) + .05 * (1 - var(--c2,0))))}
+  .mh--still .mh__img2{display:none}
   .mh__btn{margin-top:1.6rem;background:#FFFFFF!important;border-color:#FFFFFF!important;color:#1D1D1F!important}
   .mh--still .mh__btn{align-self:center}
 
@@ -226,6 +228,7 @@
 <section class="mh mh--still" id="mh" aria-labelledby="mhH">
   <div class="mh__pin">
     <img class="mh__img" src="assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg?v=20260930a" srcset="assets/img/products/cross-link-cuban-bracelet-15mm/hero-1200.webp 1200w, assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg?v=20260930a 1448w" sizes="100vw" alt="AXIA Cuban, hand-set moissanite" fetchpriority="high">
+    <img class="mh__img mh__img2" src="assets/img/products/classic-cuban-bracelet-15mm/gold/1.jpg" srcset="assets/img/products/classic-cuban-bracelet-15mm/gold/1-1200.webp 1200w, assets/img/products/classic-cuban-bracelet-15mm/gold/1.jpg 1507w" sizes="100vw" alt="A gold Cuban bracelet, worn" decoding="async">
     <div class="mh__dim"></div>
     <div class="mh__a">
       <span class="eye">The foundation of AXIA</span>
@@ -316,7 +319,7 @@
     A.style.opacity=(1-a).toFixed(3); A.style.transform='translateY('+(-90*a).toFixed(1)+'px)';
     B.style.opacity=b.toFixed(3); B.style.transform='translateY(calc(-50% + '+(70*(1-b)).toFixed(1)+'px))';
     B.style.pointerEvents=b>.5?'auto':'none';
-    pin.style.setProperty('--dim',(.4*b).toFixed(3)); pin.style.setProperty('--vs',(1.06-.06*p).toFixed(4));
+    pin.style.setProperty('--dim',(.4*b).toFixed(3)); pin.style.setProperty('--c2',ease(seg(p,.3,.62)).toFixed(3)); pin.style.setProperty('--vs',(1.06-.06*p).toFixed(4));
   }
   var req=function(){ if(!tick){ tick=true; requestAnimationFrame(frame); } };
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
