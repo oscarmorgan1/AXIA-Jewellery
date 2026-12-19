@@ -155,6 +155,28 @@
   .ccd__cta:hover{color:var(--on-dark)}
   @media(max-width:600px){.ccd__eye{display:none}}
   /* full-bleed Cuban hero photo */
+  .mh{position:relative;height:240svh;background:#000}
+  .mh__pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));overflow:hidden;color:#FFFFFF;isolation:isolate}
+  .mh__pin .mh__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(var(--vs,1.06));will-change:transform}
+  .mh__pin::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.35) 38%,rgba(0,0,0,.05) 65%);transition:none}
+  .mh__dim{position:absolute;inset:0;z-index:-1;background:#000;opacity:var(--dim,0);pointer-events:none}
+  .mh__a,.mh__b{position:absolute;left:0;right:0;padding-inline:var(--gutter);text-align:center;will-change:transform,opacity}
+  .mh__a{bottom:clamp(3rem,9vh,6rem)}
+  .mh__a .eye{display:block;font-size:.875rem;font-weight:600;color:rgba(255,255,255,.72);margin-bottom:.8rem}
+  .mh__a h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.8rem,7vw,6rem);line-height:1;letter-spacing:-0.04em}
+  .mh__cue{display:inline-flex;flex-direction:column;align-items:center;gap:.5rem;margin-top:1.6rem;font-size:.8125rem;color:rgba(255,255,255,.7)}
+  .mh__cue i{width:1px;height:34px;background:linear-gradient(rgba(255,255,255,.8),transparent);animation:cue 1.8s var(--ease) infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+  .mh__b{top:50%;transform:translateY(-50%);opacity:0;display:flex;flex-direction:column;align-items:center}
+  .mh__b h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,4.6vw,4rem);line-height:1.08;letter-spacing:-0.035em;max-width:20ch}
+  .mh__b p{margin-top:1.2rem;font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5;color:rgba(255,255,255,.78);max-width:38ch}
+  .mh--still{height:auto}
+  .mh--still .mh__pin{position:relative;top:auto;height:auto;min-height:calc(100svh - var(--nav-h));display:flex;flex-direction:column;justify-content:flex-end;gap:2.5rem;padding-block:clamp(3rem,9vh,6rem)}
+  .mh--still .mh__a,.mh--still .mh__b{position:relative;inset:auto;transform:none;opacity:1;bottom:auto;top:auto}
+  .mh--still .mh__cue{display:none}
+  .mh__btn{margin-top:1.6rem;background:#FFFFFF!important;border-color:#FFFFFF!important;color:#1D1D1F!important}
+  .mh--still .mh__btn{align-self:center}
+
   .chero{position:relative;min-height:clamp(560px,88svh,880px);display:flex;align-items:flex-end;overflow:hidden;background:var(--obsidian)}
   .chero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;z-index:0}
   .chero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb, var(--deep-02) 50%, transparent) 0%,transparent 24%,transparent 44%,color-mix(in srgb, var(--deep-02) 70%, transparent) 80%,var(--obsidian) 100%)}
@@ -200,13 +222,21 @@
 </div>
 
 <!-- HERO: full-bleed Cuban photo across the screen -->
-<section class="chero">
-  <img class="chero__img" src="assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg?v=20260930a" alt="AXIA Cuban, hand-set moissanite">
-  <div class="chero__scrim"></div>
-  <div class="chero__in reveal">
-    <h1 class="chero__title">The Cuban</h1>
-    <p class="chero__sub">Hand-set VVS moissanite, 925 silver, made for you.</p>
-    <a class="chero__cta" href="#cuban-grid">Shop the Cuban <span class="arw">&darr;</span></a>
+<!-- hero: pinned photo, "The Cuban." rises away into the Cuban story (same effect as About) -->
+<section class="mh mh--still" id="mh" aria-labelledby="mhH">
+  <div class="mh__pin">
+    <img class="mh__img" src="assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg?v=20260930a" srcset="assets/img/products/cross-link-cuban-bracelet-15mm/hero-1200.webp 1200w, assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg?v=20260930a 1448w" sizes="100vw" alt="AXIA Cuban, hand-set moissanite" fetchpriority="high">
+    <div class="mh__dim"></div>
+    <div class="mh__a">
+      <span class="eye">The foundation of AXIA</span>
+      <h1 id="mhH">The Cuban.</h1>
+      <span class="mh__cue" aria-hidden="true">Scroll<i></i></span>
+    </div>
+    <div class="mh__b">
+      <h2>Every link set by hand. Every clasp engraved for you.</h2>
+      <p>VVS D-colour moissanite in 925 sterling silver, from 5mm to 15mm. Nothing is made until it's yours.</p>
+      <a class="btn mh__btn" href="#cuban-grid">Shop the Cuban</a>
+    </div>
   </div>
 </section>
 
@@ -270,6 +300,28 @@
 
 <script src="assets/js/catalogue.js?v=20261126b"></script>
 <script type="text/axia-deferred" src="assets/js/axia.js?v=20261218a"></script>
+<script type="text/axia-deferred">
+/* hero: "The Cuban." rises and fades, the Cuban story rises in */
+(function(){
+  var sec=document.getElementById('mh'); if(!sec) return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  sec.classList.remove('mh--still');
+  var pin=sec.firstElementChild, A=sec.querySelector('.mh__a'), B=sec.querySelector('.mh__b');
+  var ease=function(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  var seg=function(p,a,b){ return Math.max(0,Math.min(1,(p-a)/(b-a))); };
+  var tick=false;
+  function frame(){ tick=false;
+    var r=sec.getBoundingClientRect(), p=seg(-r.top,0,Math.max(1,r.height-pin.offsetHeight));
+    var a=ease(seg(p,.08,.4)), b=ease(seg(p,.34,.7));
+    A.style.opacity=(1-a).toFixed(3); A.style.transform='translateY('+(-90*a).toFixed(1)+'px)';
+    B.style.opacity=b.toFixed(3); B.style.transform='translateY(calc(-50% + '+(70*(1-b)).toFixed(1)+'px))';
+    B.style.pointerEvents=b>.5?'auto':'none';
+    pin.style.setProperty('--dim',(.4*b).toFixed(3)); pin.style.setProperty('--vs',(1.06-.06*p).toFixed(4));
+  }
+  var req=function(){ if(!tick){ tick=true; requestAnimationFrame(frame); } };
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+})();
+</script>
 <script type="text/axia-deferred">
 (function(){
   const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];

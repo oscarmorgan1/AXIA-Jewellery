@@ -64,12 +64,17 @@
   .acard__url{margin-top:.35em;font-family:var(--font-serif);font-weight:500;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.02em;color:var(--on-dark-2)}
 
   /* ---- one of one ---- */
-  .gw{background:var(--bone);color:var(--ink);padding-block:clamp(var(--s-9),12vh,var(--s-11))}
-  .gw__head{margin-bottom:var(--s-6)}
-  .gw h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);line-height:.95;overflow-wrap:break-word;min-width:0}
-  .gw__body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-7);color:var(--ink-secondary);line-height:1.7}
-  .gw__body p{margin:0;max-width:36ch}
-  .gw__body strong{color:var(--ink);font-weight:600}
+  .sm{background:var(--white);color:var(--ink);padding-block:clamp(3.5rem,8vw,6rem)}
+  .sm__in{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+  .sm h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.04;letter-spacing:-0.045em;margin-bottom:clamp(1.25rem,3vw,2rem)}
+  .sm h2 span{color:var(--ink-tertiary)}
+  .sm__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sm__c{background:var(--bone-2);border-radius:var(--r-3);padding:1.75rem 1.6rem 1.9rem;display:flex;flex-direction:column;min-height:200px}
+  .sm__c svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .sm__c b{display:block;margin-top:auto;padding-top:1.75rem;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+  .sm__c p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.5}
+  .sm__c p strong{color:var(--ink);font-weight:600}
+  @media(max-width:860px){.sm__g{grid-template-columns:1fr}.sm__c{min-height:0}}
 
   /* ---- full-screen check ---- */
   .gx{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;color:var(--on-dark);--focus:var(--ice);
@@ -143,7 +148,6 @@
     .gv{padding-block:var(--s-7) var(--s-8)}
     .gv__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "copy";row-gap:var(--s-6)}
     .gv__stage{justify-items:start}
-    .gw__body{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
     .acard{width:min(86%,20rem)}
     .gen-form{margin-top:0}
   }
@@ -212,13 +216,13 @@
     </div>
   </section>
 
-  <section class="gw" aria-labelledby="gwTitle">
-    <div class="container">
-      <div class="gw__head"><h2 id="gwTitle">What the serial means</h2></div>
-      <div class="gw__body">
-        <p>The serial on your card isn't a product code. It's logged against <strong>one piece</strong> in our registry, the one that came in your box, and no other piece shares it.</p>
-        <p>When you buy it, the record is tied to your order. If you pass it on through your account, the record moves with it, so it only ever has <strong>one owner</strong> at a time.</p>
-        <p>The record lives with us, not on the card. If the piece named here isn't the one in front of you, it isn't ours.</p>
+  <section class="sm" aria-labelledby="gwTitle">
+    <div class="sm__in">
+      <h2 id="gwTitle">What the serial means. <span>One piece, one owner.</span></h2>
+      <div class="sm__g">
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>One piece.</b><p>The serial on your card isn't a product code. It's logged against <strong>one piece</strong> in our registry, the one that came in your box, and no other piece shares it.</p></div>
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>One owner.</b><p>When you buy it, the record is tied to your order. If you pass it on through your account, the record moves with it, so it only ever has <strong>one owner</strong> at a time.</p></div>
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Kept by us.</b><p>The record lives with us, not on the card. If the piece named here isn't the one in front of you, it isn't ours.</p></div>
       </div>
     </div>
   </section>
