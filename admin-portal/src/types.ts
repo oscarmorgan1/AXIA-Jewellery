@@ -139,6 +139,8 @@ export interface OrderItem {
   priceAUD: number;
   /** The price before the promotion, and which one ("Storewide sale (30%)"), when one applied. */
   listPriceAUD?: number; promotion?: string;
+  /** Manual orders: a price the admin set, and a discount off this line. */
+  customPrice?: boolean; lineDiscount?: { type: 'pct' | 'amount'; value: number; amountAUD: number };
   options?: string; width?: string; length?: string; colour?: string; engraving?: string; image?: string;
   /** A set: its pieces. Each unit of the line is one piece of each. */
   components?: OrderComponent[];
@@ -172,6 +174,9 @@ export interface Order {
   promotions?: string;
   storeDiscountPct?: number;
   promotionCodeId?: string;
+  /** Manual orders: a discount off the whole order, on top of the promo code's (promoDiscountAUD). discountAUD is both. */
+  orderDiscount?: { type: 'pct' | 'amount'; value: number; amountAUD: number } | null;
+  promoDiscountAUD?: number;
   totalAUD?: number;
   status?: 'pending' | 'paid' | 'in_progress' | 'shipped' | 'fulfilled' | 'in_return' | 'refunded' | 'cancelled' | string;
   tracking?: Tracking;

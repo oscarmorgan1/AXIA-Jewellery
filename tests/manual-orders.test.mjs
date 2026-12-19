@@ -54,6 +54,32 @@ test('quotes like checkout: promotions, promo code % off the pieces, shipping on
   assert.equal(q.promoError, '');
 });
 
+test('custom line price, line discounts and an order discount', async () => {
+  await db.doc('site/promotions').set({ items: [{ id: 'sale', name: '30', on: true, pct: 30, scope: 'all', allowPromos: true }] });
+  const q = await quoteManual({
+    items: [
+      { id: 'chain', length: '20"', q: 2, priceAUD: 400 },               // custom price: no promotion on top
+      { id: 'chain', length: '22"', discount: { type: 'amount', value: 35 } }, // 550 less 30% = 385, less A$35
+      { id: 'chain', length: '20"', discount: { type: 'pct', value: 10 } },    // 350 less 10%
+    ],
+    promoCode: 'FREE15', discount: { type: 'amount', value: 50 },
+  });
+  assert.equal(q.lines[0].priceAUD, 400);
+  assert.equal(q.lines[0].customPrice, true);
+  assert.equal(q.lines[0].promo, null);
+  assert.equal(q.lines[0].listPriceAUD, 500);
+  assert.equal(q.lines[1].priceAUD, 350);
+  assert.equal(q.lines[1].listPriceAUD, 550);
+  assert.deepEqual(q.lines[1].lineDiscount, { type: 'amount', value: 35, amountAUD: 35 });
+  assert.equal(q.lines[2].priceAUD, 315);
+  assert.equal(q.subtotalAUD, 1465);
+  assert.equal(q.promoDiscountAUD, 219.75);
+  assert.deepEqual(q.orderDiscount, { type: 'amount', value: 50, amountAUD: 50 });
+  assert.equal(q.discountAUD, 269.75);
+  assert.equal(q.totalAUD, 1195.25);
+  assert.equal(q.gift, null); // no gift product in this test
+});
+
 test('a promotion that refuses promo codes blocks the code, as checkout does', async () => {
   await db.doc('site/promotions').set({ items: [{ id: 'sale', name: 'Big Sale', on: true, pct: 20, scope: 'all', allowPromos: false }] });
   const q = await quoteManual({ items: [{ id: 'chain', length: '20"' }], promoCode: 'FREE15' });
