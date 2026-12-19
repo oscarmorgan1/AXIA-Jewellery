@@ -3,894 +3,462 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AXIA | First Drop</title>
+<title>AXIA | Hand-set Moissanite Jewellery in Sterling Silver</title>
 <script>document.documentElement.classList.add('js')</script>
-<meta name="description" content="The AXIA First Drop. Made to order. Register for early access before the public launch.">
-<meta name="theme-color" content="#111315">
+<meta name="description" content="AXIA makes Cuban chains, tennis pieces and pendants in 925 sterling silver, hand-set with VVS D-colour moissanite. Made to order, with free hand engraving and a lifetime warranty.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{--cbar-h:76px}
+  .nav__brand{font-family:var(--font-serif);font-weight:600;font-size:1.2rem;letter-spacing:.14em;text-indent:.14em;text-transform:uppercase;text-align:center}
   [hidden]{display:none!important}
-  :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-  html{scroll-behavior:smooth;overflow-x:clip}
-  body{font-family:var(--font-sans);background:var(--obsidian);color:var(--on-dark);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-top:var(--cbar-h);--focus:var(--ice)}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
-  .eyebrow{font-size:var(--t-label);color:var(--on-dark-3);font-weight:600}
+  .wrapx{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
 
-  /* ---------- sticky top bar (logo + register) ---------- */
-  .cbar{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--cbar-h);
-    display:flex;align-items:center;gap:var(--s-3);padding:0 var(--gutter);
-    background:color-mix(in srgb, var(--deep-09) 94%, transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-dark)}
-  .cbar--logo{flex-direction:column;justify-content:center;gap:4px}
-  .cbar__logo{width:132px;height:28px;background-color:var(--on-dark);display:block;cursor:pointer;
-    -webkit-mask:url("assets/img/axia-logo.png") center/contain no-repeat;mask:url("assets/img/axia-logo.png") center/contain no-repeat}
-  .cbar__enter{font-size:9.5px;color:var(--on-dark-3);text-decoration:none;font-weight:600;padding:12px 0;margin:-12px 0}
-  .cbar__enter:hover{color:var(--ice)}
-  .cbar__brand{width:92px;height:20px;flex:0 0 auto;background-color:var(--on-dark);
-    -webkit-mask:url(assets/img/axia-logo.png) left center/contain no-repeat;
-    mask:url(assets/img/axia-logo.png) left center/contain no-repeat}
-  .cbar__cd{display:none} /* timer temporarily hidden until the drop date is announced - restore to: margin:0 auto;display:flex;align-items:flex-start;gap:.5em */
-  .cbar__brand{cursor:pointer}
-  .cbar__shop{flex:0 0 auto;font-size:var(--t-label);color:var(--ice);font-weight:700;white-space:nowrap;text-decoration:none}
-  .cbar__shop:hover{color:var(--on-dark)}
-  .cbar__soon{margin:0 auto;min-width:0;font-size:var(--t-label);color:var(--on-dark);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .cbar__cta{margin-left:auto}
-  @media(max-width:600px){.cbar__soon{display:none}}
-  @media(max-width:700px){.cbar__soon-pre{display:none}}
-  .cbar__u{display:flex;flex-direction:column;align-items:center;line-height:1}
-  .cbar__u b{font-family:var(--font-display);font-weight:800;font-size:1.55rem;line-height:1;color:var(--on-dark);font-variant-numeric:tabular-nums}
-  .cbar__u i{font-style:normal;font-size:10px;color:var(--on-dark-3);margin-top:4px}
-  .cbar__sep{color:var(--on-dark-3);font-weight:700;font-size:1.25rem;margin-top:0}
-  .cbar__cta{flex:0 0 auto;background:var(--magenta-fill);color:var(--on-magenta);font-weight:700;
-    border-radius:var(--r-pill);padding:.6em 1.35em;font-size:var(--t-label);letter-spacing:.04em;text-transform:uppercase;
-    transition:background var(--dur-2) var(--ease)}
-  .cbar__cta:hover{background:var(--magenta-fill-press)}
-  @media(max-width:560px){.cbar__brand{width:64px}.cbar__cta{padding:.5em .9em}.cbar__cd{gap:.35em}
-    .cbar__u b{font-size:1.2rem}.cbar__u i{display:none}.cbar__sep{font-size:1rem}}
-  /* launch-giveaway strip, sits under the top bar, taps through to the sign-up */
-  .promo-strip{display:flex;align-items:center;justify-content:center;gap:.85rem;flex-wrap:wrap;
-    text-decoration:none;padding:.72rem 1.1rem;position:relative;overflow:hidden;
-    background:linear-gradient(90deg,var(--deep-19),var(--deep-29) 50%,var(--deep-19));
-    border-bottom:1px solid var(--line-dark);transition:background var(--dur-2) var(--ease)}
-  .promo-strip::before{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(100deg,transparent 22%,color-mix(in srgb, var(--ice) 16%, transparent) 50%,transparent 78%);
-    transform:translateX(-100%);animation:promoShine 6s ease-in-out infinite}
-  @keyframes promoShine{0%,55%{transform:translateX(-100%)}100%{transform:translateX(110%)}}
-  .promo-strip__tag{position:relative;z-index:1;font-size:10px;
-    font-weight:800;color:var(--obsidian);background:var(--ice);padding:.34em .72em;border-radius:var(--r-pill);white-space:nowrap}
-  .promo-strip__txt{position:relative;z-index:1;color:var(--on-dark);font-size:var(--t-body-s);font-weight:500}
-  .promo-strip__txt em{font-style:normal;color:inherit}
-  .promo-strip__cta{position:relative;z-index:1;display:inline-flex;align-items:center;gap:.4em;
-    color:var(--magenta);font-weight:800;font-size:var(--t-label);}
-  .promo-strip__cta .a{transition:transform var(--dur-2) var(--ease)}
-  .promo-strip:hover{background:linear-gradient(90deg,var(--deep-23),var(--deep-32) 50%,var(--deep-23))}
-  .promo-strip:hover .promo-strip__cta{color:var(--magenta-press)}
-  .promo-strip:hover .promo-strip__cta .a{transform:translateX(3px)}
-  @media(max-width:560px){.promo-strip{gap:.5rem;padding:.6rem .8rem}.promo-strip__txt{font-size:12px}.promo-strip__tag{font-size:9px;padding:.3em .6em}}
-  @media(prefers-reduced-motion:reduce){.promo-strip::before{animation:none;display:none}}
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;text-align:center;padding:clamp(3.5rem,9vw,7rem) var(--gutter) clamp(2.5rem,6vw,4.5rem);overflow:hidden}
-  .hero::before{content:"";position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:120%;height:120%;
-    background:radial-gradient(42% 42% at 50% 30%,var(--ice-bloom),transparent 66%);opacity:.28;mix-blend-mode:screen;pointer-events:none}
-  .hero__in{position:relative;z-index:1;max-width:20ch;margin-inline:auto}
-  .hero__eye{color:var(--magenta);font-weight:700;font-size:var(--t-caption);margin-bottom:var(--s-4)}
-  .hero h1{font-family:var(--font-display);font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:var(--ls-tight);
-    font-size:clamp(3.4rem,15vw,8.5rem)}
-  .hero h1 .date{display:block;color:var(--ice);font-size:clamp(1.5rem,6vw,3.2rem);margin-top:.15em;letter-spacing:.02em}
-  .hero__lede{max-width:38ch;margin:var(--s-6) auto 0;color:var(--on-dark-2);font-size:var(--t-body-l);line-height:var(--lh-body)}
-
-  /* countdown */
-  .count{display:flex;gap:clamp(.6rem,3vw,1.6rem);justify-content:center;margin-top:var(--s-7)}
-  .count__u{min-width:64px}
-  .count__n{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,6vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
-  .count__l{font-size:var(--t-label);color:var(--on-dark-3);margin-top:8px}
-  .hero__cue{margin-top:var(--s-7);font-size:var(--t-label);color:var(--on-dark-3)}
-  .hero__cue span{display:block;margin-top:8px;animation:bob 1.8s var(--ease) infinite}
-  @keyframes bob{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(6px);opacity:1}}
-
-  /* ---------- slider ---------- */
-  .drop{padding:clamp(2rem,5vw,3.5rem) 0 clamp(3rem,6vw,5rem)}
-  .drop__head{text-align:center;margin-bottom:var(--s-6)}
-  .drop__head h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-32);letter-spacing:var(--ls-tight)}
-  .drop__head p{color:var(--on-dark-2);margin-top:var(--s-2);font-size:var(--t-body-s)}
-
-  .slider{position:relative;max-width:1080px;margin-inline:auto;padding-inline:var(--gutter)}
-  .viewport{overflow:hidden;border-radius:var(--r-2)}
-  .track{display:flex;transition:transform var(--dur-4) var(--ease-out);will-change:transform}
-  .slide{flex:0 0 100%;position:relative}
-  .stage{position:relative;aspect-ratio:4/5;max-height:78vh;background:radial-gradient(120% 100% at 30% 15%,var(--deep-33) 0%,var(--deep-18) 55%,var(--deep-05) 100%);overflow:hidden}
-  @media(min-width:760px){.stage{aspect-ratio:16/10}}
-  .stage__glow{position:absolute;inset:0;background:radial-gradient(44% 40% at 26% 22%,var(--ice-glow),transparent 60%);opacity:.3;pointer-events:none;z-index:1}
-  .stage__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;
-    transform:scale(var(--wm-crop));transform-origin:50% 0;z-index:0;transition:transform var(--dur-4) var(--ease-out)}
-  /* lighter scrim - only darkens the lower third where the copy sits, so the piece stays visible */
-  .stage__scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
-    background:linear-gradient(0deg,color-mix(in srgb, var(--deep-02) 90%, transparent) 0%,color-mix(in srgb, var(--deep-02) 55%, transparent) 20%,color-mix(in srgb, var(--deep-02) 12%, transparent) 44%,transparent 60%)}
-  .slide__link{display:block;width:100%;color:inherit;text-decoration:none;cursor:pointer;
-    background:none;border:0;padding:0;font:inherit;text-align:left}
-  .slide__link:hover .stage__img{transform:scale(1.2)}
-  .slide__view{display:inline-flex;align-items:center;gap:.35em;margin-top:var(--s-4);
-    font-size:var(--t-label);color:var(--ice);font-weight:700}
-  .slide__view svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;transition:transform var(--dur-2) var(--ease)}
-  .slide__link:hover .slide__view svg{transform:translateX(3px)}
-  .slide__copy{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:clamp(1.4rem,4vw,2.6rem);text-align:left}
-  .slide__eye{color:var(--magenta);font-weight:700;font-size:var(--t-label)}
-  .slide__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:var(--ls-tight);
-    font-size:clamp(1.8rem,5.2vw,3.4rem);margin:var(--s-3) 0 var(--s-4)}
-  .slide__row{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
-  .made{display:inline-flex;align-items:center;gap:.5em;margin-bottom:var(--s-3);
-    border:1px solid color-mix(in srgb, var(--ice) 40%, transparent);background:color-mix(in srgb, var(--obsidian) 62%, transparent);backdrop-filter:blur(6px);border-radius:var(--r-pill);
-    padding:.55em 1.05em;font-size:var(--t-body-s);font-weight:700;color:var(--on-dark);--focus:var(--ice)}
-  .made b{color:var(--ice);font-weight:800;font-size:1.15em;font-variant-numeric:tabular-nums}
-  .made .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta);box-shadow:0 0 10px var(--magenta);animation:pulse 2s ease infinite}
-  .made--low{border-color:var(--magenta);background:color-mix(in srgb, var(--magenta) 16%, transparent)}
-  .made--low b{color:var(--white)}
-  .slide__view{margin-left:auto;margin-top:0}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-  .slide__price{font-size:var(--t-body);color:var(--on-dark-2);font-weight:500}
-
-  /* video slide */
-  .slide__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-  .slide--video .stage__scrim{background:linear-gradient(0deg,color-mix(in srgb, var(--deep-02) 88%, transparent),color-mix(in srgb, var(--deep-02) 20%, transparent) 55%,transparent),
-    linear-gradient(90deg,color-mix(in srgb, var(--deep-02) 55%, transparent),transparent 55%)}
-  .slide--video .slide__name{font-size:clamp(2rem,6vw,3.8rem)}
-
-  /* controls */
-  .arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:var(--on-dark);
-    background:color-mix(in srgb, var(--obsidian) 55%, transparent);border:1px solid var(--line-dark-strong);backdrop-filter:blur(8px);
-    transition:background var(--dur-2) var(--ease),transform var(--dur-2) var(--ease);--focus:var(--ice)}
-  .arrow:hover{background:color-mix(in srgb, var(--obsidian) 85%, transparent)}
-  .arrow:active{transform:translateY(-50%) scale(.94)}
-  .arrow--prev{left:calc(var(--gutter) + 10px)}
-  .arrow--next{right:calc(var(--gutter) + 10px)}
-  .arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-  @media(max-width:560px){.arrow{width:40px;height:40px}.arrow--prev{left:calc(var(--gutter) - 4px)}.arrow--next{right:calc(var(--gutter) - 4px)}}
-  .dots{display:flex;gap:8px;justify-content:center;margin-top:var(--s-5)}
-  .dot-btn{width:9px;height:9px;border-radius:50%;border:0;cursor:pointer;padding:0;background:var(--line-dark-strong);transition:background var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
-  .dot-btn.on{background:var(--ice);transform:scaleX(2.67);border-radius:var(--r-pill)}
-  .dot-btn{position:relative}.dot-btn::before{content:"";position:absolute;inset:-12px -6px}/* bigger tap area, same look */
-  .counter{text-align:center;margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-3);font-variant-numeric:tabular-nums}
-
-  /* ---------- giveaway ---------- */
-  /* giveaway kept compact so people reach the sign-up quickly */
-  .give{position:relative;padding:clamp(1.6rem,4vw,2.6rem) var(--gutter);overflow:hidden;
-    border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark)}
-  .give::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 50%,var(--magenta-soft),transparent 70%);pointer-events:none}
-  .give__in{position:relative;z-index:1;max-width:760px;margin-inline:auto;display:grid;grid-template-columns:220px 1fr;gap:clamp(1rem,3.5vw,2rem);align-items:center}
-  @media(max-width:640px){.give__in{grid-template-columns:1fr;text-align:center;gap:1.1rem}}
-  .give__media{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}
-  .give__media img,.give__media video{width:100%;height:100%;object-fit:cover;border-radius:var(--r-2);
-    aspect-ratio:4/5;border:1px solid var(--line-dark-strong);background:var(--deep-08)}
-  @media(max-width:640px){.give__media{max-width:260px;margin-inline:auto}}
-  .give__copy{text-align:left}
-  @media(max-width:640px){.give__copy{text-align:center}}
-  .give__eye{color:var(--magenta);font-weight:700;font-size:var(--t-label)}
-  .give h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-28);letter-spacing:var(--ls-tight);margin:var(--s-2) 0}
-  .give h2 em{font-style:normal}
-  .give p{color:var(--on-dark-2);font-size:var(--t-body-s);line-height:var(--lh-body)}
-  .give__val{display:inline-block;margin-top:var(--s-3);font-weight:600;color:var(--on-dark);border:1px solid var(--line-dark-strong);border-radius:var(--r-pill);padding:.45em 1em;font-size:var(--t-body-s)}
-  .give__cta{display:inline-flex;align-items:center;gap:.4em;margin-top:var(--s-3);margin-left:.9em;color:var(--magenta);font-weight:700;font-size:var(--t-body-s);text-decoration:none}
-  .give__cta .a{transition:transform var(--dur-2) var(--ease)}
-  .give__cta:hover .a{transform:translateX(3px)}
-  @media(max-width:640px){.give__cta{margin-left:0;display:flex;justify-content:center}}
-
-  /* ---------- product lightbox (contained listing view) ---------- */
-  .lb{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:var(--gutter)}
-  .lb[hidden]{display:none}
-  .lb__backdrop{position:absolute;inset:0;background:color-mix(in srgb, var(--deep-01) 84%, transparent);backdrop-filter:blur(8px)}
-  .lb__panel{position:relative;z-index:1;width:100%;max-width:900px;max-height:90vh;overflow:auto;
-    background:var(--obsidian-2);border:1px solid var(--line-dark-strong);border-radius:var(--r-3);
-    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);animation:lbIn .28s var(--ease-out)}
-  @keyframes lbIn{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:none}}
-  @media(max-width:720px){.lb__panel{grid-template-columns:minmax(0,1fr);max-height:92vh}}
-  .lb__close{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;
-    border:1px solid var(--line-dark-strong);background:color-mix(in srgb, var(--obsidian) 75%, transparent);color:var(--on-dark);
-    display:grid;place-items:center;cursor:pointer;transition:background var(--dur-2) var(--ease)}
-  .lb__close:hover{background:color-mix(in srgb, var(--obsidian) 95%, transparent)}
-  .lb__close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-  .lb__media{background:var(--deep-08);padding:var(--s-4);display:flex;flex-direction:column;gap:var(--s-3)}
-  .lb__main{aspect-ratio:1;border-radius:var(--r-2);overflow:hidden;background:var(--deep-05)}
-  .lb__main img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-  .lb__thumbs{display:flex;gap:8px;flex-wrap:wrap}
-  .lb__thumb{width:54px;height:54px;border-radius:var(--r-1);overflow:hidden;border:1px solid var(--line-dark);
-    cursor:pointer;opacity:.6;background:none;padding:0;transition:opacity var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
-  .lb__thumb.on{opacity:1;border-color:var(--ice)}
-  .lb__thumb img{width:100%;height:100%;object-fit:cover}
-  .lb__info{padding:clamp(1.4rem,4vw,2.2rem);display:flex;flex-direction:column}
-  .lb__made{display:inline-flex;align-items:center;gap:.5em;align-self:flex-start;border:1px solid color-mix(in srgb, var(--ice) 40%, transparent);
-    border-radius:var(--r-pill);padding:.5em 1em;font-size:var(--t-body-s);font-weight:700;color:var(--on-dark)}
-  .lb__made .dot{width:7px;height:7px;border-radius:50%;background:var(--magenta);box-shadow:0 0 10px var(--magenta)}
-  .lb__made b{color:var(--ice);font-weight:800;font-size:1.15em;font-variant-numeric:tabular-nums}
-  .lb__made--low{border-color:var(--magenta);background:color-mix(in srgb, var(--magenta) 16%, transparent)}
-  .lb__made--low b{color:var(--white)}
-  .lb__scarce{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-2);letter-spacing:.02em}
-  .lb__scarce b{color:var(--on-dark);font-weight:700}
-  .lb__name{font-family:var(--font-display);font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:var(--ls-tight);
-    font-size:clamp(1.6rem,4vw,2.4rem);margin:var(--s-3) 0 var(--s-2)}
-  .lb__price{font-size:var(--t-body-l);color:var(--on-dark);font-weight:600}
-  .lb__desc{margin-top:var(--s-3);color:var(--on-dark-2);line-height:var(--lh-body);font-size:var(--t-body-s)}
-  .lb__spec{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-3);letter-spacing:.02em}
-  .lb__cta{margin-top:var(--s-5);width:100%}
-  .lb__back{margin-top:var(--s-3);background:none;border:0;color:var(--on-dark-3);cursor:pointer;font:inherit;
-    font-size:var(--t-label);align-self:center;padding:.4em}
-  .lb__back:hover{color:var(--on-dark)}
-  /* colour selector (only for pieces with finishes) */
-  .lb__colors{display:flex;gap:8px;flex-wrap:wrap;margin-top:var(--s-4)}
-  .lb__colors[hidden]{display:none}
-  .lb__chip{display:inline-flex;align-items:center;gap:.5em;border:1px solid var(--line-dark-strong);background:var(--obsidian);
-    color:var(--on-dark-2);border-radius:var(--r-pill);padding:.45em .85em;font:inherit;font-size:var(--t-label);
-    letter-spacing:.02em;cursor:pointer;transition:border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
-  .lb__chip.on{border-color:var(--ice);color:var(--on-dark)}
-  .lb__chip .sw{width:12px;height:12px;border-radius:50%;border:1px solid color-mix(in srgb, var(--white) 22%, transparent)}
-  /* prev/next product arrows (screen edges) */
-  .lb__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;
-    display:grid;place-items:center;cursor:pointer;color:var(--on-dark);
-    background:color-mix(in srgb, var(--obsidian) 72%, transparent);border:1px solid var(--line-dark-strong);transition:background var(--dur-2) var(--ease);--focus:var(--ice)}
-  .lb__nav:hover{background:color-mix(in srgb, var(--obsidian) 96%, transparent)}
-  .lb__nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
-  .lb__prev{left:clamp(8px,3vw,28px)}
-  .lb__next{right:clamp(8px,3vw,28px)}
-  @media(max-width:560px){.lb__nav{width:40px;height:40px}}
-
-  /* ---------- register ---------- */
-  .reg{padding:clamp(2rem,5vw,3.2rem) var(--gutter) clamp(3rem,7vw,5rem);text-align:center;scroll-margin-top:calc(var(--cbar-h) + 8px)}
-  .reg__in{max-width:34rem;margin-inline:auto}
-  .reg__eye{display:block;font-size:var(--t-label);color:var(--ice);font-weight:700;margin-bottom:var(--s-3)}
-  .reg h2{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:clamp(1.7rem,4.5vw,2.6rem);letter-spacing:var(--ls-tight)}
-  .reg p{color:var(--on-dark-2);margin:var(--s-4) auto 0;max-width:40ch;line-height:var(--lh-body)}
-  .reg__benefits{list-style:none;margin:var(--s-4) auto var(--s-2);max-width:34ch;text-align:left;display:inline-block}
-  .reg__benefits li{position:relative;padding-left:1.7em;color:var(--on-dark-2);font-size:var(--t-body-s);line-height:1.45;margin-bottom:.55rem}
-  .reg__benefits li::before{content:"";position:absolute;left:.15em;top:.35em;width:9px;height:5px;border-left:1.5px solid var(--ice);border-bottom:1.5px solid var(--ice);transform:rotate(-45deg)}
-  .form{margin-top:var(--s-6);display:flex;gap:var(--s-3);flex-wrap:wrap;justify-content:center}
-  .form input{flex:1 1 260px;min-width:0;background:var(--obsidian-2);border:1px solid var(--field-edge-dark);color:var(--on-dark);
-    border-radius:var(--r-pill);padding:1em 1.3em;font-family:inherit;font-size:var(--t-body);outline:none;transition:border-color var(--dur-2) var(--ease);--focus:var(--ice)}
-  .form input:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-color:var(--ice)}
-  .form input::placeholder{color:var(--on-dark-3)}
-  .btn{cursor:pointer;border:0;font-family:inherit;font-weight:700;letter-spacing:.02em;font-size:var(--t-body);
-    background:var(--magenta-fill);color:var(--on-magenta);border-radius:var(--r-pill);padding:1em 1.8em;
-    transition:background var(--dur-2) var(--ease),transform var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease);
-    box-shadow:0 0 0 1px transparent,0 10px 30px color-mix(in srgb, var(--magenta) 28%, transparent)}
-  .btn:hover{background:var(--magenta-fill-press)}
-  .btn:active{transform:scale(.97)}
-  .btn[disabled]{background:var(--obsidian-3);color:var(--on-dark-3);cursor:not-allowed;box-shadow:none}
-  .note{margin-top:var(--s-4);font-size:var(--t-label);letter-spacing:.02em;color:var(--on-dark-3);min-height:1.2em}
-  .note.ok{color:var(--ice)}
-  .note.err{color:var(--danger)}
-  .reg__micro{margin-top:var(--s-5);font-size:var(--t-label);color:var(--on-dark-3);}
-
-  /* multi-field register form */
-  .reg__form{margin-top:var(--s-6);text-align:left}
-  .fld{margin-bottom:var(--s-4)}
-  .fld-row{display:flex;gap:var(--s-3)}
-  .fld-row .fld{flex:1 1 0;min-width:0}
-  @media(max-width:520px){.fld-row{flex-direction:column;gap:0}}
-  .fld label{display:block;font-size:var(--t-label);color:var(--on-dark-3);font-weight:600;margin-bottom:8px}
-  .fld label .opt{text-transform:none;letter-spacing:0;font-weight:400}
-  .fld input{width:100%;background:var(--obsidian-2);border:1px solid var(--field-edge-dark);color:var(--on-dark);
-    border-radius:var(--r-2);padding:.95em 1.1em;font-family:inherit;font-size:16px;outline:none;transition:border-color var(--dur-2) var(--ease);--focus:var(--ice)}
-  .fld input:focus-visible,.fld select:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-color:var(--ice)}
-  .fld input::placeholder{color:var(--on-dark-3)}
-  .fld select{width:100%;background:var(--obsidian-2);border:1px solid var(--field-edge-dark);color:var(--on-dark);
-    border-radius:var(--r-2);padding:.95em 2.6em .95em 1.1em;font-family:inherit;font-size:16px;outline:none;cursor:pointer;
-    appearance:none;-webkit-appearance:none;transition:border-color var(--dur-2) var(--ease);
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%23B7BDC5' stroke-width='1.6' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 1.1em center;background-size:12px;--focus:var(--ice)}
-  .fld select:invalid{color:var(--on-dark-3)}
-  .fld select option{color:var(--obsidian);background:var(--bone)}
-  .consent{display:flex;gap:.7em;align-items:flex-start;margin-top:var(--s-3)}
-  .consent input{margin-top:.15em;width:16px;height:16px;flex:0 0 auto;accent-color:var(--magenta)}
-  .consent label{font-size:var(--t-label);line-height:1.5;color:var(--on-dark-3);letter-spacing:.01em}
-  .reg__form .btn{width:100%;margin-top:var(--s-5)}
-
-  /* success */
-  .done{display:none;margin-top:var(--s-6)}
-  .done.show{display:block;animation:fade .5s var(--ease-out)}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .done .tick{width:56px;height:56px;border-radius:50%;margin:0 auto var(--s-4);display:grid;place-items:center;
-    background:var(--ice);color:var(--obsidian)}
-  .done .tick svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.4}
-  .done h3{font-family:var(--font-display);font-weight:700;text-transform:uppercase;font-size:var(--t-24)}
-  .done p{color:var(--on-dark-2);margin-top:var(--s-2)}
-
-  /* ---------- footer ---------- */
-  .foot{text-align:center;padding:var(--s-8) var(--gutter) var(--s-9);border-top:1px solid var(--line-dark)}
-  .foot__brand{display:inline-block;width:120px;height:26px;
-    background-color:var(--on-dark);
-    -webkit-mask:url(assets/img/axia-logo.png) center/contain no-repeat;
-    mask:url(assets/img/axia-logo.png) center/contain no-repeat}
-  .foot p{margin-top:var(--s-3);font-size:var(--t-label);color:var(--on-dark-3);letter-spacing:.03em}
-  .foot__btn{display:inline-block;margin-top:var(--s-5);border:1px solid var(--titanium);color:var(--on-dark);
-    border-radius:var(--r-pill);padding:.95em 2em;font-weight:700;font-size:var(--t-body-s);letter-spacing:.03em;
-    transition:background var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease),color var(--dur-2) var(--ease)}
-  .foot__btn:hover{background:var(--bone);border-color:var(--bone);color:var(--obsidian)}
-  .foot__note{margin-top:var(--s-3)!important;font-size:var(--t-label);color:var(--on-dark-3)}
-  .foot__note a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
-
-  /* ---------- video hero (above the fold) ---------- */
-  .filmhero{position:relative;overflow:hidden;height:min(82svh,700px);min-height:460px}
-  .filmhero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;z-index:0}
-  .filmhero__scrim{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:linear-gradient(180deg,color-mix(in srgb, var(--obsidian) 50%, transparent) 0%,transparent 14%,transparent 50%,color-mix(in srgb, var(--obsidian) 82%, transparent) 86%,var(--obsidian) 100%)}
-  /* desktop: the countdown sits over the bottom of the film */
-  @media(min-width:701px){
-    .filmhero .cd-bar{position:absolute;left:0;right:0;bottom:0;z-index:2;background:none;border-bottom:0;padding-bottom:clamp(1.6rem,4vw,2.6rem)}
-    .filmhero .cd-bar__u span{color:var(--on-dark)}
-  }
-  .filmhero__in{position:relative;z-index:2;width:100%;max-width:var(--maxw);margin-inline:auto;
-    padding:0 var(--gutter) clamp(1.6rem,5vw,3.2rem);
-    transition:opacity 1s var(--ease-out) .15s,transform 1s var(--ease-out) .15s}
-  html.js .filmhero:not(.is-in) .filmhero__in{opacity:0;transform:translateY(18px)}
-  .filmhero__video{will-change:transform}
-  .filmhero__eye{color:var(--magenta);font-weight:700;font-size:var(--t-caption);margin-bottom:var(--s-3)}
-  .filmhero__h{font-family:var(--font-display);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:var(--ls-tight);
-    font-size:clamp(1.45rem,4.2vw,2.4rem)}
-  .filmhero__sub{max-width:46ch;margin-top:var(--s-4);color:var(--on-dark-2);font-size:var(--t-body-l);line-height:var(--lh-body)}
-  .filmhero__cue{margin-top:var(--s-5);font-size:var(--t-label);color:var(--on-dark-3)}
-  .filmhero__cue span{display:inline-block;margin-left:.5em;animation:bob 1.8s var(--ease) infinite}
-  /* full-width First Drop countdown bar (under the logo; shown only when a launch date is set) */
-  .cd-bar{width:100%;background:linear-gradient(180deg,var(--deep-15),var(--deep-07));border-bottom:1px solid var(--line-dark);text-align:center;padding:clamp(1.4rem,4vw,2.3rem) var(--gutter)}
-  .cd-bar__eye{font-size:var(--t-label);color:var(--ice);font-weight:700;margin-bottom:.9rem}
-  .cd-bar__grid{display:flex;justify-content:center;gap:clamp(1.4rem,7vw,4.5rem)}
-  .cd-bar__u b{display:block;font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,9vw,5rem);line-height:1;font-variant-numeric:tabular-nums;color:var(--bone)}
-  .cd-bar__u span{display:block;margin-top:8px;font-size:var(--t-label);color:var(--on-dark-2)}
-  .cd-bar__soon{font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:clamp(2rem,7vw,4rem);line-height:1;color:var(--bone);letter-spacing:.02em}
-
-  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  /* ===== First-visit logo intro (matches the main site) ===== */
-  .intro{position:fixed;inset:0;z-index:4000;background:radial-gradient(135% 115% at 50% 38%,var(--deep-24) 0%,var(--deep-10) 52%,var(--deep-02) 100%);display:grid;place-items:center;overflow:hidden}
-  .intro__bloom{position:absolute;inset:0;background:radial-gradient(44% 40% at 50% 47%,color-mix(in srgb, var(--ice) 12%, transparent),color-mix(in srgb, var(--ice) 4%, transparent) 46%,transparent 74%);opacity:0;filter:blur(12px);pointer-events:none}
-  .intro__logo{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.15rem}
-  html.js .intro:not(.intro--in) .intro__logo{opacity:0;transform:translateY(10px) scale(.985)}
-  html:not(.js) .intro{display:none}
-  .intro__wm{width:min(420px,74vw);aspect-ratio:2000 / 404;background:var(--bone);-webkit-mask:url("assets/img/axia-logo.png") center/contain no-repeat;mask:url("assets/img/axia-logo.png") center/contain no-repeat}
-  .intro__line{width:min(260px,50vw);transform:scaleX(0);height:1px;background:linear-gradient(90deg,transparent,var(--ice),transparent)}
-  .intro--in .intro__logo{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-  .intro--in .intro__bloom{opacity:1;transition:opacity 1.6s ease}
-  .intro--in .intro__line{transform:scaleX(1);transition:transform 1s cubic-bezier(.2,.7,.2,1) .35s}
-  html.js .intro--out{opacity:0;transform:scale(1.03);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
-  html.intro-lock,html.intro-lock body{overflow:clip}
-  @media(prefers-reduced-motion:reduce){.intro__logo,.intro__bloom,.intro__line{transition:none}}
-
-  /* mobile: show the WHOLE landscape frame (no crop/squish) - video full-width, copy below on obsidian */
+  /* --- hero: one full-bleed photograph, the promise centred at the bottom --- */
+  .bhero{position:relative;display:flex;align-items:flex-end;justify-content:center;height:clamp(560px,calc(100svh - var(--nav-h)),940px);background:#000;color:#FFFFFF;isolation:isolate;text-align:center;overflow:hidden}
+  .bhero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;z-index:-2}
+  .bhero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.9) 22%,rgba(0,0,0,.4) 42%,rgba(0,0,0,0) 60%)}
+  .bhero__in{width:100%;max-width:760px;padding:0 var(--gutter) clamp(3rem,8vh,5.5rem);display:flex;flex-direction:column;align-items:center}
+  .bhero__eye{font-size:.875rem;font-weight:600;color:rgba(255,255,255,.72);margin-bottom:.9rem}
+  .bhero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.4rem,5.6vw,4.75rem);line-height:1.02;letter-spacing:-0.035em}
+  .bhero__p{margin-top:1rem;font-size:clamp(1.02rem,1.4vw,1.2rem);line-height:1.5;color:rgba(255,255,255,.8);max-width:44ch}
+  .bhero__cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-top:clamp(1.5rem,3.5vh,2.1rem)}
+  .bhero .btn{background:#FFFFFF;border-color:#FFFFFF;color:#1D1D1F}
+  .bhero .btn:hover{background:#E8E8ED;border-color:#E8E8ED;color:#1D1D1F}
+  .bhero .btn--glass{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.38);color:#FFFFFF;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .bhero .btn--glass:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.6);color:#FFFFFF}
   @media(max-width:700px){
-    .filmhero{height:auto;min-height:0;display:block;background:var(--obsidian)}
-    .filmhero__video{position:static;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:var(--deep-01);display:block}
-    .filmhero{position:relative}
-    .filmhero__scrim{top:auto;bottom:0;aspect-ratio:16/9;height:auto;inset-inline:0;
-      background:linear-gradient(180deg,transparent 50%,color-mix(in srgb, var(--obsidian) 55%, transparent) 80%,var(--obsidian) 100%)}
-    .filmhero__in{position:static;transform:none!important;opacity:1!important;padding:var(--s-5) var(--gutter) var(--s-6)}
+    .bhero{height:calc(100svh - var(--nav-h) - 56px);min-height:520px}
+    .bhero__img{object-position:30% 0}
+    .bhero__cta .btn{padding:.72em 1.25em;font-size:.875rem}
   }
 
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  /* --- section heads --- */
+  .hsec{padding-top:clamp(3.5rem,8vw,6rem)}
+  .hsec--grey{background:var(--bone-2);padding-block:clamp(3.5rem,8vw,6rem);margin-top:clamp(3.5rem,8vw,6rem)}
+  .hsec__head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;margin-bottom:clamp(1.25rem,3vw,2rem)}
+  .hsec__head .tt{max-width:30ch}
+
+  /* --- categories: tall photo cards --- */
+  .cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .catc{position:relative;display:block;aspect-ratio:3/4;border-radius:var(--r-3);overflow:hidden;background:var(--bone-3);color:#FFFFFF;isolation:isolate}
+  .catc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0;transition:transform .8s var(--ease-out);z-index:-2}
+  .catc:hover img{transform:scale(calc(var(--wm-crop) * 1.04))}
+  .catc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 50%)}
+  .catc__t{position:absolute;left:1.25rem;right:1.25rem;bottom:1.15rem}
+  .catc__t b{display:block;font-family:var(--font-display);font-size:clamp(1.25rem,2vw,1.6rem);font-weight:700;letter-spacing:-0.03em}
+  .catc__t span{display:block;margin-top:.15rem;font-size:.875rem;color:rgba(255,255,255,.82)}
+  @media(max-width:900px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  /* --- bestsellers: warm panels, each holding an inset white card, with a caption underneath --- */
+  .bs{display:grid;grid-auto-flow:column;grid-auto-columns:min(36%,460px);gap:clamp(14px,1.8vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(1rem,4vw,2.5rem);padding:4px clamp(1rem,4vw,2.5rem) 8px;margin-inline:calc(-1*clamp(1rem,4vw,2.5rem));scrollbar-width:none}
+  .bs::-webkit-scrollbar{display:none}
+  .bsi{scroll-snap-align:start;display:block;color:inherit}
+  .bsi__panel{position:relative;aspect-ratio:4/5;border-radius:var(--r-3);overflow:hidden;background:#F1F0EE;color:#FFFFFF}
+  .bsi__panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--wm-crop));transform-origin:50% 0;transition:transform .8s var(--ease-out)}
+  .bsi:hover .bsi__panel img{transform:scale(calc(var(--wm-crop) * 1.04))}
+  .bsi__panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 42%)}
+  .bsi__k{position:absolute;z-index:2;top:14px;left:14px;font-size:.75rem;font-weight:600;color:#1D1D1F;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:.38em .8em}
+  .bsi__tag{position:absolute;z-index:2;top:14px;right:14px;font-size:.72rem;font-weight:700;color:#1D1D1F;background:#E7B36A;border-radius:999px;padding:.38em .8em}
+  .bsi__ov{position:absolute;z-index:2;left:clamp(1rem,2vw,1.4rem);right:1rem;bottom:clamp(1rem,2vw,1.3rem)}
+  .bsi__ov b{display:block;font-family:var(--font-display);font-size:clamp(1.15rem,2vw,1.6rem);font-weight:700;letter-spacing:-0.025em;line-height:1.1}
+  .bsi__ov span{display:block;margin-top:.25rem;font-size:.875rem;color:rgba(255,255,255,.85)}
+  .bsi__cap{margin-top:1.1rem;font-size:clamp(1rem,1.35vw,1.1875rem);line-height:1.5;color:var(--ink-tertiary);max-width:46ch;letter-spacing:-0.01em}
+  .bsi__cap b{color:var(--ink);font-weight:650}
+  .bs-nav{display:flex;justify-content:flex-end;gap:.6rem;margin-top:clamp(1rem,2.5vw,1.75rem)}
+  .bs-nav button{width:44px;height:44px;border-radius:50%;background:#F1F0EE;display:grid;place-items:center;transition:background var(--dur-2) var(--ease),opacity var(--dur-2)}
+  .bs-nav button:hover{background:#E6E4E1}
+  .bs-nav button:disabled{opacity:.4;cursor:default}
+  .bs-nav svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2}
+  @media(max-width:760px){.bs{grid-auto-columns:78%}}
+
+  /* --- story rows: editorial split, photo one side and copy the other, alternating --- */
+  .story2{display:grid;gap:12px;margin-top:clamp(2rem,4vw,3rem)}
+  .stile{display:grid;grid-template-columns:1.15fr 1fr;background:var(--white);color:var(--ink);min-height:460px;border-radius:var(--r-3);overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 18px rgba(0,0,0,.04)}
+  .stile:nth-child(even){grid-template-columns:1fr 1.15fr}
+  .stile:nth-child(even) .stile__m{order:2}
+  .stile__m{position:relative;overflow:hidden;min-height:320px}
+  .stile__m img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+  .stile:hover .stile__m img{transform:scale(1.03)}
+  .stile__t{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(2rem,5vw,4.5rem)}
+  .stile__eye{display:block;font-size:.9375rem;font-weight:600;color:var(--warm);margin-bottom:.5rem}
+  .stile h3{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,3.8vw,3rem);line-height:1.04;letter-spacing:-0.04em}
+  .stile p{margin-top:.8rem;color:var(--ink-secondary);font-size:1.0625rem;max-width:36ch;line-height:1.55}
+  .stile__go{display:inline-flex;align-items:center;gap:.45em;margin-top:1.5rem;font-weight:600;font-size:.9375rem;color:var(--ink);border-bottom:1px solid var(--line-strong);padding-bottom:.3em;transition:border-color var(--dur-2) var(--ease)}
+  .stile:hover .stile__go{border-color:var(--ink)}
+  .stile__go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;transition:transform var(--dur-3) var(--ease)}
+  .stile:hover .stile__go svg{transform:translateX(4px)}
+  @media(max-width:820px){.stile,.stile:nth-child(even){grid-template-columns:1fr;min-height:0}.stile:nth-child(even) .stile__m{order:0}.stile__m{aspect-ratio:4/3;min-height:0}.stile__t{padding:1.75rem 1.5rem 2rem}}
+
+  /* --- reels: centred portrait videos, sides recede --- */
+  .reels{overflow:hidden}
+  .rl{position:relative;outline:none;--tw:clamp(220px,24vw,320px);--gap:clamp(14px,2vw,28px)}
+  .rl__track{display:flex;gap:var(--gap);align-items:flex-start;padding:10px 0 4px;transform:translateX(var(--x,0));transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;touch-action:pan-y}
+  .rli{flex:0 0 var(--tw);cursor:pointer;transform:scale(.84);transform-origin:50% 38%;opacity:.42;filter:saturate(.6);transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .5s,filter .5s}
+  .rli.is-on{transform:none;opacity:1;filter:none;cursor:default}
+  .rli__v{position:relative;aspect-ratio:9/16;border-radius:var(--r-3);overflow:hidden;background:#111315;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  .rli.is-on .rli__v{box-shadow:0 24px 60px -24px rgba(0,0,0,.45)}
+  .rli__v video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rli__v::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+  .rli__mute{position:absolute;z-index:2;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;cursor:pointer;opacity:0;transition:opacity .3s,background .2s}
+  .rli.is-on .rli__mute{opacity:1}
+  .rli__mute:hover{background:rgba(255,255,255,.3)}
+  .rli__mute svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .rli__mute .on{display:none}.rli__mute[aria-pressed="true"] .on{display:block}.rli__mute[aria-pressed="true"] .off{display:none}
+  .rli__p{display:flex;align-items:center;gap:12px;margin-top:12px;padding:8px 14px 8px 8px;border-radius:var(--r-2);background:var(--white);border:1px solid rgba(0,0,0,.07);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+  .rli.is-on .rli__p{box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+  .rli__p:hover{border-color:rgba(0,0,0,.18)}
+  .rli__p img{width:54px;height:54px;border-radius:12px;object-fit:cover;background:var(--bone-2);flex:none}
+  .rli__p b{display:block;font-weight:600;font-size:.9375rem;line-height:1.25}
+  .rli__p span{display:block;margin-top:2px;font-size:.875rem;color:var(--on-dark-2)}
+  .rli__p i{margin-left:auto;font-style:normal;font-size:1.1rem;color:var(--on-dark-2)}
+  .rl__nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:clamp(1.4rem,3vw,2.2rem)}
+  .rl__nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--bone-2);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s}
+  .rl__nav button:hover:not(:disabled){background:#E6E6EA}
+  .rl__nav button:disabled{opacity:.35;cursor:default}
+  .rl__nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .rl__dots{display:flex;gap:6px}
+  .rl__dots i{width:6px;height:6px;border-radius:3px;background:rgba(0,0,0,.18);transition:width .3s,background .3s}
+  .rl__dots i.on{width:20px;background:var(--ink)}
+  @media(max-width:700px){.rl{--tw:64vw}}
+  .rl--jump .rl__track,.rl--jump .rli{transition:none!important}
+  @media(prefers-reduced-motion:reduce){.rl__track,.rli{transition:none}}
+  /* --- the Cuban: a pinned panel that grows to fill the screen, swaps its copy, then settles back --- */
+  .cx{position:relative;height:300svh;margin-top:clamp(3.5rem,8vw,6rem)}
+  .cx__pin{position:sticky;top:var(--nav-h);height:calc(100svh - var(--nav-h));overflow:hidden}
+  .cx__panel{position:absolute;inset:0;background:#000;color:#FFFFFF;
+    clip-path:inset(var(--cy,8%) var(--cxx,40px) var(--cy,8%) var(--cxx,40px) round var(--cr,28px));will-change:clip-path}
+  .cx__panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--cs,1.08));will-change:transform}
+  .cx__panel .cx__img2{opacity:var(--c2,0);transform:scale(calc(var(--cs,1.08) + .06 * (1 - var(--c2,0))))}
+  .cx--still .cx__img2{display:none}
+  .cx__panel::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 70%)}
+  .cx__copy{position:absolute;z-index:2;left:0;right:0;bottom:calc(var(--cy,8%) + clamp(1.75rem,5vh,3.5rem));padding-inline:calc(var(--cxx,40px) + clamp(1.5rem,4vw,3.5rem));will-change:transform,opacity}
+  .cx__copy .stile__eye{color:#F0A36B}
+  .cx__copy h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,6vw,5rem);line-height:1;letter-spacing:-0.04em;max-width:14ch}
+  .cx__copy p{margin-top:.9rem;color:rgba(255,255,255,.8);font-size:clamp(1rem,1.4vw,1.2rem);max-width:44ch;line-height:1.5}
+  .cx__copy .btn{margin-top:1.4rem;background:#FFFFFF;border-color:#FFFFFF;color:#1D1D1F}
+  .cx__copy .btn:hover{background:#E8E8ED;border-color:#E8E8ED}
+  .cx__copy--b{opacity:0;transform:translateY(60px);pointer-events:none}
+  .cx__copy--b.on{pointer-events:auto}
+  /* without the effect (reduced motion or no script): one static card with both messages */
+  @media(max-width:860px){.cx__copy{bottom:calc(var(--cy,8%) + 4.5rem)}}
+  .cx--still{height:auto}
+  .cx--still .cx__pin{position:relative;top:auto;height:auto;max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+  .cx--still .cx__panel{position:relative;inset:auto;clip-path:none;border-radius:var(--r-3);overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
+  .cx--still .cx__copy{position:relative;bottom:auto;padding:clamp(2rem,5vw,3.5rem)}
+  .cx--still .cx__copy--b{opacity:1;transform:none;padding-top:0}
+  .cx--still .cx__copy--a .btn{display:none}
+
+  /* --- why AXIA --- */
+  .perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .perk{background:var(--white);border-radius:var(--r-3);padding:1.75rem 1.6rem 1.9rem;box-shadow:0 1px 2px rgba(0,0,0,.03),0 4px 18px rgba(0,0,0,.04);display:flex;flex-direction:column;min-height:200px}
+  .perk svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;margin-bottom:auto}
+  .perk b{display:block;margin-top:1.75rem;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+  .perk b em{font-style:normal;color:var(--warm)}
+  .perk p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.45}
+  @media(max-width:700px){.perks{grid-template-columns:1fr}}
+  @media(max-width:560px){.perks{grid-template-columns:1fr}.perk{min-height:0}.perk b{margin-top:1.1rem}}
+
+
+  /* --- closing band --- */
+  .closer{text-align:center;padding-block:clamp(3.5rem,8vw,6rem)}
+  .closer h2{font-family:var(--font-display);font-weight:750;font-size:clamp(2.2rem,5vw,3.75rem);letter-spacing:-0.045em;line-height:1.02}
+  .closer p{margin:.8rem auto 1.6rem;color:var(--ink-secondary);font-size:1.125rem;max-width:44ch}
+  .closer .tile__cta{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261219g">
 </head>
-<body class="tone-dark">
+<body class="chrome-light brand-home">
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__bloom"></div>
-  <div class="intro__logo"><span class="intro__wm" role="img" aria-label="AXIA"></span><span class="intro__line"></span></div>
-</div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="axmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal-a)"/><stop offset=".4" stop-color="var(--metal-b)"/><stop offset=".78" stop-color="var(--metal-c)"/><stop offset="1" stop-color="var(--metal-d)"/></linearGradient><radialGradient id="axice" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="var(--ice)"/><stop offset="1" stop-color="#7fb4cf"/></radialGradient></defs></svg>
 
-<header class="cbar cbar--logo">
-  <a class="cbar__logo" href="store" aria-label="AXIA, enter the shop" title="Enter the AXIA shop"></a>
-  <a class="cbar__enter" href="store">Enter the shop</a>
+
+<header class="nav" id="nav">
+  <nav class="nav__links" aria-label="Primary">
+    <a class="nav__link" href="store">Store</a>
+    <a class="nav__link" href="cuban">The Cuban</a>
+    <a class="nav__link" href="collection?cat=tennis">Tennis</a>
+    <a class="nav__link" href="collection?cat=pendants">Pendants</a>
+    <a class="nav__link" href="about">About</a>
+    <a class="nav__link" href="support">Support</a>
+  </nav>
+  <a class="nav__brand" href="/" aria-label="AXIA home"><span class="wm-img" aria-hidden="true"></span></a>
+  <div class="nav__right">
+    <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <a class="nav__icon nav__icon--account" href="/portal" aria-label="Sign in"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
+    <button class="nav__icon" data-cart aria-label="Bag"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cc" id="cc" aria-hidden="true">0</span></button>
+    <button class="nav__icon menu-btn" data-menu aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
 </header>
+<div class="announce" aria-label="Store highlights"><div class="announce__track"><span>Free AU shipping</span><span class="dot">·</span><span>Hand-set and made to order</span><span class="dot">·</span><span>Lifetime warranty on defects</span></div></div>
 
-<!-- ============ VIDEO HERO ============ -->
-<section class="filmhero">
-  <h1 class="sr-only">AXIA First Drop: hand-set moissanite jewellery in 925 sterling silver</h1>
-  <!-- countdown (hidden until a launch date is set): over the bottom of the film on desktop, above it on phones -->
-  <section class="cd-bar" id="fhCount" hidden aria-label="Countdown to the First Drop">
-    <div class="cd-bar__eye">The First Drop</div>
-    <div class="cd-bar__grid">
-      <div class="cd-bar__u"><b id="cd-d">--</b><span>Days</span></div>
-      <div class="cd-bar__u"><b id="cd-h">--</b><span>Hrs</span></div>
-      <div class="cd-bar__u"><b id="cd-m">--</b><span>Min</span></div>
-      <div class="cd-bar__u"><b id="cd-s">--</b><span>Sec</span></div>
+
+<main>
+  <!-- HERO -->
+  <section class="bhero" aria-labelledby="heroH">
+    <img class="bhero__img" src="assets/img/products/micro-pave-cuban-bracelet-15mm/4.jpg" srcset="assets/img/products/micro-pave-cuban-bracelet-15mm/4-1200.webp 1200w, assets/img/products/micro-pave-cuban-bracelet-15mm/4.jpg 1448w" sizes="100vw" alt="A Micro Pavé Cuban bracelet, hand-set with moissanite" fetchpriority="high">
+    <div class="bhero__in">
+      <h1 id="heroH">Worth, made visible.</h1>
+      <p class="bhero__p">Cuban chains, tennis pieces and pendants, each one hand-set and made to order for the person wearing it.</p>
+      <div class="bhero__cta"><a class="btn" href="store">Shop the store</a><a class="btn btn--glass" href="cuban">Explore the Cuban</a></div>
     </div>
   </section>
-  <video class="filmhero__video" data-media="landing" data-src="assets/video/axia-hero.mp4?v=2" data-src-mobile="assets/video/axia-hero-720.mp4?v=2" poster="assets/video/axia-hero-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true"></video>
-  <div class="filmhero__scrim"></div>
-</section>
 
-<!-- Promotion banner (Admin > Promotions) and giveaway countdown (Admin > Website > Giveaway), drawn by assets/js/promo.js -->
-<div data-promo-slot="home"></div>
-<div data-giveaway-slot data-giveaway-link="#register"></div>
+  <!-- Promotion banner (Admin > Promotions) and giveaway countdown (Admin > Website > Giveaway), drawn by assets/js/promo.js -->
+  <div data-promo-slot="home"></div>
+  <div data-giveaway-slot data-giveaway-link="giveaway"></div>
 
-<!-- ============ EMAIL CAPTURE ============ -->
-<section class="reg" id="register">
-  <div class="reg__in">
-    <form id="form" class="reg__form" novalidate>
-      <span class="reg__eye">First Access</span>
-      <h2>Don't miss the drop</h2>
-      <div class="fld-row">
-        <div class="fld"><label for="fname">First name</label><input id="fname" name="firstName" type="text" autocomplete="given-name" required></div>
-        <div class="fld"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+  <!-- CATEGORIES -->
+  <section class="hsec" aria-labelledby="catH">
+    <div class="wrapx">
+      <div class="hsec__head"><h2 class="tt" id="catH">Shop by category. <span>Find your piece.</span></h2><a class="link-u" href="store">Visit the store &rsaquo;</a></div>
+      <div class="cats">
+        <a class="catc" href="cuban"><img src="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp" srcset="assets/img/products/micro-pave-cuban-chain-15mm/1-600.webp 600w, assets/img/products/micro-pave-cuban-chain-15mm/1-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" decoding="async" style="object-position:50% 20%"><div class="catc__t"><b>The Cuban</b><span>From 5mm to 15mm</span></div></a>
+        <a class="catc" href="collection?cat=tennis"><img src="assets/img/products/tennis-chain-4mm/1-600.webp" srcset="assets/img/products/tennis-chain-4mm/1-600.webp 600w, assets/img/products/tennis-chain-4mm/1-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" decoding="async"><div class="catc__t"><b>Tennis</b><span>Chains and bracelets</span></div></a>
+        <a class="catc" href="collection?cat=pendants"><img src="assets/img/products/cross-set/1-600.webp" srcset="assets/img/products/cross-set/1-600.webp 600w, assets/img/products/cross-set/1-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" decoding="async"><div class="catc__t"><b>Pendants</b><span>The cross, on a chain</span></div></a>
+        <a class="catc" href="titans"><img src="assets/img/products/the-titan/1-600.webp" srcset="assets/img/products/the-titan/1-600.webp 600w, assets/img/products/the-titan/1-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" alt="" loading="lazy" decoding="async"><div class="catc__t"><b>The Titans</b><span>18mm, coming soon</span></div></a>
       </div>
-      <div class="fld"><label for="mobile">Mobile number</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" placeholder="e.g. 04XX XXX XXX" required></div>
-      <div class="fld"><label for="insta">Instagram <span class="opt">(optional)</span></label><input id="insta" name="instagram" type="text" autocomplete="off" placeholder="@yourhandle"></div>
-      <div class="fld"><label for="product">Which piece are you after?</label>
-        <select id="product" name="product" required>
-          <option value="" selected disabled>Choose a piece…</option>
-        </select>
-      </div>
-
-      <p class="reg__lead">Made to order. Free to join, ten seconds. Registering gets you:</p>
-      <ul class="reg__benefits">
-        <li>First access before the public, the moment the drop opens</li>
-        <li>A complimentary tennis bracelet with orders over A$999</li>
-        <li>Priority on the piece you want</li>
-      </ul>
-
-      <div class="consent">
-        <input id="cEmail" name="emailConsent" type="checkbox" required>
-        <label for="cEmail">Yes, email me about the AXIA launch, early access and drops. I can unsubscribe anytime.</label>
-      </div>
-      <div class="consent">
-        <input id="cSms" name="smsConsent" type="checkbox">
-        <label for="cSms">Optional. Text me launch alerts at the number above. Reply STOP anytime; message and data rates may apply.</label>
-      </div>
-
-      <button class="btn" type="submit" id="submit">Join First Access</button>
-      <p style="font-size:var(--t-label);line-height:1.5;color:var(--on-dark-3);margin-top:var(--s-4);text-align:center">By joining you agree to our <a href="terms" style="color:var(--ice)">terms</a> and <a href="privacy" style="color:var(--ice)">privacy policy</a>. We'll email you about the drop. Unsubscribe anytime.</p>
-      <div class="note" id="note" aria-live="polite"></div>
-      <div class="reg__micro">Free to join. No payment taken.</div>
-    </form>
-
-    <div class="done" id="done">
-      <div class="tick"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
-      <h3>You're on the list</h3>
-      <p>We'll let you know the moment the drop opens. Orders over A$999 include a complimentary tennis bracelet.</p>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ============ SLIDER (what's dropping) ============ -->
-<section class="drop" id="drop">
-  <div class="drop__head">
-    <h2>What's dropping</h2>
-    <p>Every piece is made to order. Tap any one to see it up close.</p>
-  </div>
-
-  <div class="slider">
-    <div class="viewport">
-      <div class="track" id="track"></div>
+  <!-- PRODUCTS -->
+  <section class="hsec" aria-labelledby="bsH">
+    <div class="wrapx">
+      <div class="hsec__head"><h2 class="tt" id="bsH">Bestsellers. <span>The pieces people come back for.</span></h2><a class="link-u" href="collection">Shop all &rsaquo;</a></div>
+      <div class="bs" id="homeBest"></div>
+      <div class="bs-nav"><button type="button" data-dir="-1" aria-label="Previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" data-dir="1" aria-label="Next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     </div>
+  </section>
 
-    <button class="arrow arrow--prev" id="prev" aria-label="Previous">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button class="arrow arrow--next" id="next" aria-label="Next">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
+  <!-- THE CUBAN: pinned, grows to full screen, swaps its copy, settles back -->
+  <section class="cx cx--still" id="cx" aria-labelledby="cubH">
+    <div class="cx__pin">
+      <div class="cx__panel">
+        <img src="assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg" srcset="assets/img/products/cross-link-cuban-bracelet-15mm/hero-1200.webp 1200w, assets/img/products/cross-link-cuban-bracelet-15mm/hero.jpg 1448w" sizes="100vw" alt="A Cross Link Cuban bracelet, close up" loading="lazy" decoding="async">
+        <img class="cx__img2" src="assets/img/products/classic-cuban-bracelet-15mm/rosegold/2.jpg" srcset="assets/img/products/classic-cuban-bracelet-15mm/rosegold/2-1200.webp 1200w, assets/img/products/classic-cuban-bracelet-15mm/rosegold/2.jpg 1508w" sizes="100vw" alt="A rose gold Cuban bracelet held in a gloved hand" decoding="async">
+        <div class="cx__copy cx__copy--a">
+          <span class="stile__eye">The foundation of AXIA</span>
+          <h2 id="cubH">The Cuban.</h2>
+          <p>VVS D-colour moissanite on every link, in 925 sterling silver, from 5mm to 15mm.</p>
+          <a class="btn" href="cuban">Shop the Cuban</a>
+        </div>
+        <div class="cx__copy cx__copy--b">
+          <span class="stile__eye">Made to order</span>
+          <h2>Set by hand, link by link.</h2>
+          <p>Nothing is made until it's yours. Every stone is set and checked by hand, and the clasp is engraved for free.</p>
+          <a class="btn" href="cuban">Shop the Cuban</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <div class="dots" id="dots"></div>
-    <div class="counter" id="counter"></div>
+  <!-- WHY AXIA -->
+  <section class="hsec hsec--grey" aria-labelledby="whyH">
+    <div class="wrapx">
+      <div class="hsec__head"><h2 class="tt" id="whyH">Why AXIA. <span>Bought once, worn for years.</span></h2><a class="link-u" href="about">Our story &rsaquo;</a></div>
+      <div class="perks">
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Lifetime warranty.</b><p>On manufacturing defects, for as long as you own the piece.</p></div>
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><b><em>Free</em> AU shipping.</b><p>Standard shipping on every order, tracked to your door.</p></div>
+        <div class="perk"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>One of one.</b><p>Every piece has its own serial and one owner on record. <a class="link-u" href="genuine" style="font-size:inherit;padding:0">Check yours</a></p></div>
+      </div>
+      <div class="story2">
+        <a class="stile" href="cuban">
+          <div class="stile__m"><img src="assets/img/engraving/clasp-silver-1200.webp" srcset="assets/img/engraving/clasp-silver-600.webp 600w, assets/img/engraving/clasp-silver-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 50vw" alt="A hand-engraved Cuban clasp" loading="lazy"></div>
+          <div class="stile__t">
+            <span class="stile__eye">Free on every Cuban</span>
+            <h3>Add a personal touch.</h3>
+            <p>A name, a date, the words you want kept close, engraved inside the clasp. Add it when you choose your Cuban.</p>
+            <span class="stile__go">Engrave a Cuban <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- REELS: Instagram-style video carousel, each clip linked to its piece -->
+  <section class="hsec reels" aria-labelledby="reelsH">
+    <div class="wrapx hsec__head"><h2 class="tt" id="reelsH">On the wrist. <span>As seen on our Instagram.</span></h2><a class="link-u" href="https://www.instagram.com/axia.jewellery/" target="_blank" rel="noopener">Follow @axia.jewellery &rsaquo;</a></div>
+    <div class="rl" id="reels" tabindex="0" aria-roledescription="carousel"><div class="rl__track"></div></div>
+    <div class="rl__nav"><button type="button" data-dir="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rl__dots" aria-hidden="true"></span><button type="button" data-dir="1" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </section>
+
+  <!-- CLOSER: giveaway -->
+  <section class="closer wrapx" aria-labelledby="gwH">
+    <span class="stile__eye">The AXIA Giveaway</span>
+    <h2 id="gwH">Win the 15mm Micro Pavé.</h2>
+    <p>Sign up free and follow AXIA on Instagram to go in the draw for a 15mm Micro Pavé Cuban chain.</p>
+    <div class="tile__cta"><a class="btn btn--primary" href="giveaway">Enter the giveaway</a><a class="btn" href="store">Shop the store</a></div>
+  </section>
+</main>
+
+<!-- MADE TO BE LOOKED AT CLOSELY: shared block above the footer on every page -->
+<section class="closely" aria-labelledby="closelyH">
+  <div class="closely__in">
+    <h2 class="closely__h" id="closelyH">Made to be looked at closely. <span>Built to be worn, not replaced.</span></h2>
+    <div class="closely__g">
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M6 6l12 12M18 6 6 18"/></svg><b>925 sterling silver.</b><p>Solid sterling silver, white-gold plated for a bright, lasting finish. Exact spec on every tag.</p></div>
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5Z"/><path d="M4 8h16"/></svg><b>VVS D-colour moissanite.</b><p>Hand-set and graded for cut and clarity, and it passes a diamond tester. We tell you exactly what it is, never a diamond game.</p></div>
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Australian support.</b><p>Local support and made-to-order care for major pieces. Warranty and returns detailed at checkout.</p></div>
+    </div>
   </div>
 </section>
 
 <footer class="foot">
-  <div class="foot__brand" role="img" aria-label="AXIA"></div>
-  <p>925 sterling silver, hand-set VVS D-colour moissanite, made to order.</p>
-  <a class="foot__btn" href="store">Preview the full collection</a>
-  <p class="foot__note">The full store opens soon.</p>
-  <p class="foot__note"><a href="privacy">Privacy</a> &middot; <a href="terms">Terms</a> &middot; AXIA Jewellery, ABN 64 972 889 034</p>
+  <div class="container">
+    <div class="foot__top">
+      <div class="foot__brand"><a class="nav__brand" href="/" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><p>Buy once, shine forever.</p></div>
+      <div><h5>Shop</h5><a href="cuban">The Cuban</a><a href="collection?cat=Tennis">Tennis</a><a href="collection?cat=Pendants">Pendants</a><a href="titans">The Titans</a><a href="collection">Shop all</a></div>
+      <div><h5>AXIA</h5><a href="about">About</a><a href="giveaway">Giveaway</a><a href="support#sizing">Sizing</a><a href="support#materials">Materials</a><a href="support#gifting">Gifting</a></div>
+      <div><h5>Support</h5><a href="support#shipping">Shipping</a><a href="support#warranty">Warranty</a><a href="support#returns">Exchanges</a><a href="support">Contact</a><a href="genuine">Authenticity</a><a href="privacy">Privacy</a></div>
+    </div>
+    <div class="foot__bot"><span>© 2026 AXIA Jewellery <span style="opacity:.4;font-size:.82em">ABN 64 972 889 034</span></span><span>Worth, made visible.</span></div>
+  </div>
 </footer>
 
-<!-- ============ PRODUCT LIGHTBOX (contained listing view) ============ -->
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Product details">
-  <div class="lb__backdrop" data-close></div>
-  <button class="lb__nav lb__prev" id="lbPrev" type="button" aria-label="Previous piece"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
-  <button class="lb__nav lb__next" id="lbNext" type="button" aria-label="Next piece"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-  <div class="lb__panel">
-    <button class="lb__close" data-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="lb__media">
-      <div class="lb__main"><img id="lbImg" data-src alt=""></div>
-      <div class="lb__thumbs" id="lbThumbs"></div>
-    </div>
-    <div class="lb__info">
-      <span class="lb__made" id="lbMade"></span>
-      <h3 class="lb__name" id="lbName"></h3>
-      <div class="lb__price" id="lbPrice"></div>
-      <div class="lb__colors" id="lbColors" hidden></div>
-      <p class="lb__desc" id="lbDesc"></p>
-      <div class="lb__spec" id="lbSpec"></div>
-      <div class="lb__scarce" id="lbScarce"></div>
-      <button class="btn lb__cta" id="lbCta" type="button">Register to get it first</button>
-      <button class="lb__back" data-close type="button">← Back to the drop</button>
+<!-- cart + menu + toast -->
+<div class="ov" id="ov"></div>
+<aside class="drw" id="drw" role="dialog" aria-modal="true" aria-label="Your bag">
+  <div class="drw__h"><span class="t">Your Bag</span><button data-cart-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="drw__b" id="drwb"></div>
+  <div class="drw__f" id="drwf"><div class="drw__r"><span class="label">Subtotal</span><span class="t num" id="ctot">$0</span></div><p class="drw__note">Lifetime warranty on manufacturing defects. Shipping &amp; taxes calculated at checkout.</p><button class="btn btn--cart btn--block">Checkout</button></div>
+</aside>
+<div class="mm" id="mm">
+  <div class="mm__h"><a class="nav__brand" href="/" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><button data-menu-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="mm__links"><a class="big" href="store" data-menu-close>Store</a><a class="big" href="collection" data-menu-close>Shop all</a><a class="big" href="cuban" data-menu-close>The Cuban</a><a class="big" href="about" data-menu-close>About</a><a class="big" href="support" data-menu-close>Support</a></nav>
+  <div class="mm__shop">
+    <span class="mm__label">Shop by</span>
+    <div class="mm__cats">
+      <a href="cuban" data-menu-close>Cuban</a>
+      <a href="collection?cat=Tennis" data-menu-close>Tennis</a>
+      <a href="collection?cat=Pendants" data-menu-close>Pendants</a>
+      <a href="titans" data-menu-close>The Titans</a>
+      <a href="collection?sort=low" data-menu-close>Price: low to high</a>
+      <a href="collection?sort=high" data-menu-close>Price: high to low</a>
     </div>
   </div>
 </div>
+<div class="toast" id="toast"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m5 13 4 4 10-11"/></svg><span id="tmsg"></span></div>
 
+<script>
+/* The Cuban panel: while its tall section scrolls past, the pinned panel opens from a card to the full screen,
+   the copy slides up and swaps, then it closes back to a card. Reduced motion keeps the static card. */
+(function(){
+  var sec=document.getElementById('cx'); if(!sec) return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  sec.classList.remove('cx--still');
+  var panel=sec.querySelector('.cx__panel'), img=panel.querySelector('img'), img2=panel.querySelector('.cx__img2'), A=sec.querySelector('.cx__copy--a'), B=sec.querySelector('.cx__copy--b');
+  var ease=function(t){ return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2; };
+  var clamp=function(v){ return Math.max(0,Math.min(1,v)); };
+  var seg=function(p,a,b){ return clamp((p-a)/(b-a)); };
+  var ticking=false;
+  function frame(){
+    ticking=false;
+    var r=sec.getBoundingClientRect(), vw=innerWidth, pin=sec.firstElementChild.offsetHeight;
+    var p=clamp(-r.top/Math.max(1,r.height-pin));
+    // open over the first 28%, hold, close over the last 28%
+    var open=ease(seg(p,0,.28))*(1-ease(seg(p,.72,1)));
+    var pad=Math.min(40,Math.max(16,vw*.04)), restX=Math.max(pad,(vw-1320)/2+pad), restY=vw<700?6:8;
+    panel.style.setProperty('--cxx',(restX*(1-open)).toFixed(1)+'px');
+    panel.style.setProperty('--cy',(restY*(1-open)).toFixed(2)+'%');
+    panel.style.setProperty('--cr',(28*(1-open)).toFixed(1)+'px');
+    panel.style.setProperty('--cs',(1.08-.08*open).toFixed(4));
+    // copy: A rises out between 36% and 48%, B rises in between 46% and 58%
+    var a=ease(seg(p,.36,.48)), b=ease(seg(p,.46,.58));
+    img2.style.setProperty('--c2',ease(seg(p,.38,.56)).toFixed(3));
+    A.style.opacity=(1-a).toFixed(3); A.style.transform='translateY('+(-60*a).toFixed(1)+'px)';
+    B.style.opacity=b.toFixed(3); B.style.transform='translateY('+(60*(1-b)).toFixed(1)+'px)';
+    A.style.pointerEvents=a>.5?'none':''; B.classList.toggle('on',b>.5);
+  }
+  var req=function(){ if(!ticking){ ticking=true; requestAnimationFrame(frame); } };
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+})();
+</script>
 <script src="assets/js/catalogue.js?v=20261126b"></script>
+<script type="text/axia-deferred" src="assets/js/axia.js?v=20261219a"></script>
 <script type="text/axia-deferred">
-/* ============================================================
-   AXIA - First Drop landing
-   EDIT THE DROP LINEUP HERE.
-   Stock limits / "only X made" scarcity have been removed sitewide; the `made`
-   field is unused for display and kept only as an internal note.
-   ============================================================ */
-/* First Drop lineup: 10 pieces. Prices are the catalogue "from". */
-var DROP = [
-  { id:'tennis-bracelet',                  name:'Classic Tennis Bracelet',     w:'2-5mm', made:5, price:'from A$129', img:'assets/img/products/tennis-bracelet-4mm/1.jpg' },
-  { id:'iced-cuban-bracelet-5mm',          name:'Iced Cuban Bracelet',         w:'5mm',   made:4, price:'from A$199', img:'assets/img/products/iced-cuban-bracelet-5mm/1.jpg' },
-  { id:'tennis-chain',                     name:'Classic Tennis Chain',        w:'2-5mm', made:4, price:'from A$299', img:'assets/img/products/tennis-chain-4mm/1.jpg' },
-  { id:'square-halo-tennis-bracelet',      name:'Square Halo Tennis Bracelet', w:'8mm',   made:3, price:'from A$499', img:'assets/img/products/square-halo-tennis-bracelet/1.jpg' },
-  { id:'classic-cuban-bracelet-10mm',      name:'Iced Cuban Bracelet',         w:'10mm',  made:3, price:'from A$699', img:'assets/img/products/classic-cuban-bracelet-10mm/silver/1.jpg' },
-  { id:'cross-set',                        name:'The Cross Set',               w:'',      made:2, price:'A$699',      img:'assets/img/products/cross-set/1.jpg' },
-  { id:'two-row-flat-cuban-bracelet-12mm', name:'Iced Cuban Bracelet',         w:'12mm',  made:2, price:'from A$749', img:'assets/img/products/two-row-flat-cuban-bracelet-12mm/1.jpg' },
-  { id:'floral-bracelet-15mm',             name:'Lucky Clover Bracelet',       w:'15mm',  made:3, price:'from A$777', img:'assets/img/products/floral-bracelet-15mm/silver-blue/2.jpg' },
-  { id:'prong-cuban-bracelet-10mm',        name:'Moonrock Cuban Bracelet',     w:'10mm',  made:2, price:'from A$799', img:'assets/img/products/prong-cuban-bracelet-10mm/silver/1.jpg' },
-  { id:'two-row-flat-cuban-chain-12mm',    name:'Iced Cuban Chain',            w:'12mm',  made:2, price:'from A$1,699', img:'assets/img/products/two-row-flat-cuban-chain-12mm/silver/1.jpg' }
-];
-/* display name with size, so the three Cuban bracelets are clearly different */
-function fullName(d){ return d.name + (d.w ? ', ' + d.w : ''); }
-
-/* ---- build slides (the motion film is now the video hero at the top) ---- */
-var track = document.getElementById('track');
-var html = '';
-DROP.forEach(function(p){
-  var nm=fullName(p);
-  var low = p.made<=5 ? ' made--low' : '';
-  html += '<div class="slide">'
-       +   '<button class="slide__link" type="button" data-id="'+p.id+'" aria-label="View '+nm+'">'
-       +   '<div class="stage">'
-       +     '<img class="stage__img" data-src '+AXIA_IMG(p.img,'(max-width: 760px) 80vw, 40vw')+' alt="'+nm+'" loading="lazy">'
-       +     '<div class="stage__glow"></div><div class="stage__scrim"></div>'
-       +     '<div class="slide__copy">'
-       +       '<div class="slide__name">'+nm+'</div>'
-       +       '<div class="slide__row">'
-       +         '<span class="slide__price">'+p.price+'</span>'
-       +         '<span class="slide__view">View details<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span>'
-       +       '</div>'
-       +     '</div>'
-       +   '</div>'
-       +   '</button>'
-       + '</div>';
-});
-track.innerHTML = html;
-
-/* ---- carousel logic ---- */
-var slides = track.children;
-var total = slides.length;
-var i = 0;
-var dotsWrap = document.getElementById('dots');
-var counter = document.getElementById('counter');
-var video = track.querySelector('.slide__video');
-var autoTimer = null;
-var AUTO_MS = 5000;
-
-for (var d=0; d<total; d++){
-  var b = document.createElement('button');
-  b.className = 'dot-btn'; b.setAttribute('aria-label','Go to slide '+(d+1));
-  (function(idx){ b.addEventListener('click', function(){ go(idx); restart(); }); })(d);
-  dotsWrap.appendChild(b);
-}
-var dots = dotsWrap.children;
-
-function render(){
-  track.style.transform = 'translateX(' + (-i*100) + '%)';
-  for (var k=0;k<total;k++){ dots[k].className = 'dot-btn' + (k===i?' on':''); }
-  counter.textContent = (i+1) + ' / ' + total;
-  // play the film only while its slide is showing
-  if (video){
-    if (slides[i].classList.contains('slide--video')){ video.play().catch(function(){}); }
-    else { video.pause(); }
-  }
-}
-function go(n){ i = (n+total)%total; render(); }
-function next(){ go(i+1); }
-function prev(){ go(i-1); }
-
-document.getElementById('next').addEventListener('click', function(){ next(); restart(); });
-document.getElementById('prev').addEventListener('click', function(){ prev(); restart(); });
-document.addEventListener('keydown', function(e){
-  if (e.key==='ArrowRight'){ next(); restart(); }
-  if (e.key==='ArrowLeft'){ prev(); restart(); }
-});
-
-/* autoplay (pause on hover / when tab hidden) */
-function start(){ stop(); autoTimer = setInterval(next, AUTO_MS); }
-function stop(){ if (autoTimer){ clearInterval(autoTimer); autoTimer = null; } }
-function restart(){ start(); }
-var sliderEl = document.querySelector('.slider');
-sliderEl.addEventListener('mouseenter', stop);
-sliderEl.addEventListener('mouseleave', start);
-document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-
-/* swipe (and don't let a swipe count as a tap that opens the product) */
-var x0=null, moved=false;
-track.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; moved=false; stop(); }, {passive:true});
-track.addEventListener('touchmove', function(e){
-  if (x0!==null && Math.abs(e.touches[0].clientX - x0) > 8){ moved=true; }
-}, {passive:true});
-track.addEventListener('touchend', function(e){
-  if (x0===null) return;
-  var dx = e.changedTouches[0].clientX - x0;
-  if (Math.abs(dx) > 40){ dx < 0 ? next() : prev(); }
-  x0 = null; start();
-}, {passive:true});
-/* tap a slide to open the in-page listing (a drag is ignored, not a tap) */
-track.addEventListener('click', function(e){
-  if (moved){ moved=false; return; }
-  var link = e.target.closest('.slide__link');
-  if (link){ openLB(link.getAttribute('data-id')); }
-});
-
-render(); start();
-
-/* ---- product lightbox: a contained listing view (photos, finish selector, prev/next) ---- */
-var PROD = {}; (window.AXIA_PRODUCTS||[]).forEach(function(p){ PROD[p.id]=p; }); Object.keys(window.AXIA_MERGED||{}).forEach(function(id){ if(!PROD[id]&&window.AXIA_VIEW){ var v=window.AXIA_VIEW(id); if(v) PROD[id]=v; } });
-var DROPIDS = DROP.map(function(d){ return d.id; });
-var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbThumbs=document.getElementById('lbThumbs'),
-    lbMade=document.getElementById('lbMade'), lbName=document.getElementById('lbName'), lbPrice=document.getElementById('lbPrice'),
-    lbDesc=document.getElementById('lbDesc'), lbSpec=document.getElementById('lbSpec'), lbCta=document.getElementById('lbCta'),
-    lbColors=document.getElementById('lbColors'), lbPrev=document.getElementById('lbPrev'), lbNext=document.getElementById('lbNext'),
-    lbScarce=document.getElementById('lbScarce');
-var lbIndex=0, lbColour=null, lbProductName='';
-
-function swatch(name){
-  var n=(name||'').toLowerCase();
-  if(n.indexOf('rose')>=0) return '#B76E79';
-  if(n.indexOf('gold')>=0) return '#D4AF37';
-  if(n.indexOf('blue')>=0) return '#8FB7CE';
-  if(n.indexOf('pink')>=0) return '#E39AB0';
-  return '#C9CDD3';
-}
-function imgsFor(p, fallback, colour){
-  var out=[];
-  if(p){
-    if(colour && p.imagesByColor && p.imagesByColor[colour]) out=p.imagesByColor[colour].slice();
-    else if(p.images && p.images.length) out=p.images.slice();
-    else if(p.imagesByColor){ var k=Object.keys(p.imagesByColor)[0]; out=(p.imagesByColor[k]||[]).slice(); }
-    else if(p.widths){ out=p.widths.filter(function(w){return w.image;}).map(function(w){return w.image;}); }
-  }
-  if(!out.length && fallback) out=[fallback];
-  return out.slice(0,5);
-}
-function lbSetMain(src){ lbImg.src=src; [].forEach.call(lbThumbs.children,function(t){ t.classList.toggle('on', t.getAttribute('data-src')===src); }); }
-function renderThumbs(imgs){
-  lbThumbs.innerHTML='';
-  imgs.forEach(function(src,idx){
-    var b=document.createElement('button'); b.className='lb__thumb'+(idx===0?' on':''); b.type='button';
-    b.setAttribute('data-src',src); b.setAttribute('aria-label','Photo '+(idx+1));
-    var im=document.createElement('img'); im.src=AXIA_IMG.url(src,600); im.alt=''; b.appendChild(im);
-    b.addEventListener('click',function(){ lbSetMain(src); });
-    lbThumbs.appendChild(b);
-  });
-  lbThumbs.style.display = imgs.length<2 ? 'none' : '';
-  lbSetMain(imgs[0]||'');
-}
-function renderColours(p, d){
-  lbColors.innerHTML='';
-  if(!p || !p.col || p.col.length<2){ lbColors.hidden=true; return; }
-  lbColors.hidden=false;
-  p.col.forEach(function(c){
-    var b=document.createElement('button'); b.type='button'; b.className='lb__chip'+(c===lbColour?' on':'');
-    b.innerHTML='<span class="sw" style="background:'+swatch(c)+'"></span>'+c;
-    b.addEventListener('click',function(){
-      lbColour=c;
-      [].forEach.call(lbColors.children,function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      renderThumbs(imgsFor(p, d.img, c));
-    });
-    lbColors.appendChild(b);
-  });
-}
-function openLBIndex(idx){
-  lbIndex=(idx+DROP.length)%DROP.length;
-  var d=DROP[lbIndex], p=PROD[d.id];
-  lbColour = (p && p.imagesByColor && p.col && p.col.length) ? p.col[0] : null;
-  var nm=fullName(d);
-  lbProductName=nm;
-  lbMade.className='lb__made'; lbMade.innerHTML=''; lbMade.hidden=true;
-  lbName.textContent=nm; lbPrice.textContent=d.price; lbImg.alt=nm;
-  lbDesc.textContent=(p&&p.desc)?p.desc:'';
-  var bits=[]; if(p&&p.col&&p.col.length) bits.push('Available in '+p.col.join(', '));
-  bits.push('925 sterling silver, hand-set VVS D-colour moissanite');
-  lbSpec.textContent=bits.join('  ·  ');
-  lbScarce.innerHTML='Made to order for the First Drop. Register for first access before the public launch.';
-  renderColours(p, d);
-  renderThumbs(imgsFor(p, d.img, lbColour));
-  if(lb.hidden){ lb.hidden=false; document.documentElement.style.overflow='hidden'; stop(); }
-}
-function openLB(id){ var idx=DROPIDS.indexOf(id); if(idx<0) idx=0; openLBIndex(idx); var c=document.querySelector('.lb__close'); if(c) c.focus(); }
-function lbGo(delta){ openLBIndex(lbIndex+delta); }
-function closeLB(){ lb.hidden=true; document.documentElement.style.overflow=''; start(); }
-lbPrev.addEventListener('click', function(){ lbGo(-1); });
-lbNext.addEventListener('click', function(){ lbGo(1); });
-lb.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) closeLB(); });
-document.addEventListener('keydown',function(e){
-  if(lb.hidden) return;
-  if(e.key==='Escape') closeLB();
-  else if(e.key==='ArrowLeft') lbGo(-1);
-  else if(e.key==='ArrowRight') lbGo(1);
-});
-/* swipe the photo to move between pieces (mobile) */
-var lbMainEl=document.querySelector('.lb__main'), lx0=null, lmoved=false;
-lbMainEl.addEventListener('touchstart', function(e){ lx0=e.touches[0].clientX; lmoved=false; }, {passive:true});
-lbMainEl.addEventListener('touchmove', function(e){ if(lx0!==null && Math.abs(e.touches[0].clientX-lx0)>8) lmoved=true; }, {passive:true});
-lbMainEl.addEventListener('touchend', function(e){ if(lx0===null) return; var dx=e.changedTouches[0].clientX-lx0; if(Math.abs(dx)>40){ dx<0?lbGo(1):lbGo(-1); } lx0=null; }, {passive:true});
-lbCta.addEventListener('click',function(){
-  closeLB();
-  if(productSel){ for(var o=0;o<productSel.options.length;o++){ if(productSel.options[o].value===lbProductName){ productSel.selectedIndex=o; break; } } }
-  var reg=document.getElementById('register'); if(reg) reg.scrollIntoView({behavior:'smooth',block:'start'});
-  setTimeout(function(){ var f=document.getElementById('fname'); if(f) f.focus(); }, 500);
-});
-
-/* ---- hero video: force muted autoplay to start (iOS/Low-Power needs muted + playsinline + a play() nudge) ---- */
 (function(){
-  var v = document.querySelector('.filmhero__video'); if(!v) return;
-  function kick(){ try{ v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); var p=v.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){} }
-  kick();
-  v.addEventListener('loadedmetadata', kick, { once:true });
-  v.addEventListener('canplay', kick, { once:true });
-  ['touchstart','pointerdown','click','scroll'].forEach(function(ev){ addEventListener(ev, kick, { once:true, passive:true }); });
-})();
-
-/* ---- countdown over the video (#fhCount). Date, text and on/off are set in the
-   admin portal (Settings > Countdown) and arrive through catalogue.js. ---- */
-(function(){
-  var bar = document.getElementById('fhCount'); if (!bar || !window.AXIA_CD) return;
-  var eye = bar.querySelector('.cd-bar__eye'), grid = bar.querySelector('.cd-bar__grid');
-  var soon = document.createElement('div'); soon.className = 'cd-bar__soon';
-  var el = { d:document.getElementById('cd-d'), h:document.getElementById('cd-h'), m:document.getElementById('cd-m'), s:document.getElementById('cd-s') };
-  window.AXIA_CD.run(function(st){
-    bar.hidden = st.mode === 'off';
-    if (st.mode === 'off') return;
-    eye.textContent = st.label;
-    if (st.mode === 'timer') {
-      if (soon.parentNode) soon.parentNode.replaceChild(grid, soon);
-      el.d.textContent = st.d; el.h.textContent = st.h; el.m.textContent = st.m; el.s.textContent = st.s;
-    } else {
-      soon.textContent = st.text;
-      if (grid.parentNode) grid.parentNode.replaceChild(soon, grid);
-    }
-  });
-})();
-
-/* ---- registration ----
-   Saves each sign-up to the AXIA database (Firestore "signups"), where it shows
-   in the admin portal under Customers. Nothing is emailed from the site.
-   Also keeps a local record so axiaWaitlist() works offline.
-*/
-
-var form = document.getElementById('form');
-var note = document.getElementById('note');
-var doneEl = document.getElementById('done');
-var submitBtn = document.getElementById('submit');
-var fname = document.getElementById('fname');
-var emailIn = document.getElementById('email');
-var mobileIn = document.getElementById('mobile');
-var igIn = document.getElementById('insta');
-var cEmail = document.getElementById('cEmail');
-var cSms = document.getElementById('cSms');
-var productSel = document.getElementById('product');
-
-/* fill the "which piece" dropdown from the drop lineup, + a general-interest option */
-if (productSel){
-  DROP.forEach(function(p){
-    var lbl = fullName(p);
-    var o = document.createElement('option'); o.value = lbl; o.textContent = lbl; productSel.appendChild(o);
-  });
-  var g = document.createElement('option'); g.value = 'General interest in AXIA'; g.textContent = 'General interest in AXIA'; productSel.appendChild(g);
-}
-
-/* keep the @ prefix on the Instagram handle (and collapse @@) */
-igIn.addEventListener('input', function(){ igIn.value = '@' + igIn.value.replace(/^@+/, ''); });
-
-function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
-function showErr(msg){ note.textContent = msg; note.className = 'note err'; }
-
-/* Owner helper: run axiaWaitlist() in the console to see all signups. */
-window.axiaWaitlist = function(){ var wl = JSON.parse(localStorage.getItem('axia_waitlist')||'[]'); console.table(wl); return { signups: wl.length, list: wl }; };
-
-form.addEventListener('submit', function(e){
-  e.preventDefault();
-  note.className = 'note'; note.textContent = '';
-  var firstName = fname.value.trim();
-  var email = emailIn.value.trim();
-  var mobile = mobileIn.value.trim();
-  var instagram = igIn.value.trim(); if (instagram === '@') instagram = '';
-  var product = productSel ? productSel.value : '';
-
-  if (!firstName){ showErr('Please add your first name.'); return; }
-  if (!validEmail(email)){ showErr('Please enter a valid email address.'); return; }
-  if (mobile.replace(/\D/g,'').length < 8){ showErr('Please enter a valid mobile number.'); return; }
-  if (!product){ showErr('Please pick what you\'re interested in.'); return; }
-  if (!cEmail.checked){ showErr('Please tick the email consent box so we can reach you.'); return; }
-
-  var entry = { firstName:firstName, email:email, mobile:mobile, instagram:instagram, product:product,
-                emailConsent:true, smsConsent:cSms.checked, at:new Date().toISOString() };
-  try {
-    var wl = JSON.parse(localStorage.getItem('axia_waitlist')||'[]'); wl.push(entry);
-    localStorage.setItem('axia_waitlist', JSON.stringify(wl));
-    var eoi = JSON.parse(localStorage.getItem('axia_eoi')||'[]');
-    if (eoi.indexOf(email) === -1) eoi.push(email);
-    localStorage.setItem('axia_eoi', JSON.stringify(eoi));
-  } catch(err){}
-
-  var orig = submitBtn.textContent;
-  submitBtn.disabled = true; submitBtn.textContent = 'Joining…';
-
-  function succeed(){ submitBtn.disabled = false; submitBtn.textContent = orig; form.style.display = 'none'; doneEl.classList.add('show'); }
-  function failNow(){ submitBtn.disabled = false; submitBtn.textContent = orig; showErr('Something stopped that from sending. Please try again in a moment.'); }
-
-  var pick = (DROP || []).filter(function(p){ return fullName(p) === product; })[0];
-  window.AXIA_DB.signup({
-    firstName: firstName.slice(0, 80), email: email.toLowerCase().slice(0, 200), mobile: mobile.slice(0, 30),
-    instagram: instagram.slice(0, 60), productId: pick ? pick.id : '', productName: product.slice(0, 160),
-    emailConsent: true, smsConsent: cSms.checked, source: 'landing', page: location.pathname.slice(0, 200)
-  }).then(succeed, function(err){ if (window.console) console.error(err); failNow(); });
-});
-</script>
-<script type="text/axia-deferred">
-/* ===== First-visit intro + subtle hero motion ===== */
-(function(){
-  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var film = document.querySelector('.filmhero');
-  var revealHero = function(){ if(film) film.classList.add('is-in'); };
-
-  var intro = document.getElementById('intro');
-  var seen = false; try{ seen = !!sessionStorage.getItem('axia_intro'); }catch(e){}
-  if(!intro || seen){
-    if(intro) intro.remove();
-    revealHero();
-  } else {
-    var root = document.documentElement; root.classList.add('intro-lock');
-    var finish = function(){
-      intro.classList.add('intro--out');
-      root.classList.remove('intro-lock');
-      try{ sessionStorage.setItem('axia_intro','1'); }catch(e){}
-      revealHero();
-      setTimeout(function(){ if(intro && intro.parentNode) intro.remove(); }, 750);
-    };
-    if(reduce){ finish(); }
-    else {
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){ intro.classList.add('intro--in'); }); });
-      var hold = setTimeout(finish, 2100);
-      var skip = function(){ clearTimeout(hold); finish(); };
-      intro.addEventListener('click', skip, {once:true});
-      addEventListener('keydown', skip, {once:true});
-      addEventListener('wheel', skip, {once:true, passive:true});
-      addEventListener('touchstart', skip, {once:true, passive:true});
-    }
+  const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+  const fmtA=n=>'A$'+n.toLocaleString('en-AU');
+  const P=window.AXIA_PRODUCTS||[]; const byId=id=>(window.AXIA_VIEW?window.AXIA_VIEW(id):P.find(p=>p.id===id)); // an old (merged) id shows that width of the merged piece
+  function card(p){ if(!p) return '';
+    const deal=false; // no strikethrough "was" prices (ACL: nothing has sold at a higher price)
+    const was='';
+    const price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+    const gen=p.art==='tennis'?'tennis':p.art==='cross'?'cross':p.art==='cubanBracelet'?'cubanBracelet':'cuban';
+    const vb=p.art==='cross'?'0 0 300 430':'0 0 1000 620';
+    const meta=(p.col&&p.col.length>1)?p.col.join(' / '):'925 silver';
+    const bdg=p.badge?('<span class="'+(p.badge==='Bestseller'?'tag tag--new card__tag':'tag card__tag')+'"'+(p.badge==='Bestseller'?'':' style="border-color:var(--ice);color:var(--ice)"')+'>'+p.badge+'</span>'):'';
+    const ph=(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||(p.widths&&((p.widths.find(w=>w.image)||{}).image))||'';
+    const media=(p.showBoth&&p.images&&p.images.length>=2)?'<div class="card__split">'+p.images.slice(0,2).map(im=>'<img data-src '+AXIA_IMG(im,'(max-width: 760px) 25vw, 17vw')+' alt="'+p.name+'" loading="lazy">').join('')+'</div>':(ph?'<img class="card__photo" data-src '+AXIA_IMG(ph)+' alt="'+p.name+'" loading="lazy">':'<svg aria-hidden="true" class="card__art" viewBox="'+vb+'" data-cg="'+gen+'"></svg>');
+    return '<a class="card" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="card__media">'+bdg+media+'<span class="card__edge"></span></div><div class="card__body"><div class="card__name">'+p.name+'</div><div class="card__meta">'+meta+'</div><div class="card__price num'+(deal?' card__price--deal':'')+'">'+price+'</div></div></a>';
   }
-
-  /* subtle parallax + fade on the hero as you scroll past it */
-  var vid = document.querySelector('.filmhero__video');
-  var inner = document.querySelector('.filmhero__in');
-  if(film && vid && !reduce && matchMedia('(min-width:701px)').matches){
-    var ticking = false, unlocked = false;
-    var onScroll = function(){
-      if(ticking) return; ticking = true;
-      if(!unlocked && inner){ inner.style.transition = 'opacity .25s linear'; unlocked = true; }
-      requestAnimationFrame(function(){
-        var y = Math.min(window.scrollY || 0, 700);
-        /* no transform on the video itself (avoids any softening); only the copy drifts + fades */
-        if(inner){ inner.style.transform = 'translateY(' + (y * -0.06).toFixed(1) + 'px)'; inner.style.opacity = String(Math.max(0, 1 - y / 560)); }
-        ticking = false;
-      });
-    };
-    addEventListener('scroll', onScroll, {passive:true});
+  const fill=(sel,list)=>{const el=$(sel); if(el) el.innerHTML=list.map(card).join('');};
+  const esc=v=>String(v==null?'':v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const KIND={chain:'Chain',bracelet:'Bracelet',pendant:'Pendant',necklace:'Necklace',ring:'Ring',earrings:'Earrings'};
+  function bsItem(p){ if(!p) return '';
+    const ph=(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||(p.widths&&((p.widths.find(w=>w.image)||{}).image))||'';
+    const price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+    const kind=(p.set?'Matching set':(KIND[p.cat]||'Piece'))+' · '+((p.col&&p.col.length>1)?p.col.length+' colours':'925 silver');
+    const desc=String(p.desc||'').split(/(?<=\.)\s/)[0]||'Hand-set VVS moissanite in 925 sterling silver.';
+    const w=p.width?' '+esc(p.width):'';
+    return '<a class="bsi" href="'+(p.linkTo||'product?id='+p.id)+'"><div class="bsi__panel">'
+      +(ph?'<img data-src '+AXIA_IMG(ph,'(max-width: 760px) 78vw, 460px')+' alt="'+esc(p.name)+'" loading="lazy">':'')
+      +'<span class="bsi__k">'+esc(kind)+'</span>'
+      +(p.badge?'<span class="bsi__tag">'+esc(p.badge)+'</span>':'')
+      +'<div class="bsi__ov"><b>'+esc(p.name)+'</b><span>'+price+'</span></div></div>'
+      +'<p class="bsi__cap"><b>'+esc(p.name)+'.</b> '+esc(desc)+'</p></a>';
   }
-})();
-</script>
-<script type="text/axia-deferred">
-/* Make the hero video autoplay on mobile (iOS needs muted + playsinline, and often a play() nudge). */
-(function(){
-  var vids=document.querySelectorAll('video[autoplay]'); if(!vids.length) return;
-  function kick(v){ try{ v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline',''); var p=v.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
-  vids.forEach(function(v){ kick(v); v.addEventListener('loadedmetadata',function(){kick(v)},{once:true}); v.addEventListener('canplay',function(){kick(v)},{once:true}); });
-  var once=function(){ vids.forEach(kick); };
-  ['touchstart','pointerdown','click','scroll'].forEach(function(ev){ addEventListener(ev,once,{once:true,passive:true}); });
+  { const el=$('#homeBest'); if(el){ el.innerHTML=['tennis-chain','two-row-flat-cuban-bracelet-12mm','cross-set','tennis-bracelet','iced-cuban-bracelet-5mm','square-halo-tennis-bracelet','classic-cuban-bracelet-10mm','prong-cuban-bracelet-10mm'].map(byId).map(bsItem).join('');
+      const [prev,next]=$$('.bs-nav button');
+      const upd=()=>{ prev.disabled=el.scrollLeft<4; next.disabled=el.scrollLeft+el.clientWidth>=el.scrollWidth-4; };
+      [prev,next].forEach(b=>b.addEventListener('click',()=>{ const it=el.querySelector('.bsi'); el.scrollBy({left:(+b.dataset.dir)*(it?it.offsetWidth+20:el.clientWidth*.6),behavior:'smooth'}); }));
+      el.addEventListener('scroll',upd,{passive:true}); upd(); } }
+  { const root=$('#reels'); if(root){
+      const R=[
+        {v:'assets/video/axia-hero-720.mp4?v=2',id:'classic-cuban-bracelet-15mm'},
+        {v:'assets/img/products/micro-pave-cuban-bracelet-15mm/bracelet.mp4',id:'micro-pave-cuban-bracelet-15mm'},
+        {v:'assets/img/products/the-requiem/requiem.mp4',id:'the-requiem'},
+        {v:'assets/img/products/iced-cuban-bracelet-5mm/video.mp4',id:'iced-cuban-bracelet-5mm'},
+        {v:'assets/video/mediabreak.mp4',id:'floral-bracelet-15mm'}
+      ].map(r=>Object.assign(r,{p:byId(r.id)})).filter(r=>r.p);
+      const track=root.querySelector('.rl__track'), dots=$('.rl__dots'), [prev,next]=$$('.rl__nav button');
+      const thumb=p=>(p.images&&p.images[0])||(p.imagesByColor&&(Object.values(p.imagesByColor).find(a=>a&&a.length)||[])[0])||'';
+      const MUTE='<svg class="off" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
+      const N=R.length, L=[...R,...R,...R];
+      track.innerHTML=L.map((r,i)=>{ const p=r.p, price=p.hidden?'Coming soon':AXIA_SALE.html(p.fromPriceAUD,p.singlePrice?'':'From ',p);
+        return '<div class="rli" data-i="'+i+'"'+((i<N||i>=2*N)?' aria-hidden="true"':'')+'><div class="rli__v"><video muted loop playsinline preload="metadata" src="'+r.v+'#t=0.5" aria-label="'+esc(p.name)+' on the wrist"></video>'
+          +'<button class="rli__mute" type="button" aria-pressed="false" aria-label="Turn sound on">'+MUTE+'</button></div>'
+          +'<a class="rli__p" href="'+(p.linkTo||'product?id='+p.id)+'"><img src="'+thumb(p)+'" alt="" loading="lazy"><div><b>'+esc(p.name)+'</b><span>'+price+'</span></div><i aria-hidden="true">›</i></a></div>'; }).join('');
+      dots.innerHTML=R.map(()=>'<i></i>').join('');
+      const items=$$('.rli',track), vids=items.map(x=>x.querySelector('video'));
+      let cur=N, sound=false, seen=false;
+      const go=i=>{ cur=Math.max(0,Math.min(L.length-1,i));
+        const it=items[cur]; track.style.setProperty('--x',(root.clientWidth/2-(it.offsetLeft+it.offsetWidth/2))+'px');
+        items.forEach((x,k)=>x.classList.toggle('is-on',k===cur)); $$('i',dots).forEach((d,k)=>d.classList.toggle('on',k===cur%N));
+        vids.forEach((v,k)=>{ if(k===cur&&seen){ v.muted=!sound; const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else { v.pause(); v.muted=true; } });
+        items.forEach((x,k)=>{ const b=x.querySelector('.rli__mute'); b.setAttribute('aria-pressed',String(k===cur&&sound)); b.setAttribute('aria-label',(k===cur&&sound)?'Mute':'Turn sound on'); });
+      };
+      // infinite: three copies; once the move settles in an outer copy, jump silently to the same clip in the middle copy
+      track.addEventListener('transitionend',e=>{ if(e.target!==track||e.propertyName!=='transform'||(cur>=N&&cur<2*N)) return;
+        const t=items[cur].querySelector('video').currentTime; root.classList.add('rl--jump'); go(N+cur%N);
+        try{ items[cur].querySelector('video').currentTime=t; }catch(_){}
+        void track.offsetWidth; requestAnimationFrame(()=>root.classList.remove('rl--jump')); });
+      items.forEach((x,k)=>x.addEventListener('click',e=>{ if(k!==cur){ e.preventDefault(); go(k); } }));
+      items.forEach(x=>x.querySelector('.rli__mute').addEventListener('click',e=>{ e.stopPropagation(); sound=!sound; go(cur); }));
+      [prev,next].forEach(b=>b.addEventListener('click',()=>go(cur+(+b.dataset.dir))));
+      root.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft') go(cur-1); if(e.key==='ArrowRight') go(cur+1); });
+      let sx=null; track.addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse') sx=e.clientX; });
+      track.addEventListener('pointerup',e=>{ if(sx==null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)>40) go(cur+(dx<0?1:-1)); });
+      new IntersectionObserver(es=>es.forEach(en=>{ seen=en.isIntersecting; go(cur); }),{threshold:.35}).observe(root);
+      addEventListener('resize',()=>go(cur),{passive:true}); go(cur);
+  } }
+  // render injected arts
+  $$('[data-cg="tennis"]').forEach(x=>window.AXIA_art.tennis(x));
+  $$('[data-cg="cross"]').forEach(x=>window.AXIA_art.cross(x));
+  $$('[data-cg="cubanBracelet"]').forEach(x=>window.AXIA_art.drape(x,{yTop:210,yBot:445,w:50,h:38,n:24,iced:true}));
+  $$('[data-cg="cuban"]').forEach(x=>window.AXIA_art.drape(x,{yTop:210,yBot:445,w:70,h:54,n:18,iced:true}));
+  $$('.card,.wtile').forEach(c=>c.classList.add('reveal','in'));
 })();
 </script>
 </body>

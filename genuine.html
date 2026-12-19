@@ -6,8 +6,8 @@
 <title>One of one | AXIA</title>
 <meta name="description" content="Every AXIA piece is hand-set to order and carries its own serial number. Enter the serial from your authenticity card to see your piece's record.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   /* Genuine: a dark registry stage where the authenticity card waits for its serial,
@@ -20,14 +20,14 @@
     min-height:calc(100svh - var(--chrome-h));display:flex;align-items:center;padding-block:clamp(var(--s-8),9vh,var(--s-10))}
   .gv__grid{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"head stage" "copy stage";column-gap:clamp(var(--s-7),6vw,var(--s-10));align-items:center}
   .gv__head{grid-area:head;align-self:end}.gv__copy{grid-area:copy;align-self:start}.gv__stage{grid-area:stage}
-  .gv h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);text-transform:uppercase;line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;color:var(--on-dark)}
+  .gv h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-88);line-height:.92;letter-spacing:-.01em;overflow-wrap:break-word;min-width:0;color:var(--on-dark)}
   .gv .lead{color:var(--on-dark-2);font-size:var(--t-body-l);line-height:1.6;max-width:38ch;margin-top:var(--s-5)}
 
   .gen-form{margin-top:var(--s-7);max-width:30rem}
   .gen-form label{display:block;font-size:var(--t-label);color:var(--on-dark-2);margin-bottom:var(--s-3)}
   .gen-field{display:flex;align-items:stretch;border-bottom:1px solid var(--field-edge-dark);transition:border-color var(--dur-2) var(--ease)}
   .gen-field:focus-within{border-color:var(--ice)}
-  .gen-field input{flex:1;min-width:0;font-family:var(--font-display);font-weight:600;font-size:var(--t-24);font-variant-numeric:tabular-nums;letter-spacing:.08em;text-transform:uppercase;
+  .gen-field input{flex:1;min-width:0;font-family:var(--font-display);font-weight:600;font-size:var(--t-24);font-variant-numeric:tabular-nums;letter-spacing:.08em;
     color:var(--on-dark);background:transparent;border:0;border-radius:0;padding:.55em 0;caret-color:var(--ice)}
   .gen-field input::placeholder{font-family:var(--font-sans);font-weight:400;font-size:var(--t-body);color:var(--on-dark-3);letter-spacing:0;text-transform:none}
   .gen-field input:focus-visible{outline:none}
@@ -53,23 +53,28 @@
   .acard__top,.acard__bot{position:relative}
   .acard__logo{display:block;height:clamp(16px,4.4vw,26px);aspect-ratio:2000 / 404;background:var(--titanium-2);
     -webkit-mask:url("assets/img/axia-logo.png?v=20260801i") left center/contain no-repeat;mask:url("assets/img/axia-logo.png?v=20260801i") left center/contain no-repeat}
-  .acard__t{display:block;margin-top:clamp(.9rem,3.2vw,1.5rem);font-family:var(--font-sans);font-weight:500;font-size:clamp(.6rem,1.6vw,.82rem);letter-spacing:.32em;text-transform:uppercase;color:var(--titanium-2)}
-  .acard__s{display:block;margin-top:.55em;font-family:var(--font-sans);font-size:clamp(.5rem,1.25vw,.66rem);letter-spacing:.32em;text-transform:uppercase;color:var(--on-dark-3)}
+  .acard__t{display:block;margin-top:clamp(.9rem,3.2vw,1.5rem);font-family:var(--font-sans);font-weight:500;font-size:clamp(.6rem,1.6vw,.82rem);letter-spacing:.32em;color:var(--on-dark-2)}
+  .acard__s{display:block;margin-top:.55em;font-family:var(--font-sans);font-size:clamp(.5rem,1.25vw,.66rem);letter-spacing:.32em;color:var(--on-dark-3)}
   .acard__bot{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-4)}
   .acard__nfc{width:clamp(16px,4vw,22px);height:auto;stroke:var(--titanium-2);fill:none;stroke-width:1.6;stroke-linecap:round}
   .acard__id{display:flex;flex-direction:column;align-items:flex-end;min-width:0;text-align:right}
   .acard__sn{font-family:var(--font-sans);font-weight:500;font-size:clamp(1rem,3.4vw,1.55rem);font-variant-numeric:tabular-nums;letter-spacing:.02em;line-height:1.1;
     max-width:100%;white-space:nowrap;overflow:hidden;color:var(--on-dark)}
   .acard__sn .is-ghost{color:var(--obsidian-3);text-shadow:0 1px 0 var(--line-dark)}
-  .acard__url{margin-top:.35em;font-family:var(--font-serif);font-weight:500;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.02em;color:var(--titanium-2)}
+  .acard__url{margin-top:.35em;font-family:var(--font-serif);font-weight:500;font-size:clamp(.62rem,1.6vw,.85rem);letter-spacing:.02em;color:var(--on-dark-2)}
 
   /* ---- one of one ---- */
-  .gw{background:var(--bone);color:var(--ink);padding-block:clamp(var(--s-9),12vh,var(--s-11))}
-  .gw__head{margin-bottom:var(--s-6)}
-  .gw h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;line-height:.95;overflow-wrap:break-word;min-width:0}
-  .gw__body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-7);color:var(--ink-secondary);line-height:1.7}
-  .gw__body p{margin:0;max-width:36ch}
-  .gw__body strong{color:var(--ink);font-weight:600}
+  .sm{background:var(--white);color:var(--ink);padding-block:clamp(3.5rem,8vw,6rem)}
+  .sm__in{max-width:1320px;margin-inline:auto;padding-inline:clamp(1rem,4vw,2.5rem)}
+  .sm h2{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,4.4vw,3.25rem);line-height:1.04;letter-spacing:-0.045em;margin-bottom:clamp(1.25rem,3vw,2rem)}
+  .sm h2 span{color:var(--ink-tertiary)}
+  .sm__g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .sm__c{background:var(--bone-2);border-radius:var(--r-3);padding:1.75rem 1.6rem 1.9rem;display:flex;flex-direction:column;min-height:200px}
+  .sm__c svg{width:30px;height:30px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .sm__c b{display:block;margin-top:auto;padding-top:1.75rem;font-size:1.1875rem;font-weight:700;letter-spacing:-0.02em;line-height:1.25}
+  .sm__c p{margin-top:.4rem;font-size:.9375rem;color:var(--ink-secondary);line-height:1.5}
+  .sm__c p strong{color:var(--ink);font-weight:600}
+  @media(max-width:860px){.sm__g{grid-template-columns:1fr}.sm__c{min-height:0}}
 
   /* ---- full-screen check ---- */
   .gx{position:fixed;inset:0;z-index:10000;overflow-y:auto;overscroll-behavior:contain;color:var(--on-dark);--focus:var(--ice);
@@ -107,7 +112,7 @@
   .cert__img{margin:0;aspect-ratio:1;border-radius:4px;overflow:hidden;background:var(--bone-3);box-shadow:0 0 0 1px var(--line) inset}
   .cert__img img{width:100%;height:100%;object-fit:cover;display:block}
   .cert__kind{font-size:var(--t-label);color:var(--ink-tertiary)}
-  .cert__name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);text-transform:uppercase;line-height:.95;margin:var(--s-3) 0 0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+  .cert__name{font-family:var(--font-display);font-weight:700;font-size:clamp(1.8rem,4.6vw,3rem);line-height:.95;margin:var(--s-3) 0 0;overflow-wrap:break-word;min-width:0;text-wrap:balance}
   .cert__var{margin-top:var(--s-3);color:var(--ink-secondary);font-size:var(--t-body-s)}
   .cert__sn{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s-5);margin:0 clamp(1.5rem,5vw,2.75rem);padding:var(--s-5) 0;border-block:1px solid var(--line-strong)}
   .cert__sn dt{font-size:var(--t-label);color:var(--ink-tertiary)}
@@ -119,10 +124,10 @@
   .cert__facts dt{font-size:var(--t-label);color:var(--ink-tertiary)}
   .cert__facts dd{margin:.3rem 0 0;font-size:var(--t-body);color:var(--ink);font-variant-numeric:tabular-nums}
   .cert__facts small{display:block;font-size:var(--t-caption);color:var(--ink-secondary);margin-top:.15rem}
-  .gx__none{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);text-transform:uppercase;line-height:.95;margin:var(--s-5) 0 var(--s-4)}
+  .gx__none{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);line-height:.95;margin:var(--s-5) 0 var(--s-4)}
   .gx__p{color:var(--on-dark-2);font-size:var(--t-body);max-width:40ch;margin:0 auto;line-height:1.6}
   .gx__acts{margin-top:var(--s-7);display:flex;justify-content:center;flex-wrap:wrap;gap:var(--s-3)}
-  .gx .btn--primary{background:var(--bone);color:var(--obsidian);border-color:var(--bone)}
+  .gx .btn--primary{background:var(--bone);color:var(--ink);border-color:var(--on-dark)}
   .gx .btn--primary:hover{background:var(--ice);border-color:var(--ice)}
   .gx .btn--ghost{border-color:var(--line-dark-strong);color:var(--on-dark)}
   .gx .btn--ghost:hover{border-color:var(--on-dark);color:var(--on-dark)}
@@ -143,7 +148,6 @@
     .gv{padding-block:var(--s-7) var(--s-8)}
     .gv__grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "copy";row-gap:var(--s-6)}
     .gv__stage{justify-items:start}
-    .gw__body{grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
     .acard{width:min(86%,20rem)}
     .gen-form{margin-top:0}
   }
@@ -156,12 +160,13 @@
   }
 </style>
 
+<link rel="stylesheet" href="assets/css/modern.css?v=20261219g">
 </head>
 <body class="chrome-dark chrome-adaptive show-carousel">
 
 <header class="nav" id="nav">
-  <nav class="nav__links" aria-label="Primary"><a class="nav__link" href="collection">Shop</a><a class="nav__link" href="cuban">The Cuban</a><a class="nav__link" href="collection?cat=tennis">Tennis</a><a class="nav__link" href="collection?cat=pendants">Pendants</a><a class="nav__link" href="about">About</a><a class="nav__link" href="support">Support</a></nav>
-  <a class="nav__brand" href="store" aria-label="AXIA home"><span class="wm-img" aria-hidden="true"></span></a>
+  <nav class="nav__links" aria-label="Primary"><a class="nav__link" href="store">Store</a><a class="nav__link" href="cuban">The Cuban</a><a class="nav__link" href="collection?cat=tennis">Tennis</a><a class="nav__link" href="collection?cat=pendants">Pendants</a><a class="nav__link" href="about">About</a><a class="nav__link" href="support">Support</a></nav>
+  <a class="nav__brand" href="/" aria-label="AXIA home"><span class="wm-img" aria-hidden="true"></span></a>
   <div class="nav__right">
     <button class="nav__icon" aria-label="Search"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <a class="nav__icon nav__icon--account" href="/portal" aria-label="Sign in"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></a>
@@ -211,13 +216,13 @@
     </div>
   </section>
 
-  <section class="gw" aria-labelledby="gwTitle">
-    <div class="container">
-      <div class="gw__head"><h2 id="gwTitle">What the serial means</h2></div>
-      <div class="gw__body">
-        <p>The serial on your card isn't a product code. It's logged against <strong>one piece</strong> in our registry, the one that came in your box, and no other piece shares it.</p>
-        <p>When you buy it, the record is tied to your order. If you pass it on through your account, the record moves with it, so it only ever has <strong>one owner</strong> at a time.</p>
-        <p>The record lives with us, not on the card. If the piece named here isn't the one in front of you, it isn't ours.</p>
+  <section class="sm" aria-labelledby="gwTitle">
+    <div class="sm__in">
+      <h2 id="gwTitle">What the serial means. <span>One piece, one owner.</span></h2>
+      <div class="sm__g">
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><b>One piece.</b><p>The serial on your card isn't a product code. It's logged against <strong>one piece</strong> in our registry, the one that came in your box, and no other piece shares it.</p></div>
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><b>One owner.</b><p>When you buy it, the record is tied to your order. If you pass it on through your account, the record moves with it, so it only ever has <strong>one owner</strong> at a time.</p></div>
+        <div class="sm__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Kept by us.</b><p>The record lives with us, not on the card. If the piece named here isn't the one in front of you, it isn't ours.</p></div>
       </div>
     </div>
   </section>
@@ -269,10 +274,22 @@
   </div>
 </div>
 
+<!-- MADE TO BE LOOKED AT CLOSELY: shared block above the footer on every page -->
+<section class="closely" aria-labelledby="closelyH">
+  <div class="closely__in">
+    <h2 class="closely__h" id="closelyH">Made to be looked at closely. <span>Built to be worn, not replaced.</span></h2>
+    <div class="closely__g">
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M6 6l12 12M18 6 6 18"/></svg><b>925 sterling silver.</b><p>Solid sterling silver, white-gold plated for a bright, lasting finish. Exact spec on every tag.</p></div>
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4 8l8 13 8-13-8-5Z"/><path d="M4 8h16"/></svg><b>VVS D-colour moissanite.</b><p>Hand-set and graded for cut and clarity, and it passes a diamond tester. We tell you exactly what it is, never a diamond game.</p></div>
+      <div class="closely__c"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-5"/></svg><b>Australian support.</b><p>Local support and made-to-order care for major pieces. Warranty and returns detailed at checkout.</p></div>
+    </div>
+  </div>
+</section>
+
 <footer class="foot">
   <div class="container">
     <div class="foot__top">
-      <div class="foot__brand"><a class="nav__brand" href="store" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><p>Buy once, shine forever.</p></div>
+      <div class="foot__brand"><a class="nav__brand" href="/" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><p>Buy once, shine forever.</p></div>
       <div><h5>Shop</h5><a href="cuban">The Cuban</a><a href="collection?cat=Tennis">Tennis</a><a href="collection?cat=Pendants">Pendants</a><a href="titans">The Titans</a><a href="collection">Shop all</a></div>
       <div><h5>AXIA</h5><a href="about">About</a><a href="giveaway">Giveaway</a><a href="cuban">The Cuban</a><a href="support#sizing">Sizing</a><a href="support#gifting">Gifting</a></div>
       <div><h5>Support</h5><a href="support#shipping">Shipping</a><a href="support#warranty">Warranty</a><a href="support#returns">Exchanges</a><a href="genuine">Authenticity</a><a href="privacy">Privacy</a></div>
@@ -288,8 +305,8 @@
   <div class="drw__f" id="drwf"><div class="drw__r"><span class="label">Subtotal</span><span class="t num" id="ctot">$0</span></div><p class="drw__note">Lifetime warranty on manufacturing defects. Shipping &amp; taxes calculated at checkout.</p><button class="btn btn--cart btn--block">Checkout</button></div>
 </aside>
 <div class="mm" id="mm">
-  <div class="mm__h"><a class="nav__brand" href="store" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><button data-menu-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
-  <nav class="mm__links"><a class="big" href="collection" data-menu-close>Shop</a><a class="big" href="cuban" data-menu-close>The Cuban</a><a class="big" href="about" data-menu-close>About</a><a class="big" href="support" data-menu-close>Support</a></nav>
+  <div class="mm__h"><a class="nav__brand" href="/" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></a><button data-menu-close aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="width:22px;height:22px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="mm__links"><a class="big" href="store" data-menu-close>Store</a><a class="big" href="collection" data-menu-close>Shop all</a><a class="big" href="cuban" data-menu-close>The Cuban</a><a class="big" href="about" data-menu-close>About</a><a class="big" href="support" data-menu-close>Support</a></nav>
   <div class="mm__shop">
     <span class="mm__label">Shop by</span>
     <div class="mm__cats">
@@ -306,7 +323,7 @@
 
 <script src="assets/js/catalogue.js?v=20261126b"></script>
 <script src="assets/js/genuine.js?v=20261109a"></script>
-<script type="text/axia-deferred" src="assets/js/axia.js?v=20261109a"></script>
+<script type="text/axia-deferred" src="assets/js/axia.js?v=20261219a"></script>
 <script type="text/axia-deferred">
 (function(){
   const form=document.getElementById('genForm'); if(!form) return;

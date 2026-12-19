@@ -7,8 +7,8 @@
 <meta name="description" content="AXIA secure checkout.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20260930a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261116f">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   body{background:var(--bone-2)}
@@ -24,7 +24,7 @@
   .co-main{min-width:0}
   .co-sec{margin-bottom:var(--s-7)}
   .co-sec__h{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin-bottom:var(--s-4)}
-  .co-sec__h h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-24);text-transform:uppercase;letter-spacing:.01em}
+  .co-sec__h h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-24);letter-spacing:.01em}
   .co-sec__h .step{font-size:var(--t-label);color:var(--ink-tertiary,var(--ink-secondary))}
 
   .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
@@ -55,12 +55,12 @@
   /* order summary */
   .co-aside{position:sticky;top:calc(58px + var(--s-6))}
   .co-card{background:var(--bone);border:1px solid var(--line);border-radius:var(--r-2);padding:var(--s-5)}
-  .co-card h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-20);text-transform:uppercase;margin-bottom:var(--s-4)}
+  .co-card h2{font-family:var(--font-display);font-weight:700;font-size:var(--t-20);margin-bottom:var(--s-4)}
   .ci{display:flex;gap:var(--s-3);align-items:center;padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
   .ci__m{width:56px;height:56px;flex:none;border-radius:var(--r-1);overflow:hidden;background:radial-gradient(120% 100% at 30% 20%,var(--deep-35),var(--deep-06));display:grid;place-items:center;position:relative}
   .ci__m img{width:100%;height:100%;object-fit:cover;display:block}
-  .ci__mono{font-family:var(--font-serif);font-weight:600;color:var(--bone);font-size:1.25rem;letter-spacing:.04em}
-  .ci__q{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 4px;background:var(--ink);color:var(--bone);border-radius:99px;font-size:.62rem;display:grid;place-items:center;--focus:var(--ice)}
+  .ci__mono{font-family:var(--font-serif);font-weight:600;color:var(--on-dark);font-size:1.25rem;letter-spacing:.04em}
+  .ci__q{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 4px;background:var(--ink);color:var(--on-dark);border-radius:99px;font-size:.62rem;display:grid;place-items:center;--focus:var(--ice)}
   .ci__t{flex:1;min-width:0}
   .ci__n{font-weight:600;font-size:var(--t-body-s);line-height:1.25}
   .ci__o{font-size:var(--t-label);color:var(--ink-secondary);margin-top:2px}
@@ -68,14 +68,14 @@
   .disc{display:flex;gap:var(--s-2);margin:var(--s-4) 0}
   .disc input{flex:1;font-family:var(--font-sans);font-size:.95rem;padding:.7em .8em;border:1px solid var(--field-edge);border-radius:var(--r-1);background:var(--bone)}
   .disc button{padding:.7em 1.1em;border:1px solid var(--ink);border-radius:var(--r-1);background:transparent;font-size:var(--t-label);cursor:pointer;color:var(--ink)}
-  .disc button:hover{background:var(--ink);color:var(--bone)}
+  .disc button:hover{background:var(--ink);color:var(--on-dark)}
   .disc-msg{font-size:var(--t-label);margin:-.4rem 0 var(--s-3);min-height:1em}
   .disc-msg.ok{color:var(--ice-ink)}.disc-msg.no{color:var(--danger)}
   .co-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;font-size:var(--t-body-s);color:var(--ink-secondary)}
   .co-row[hidden]{display:none}
   .co-row .v{color:var(--ink)}
   .co-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:var(--s-4);margin-top:var(--s-2);border-top:1px solid var(--line)}
-  .co-total .l{font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+  .co-total .l{font-weight:600;letter-spacing:.02em}
   .co-total .v{font-family:var(--font-display);font-weight:700;font-size:var(--t-28)}
   .co-total .cur{font-size:var(--t-label);color:var(--ink-secondary);margin-right:.4em;}
   .co-assure{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-5);margin-top:var(--s-5);font-size:var(--t-label);color:var(--ink-secondary)}
@@ -86,7 +86,7 @@
   .co-msg{max-width:560px;margin:clamp(var(--s-8),9vw,var(--s-10)) auto;padding:0 var(--gutter);text-align:center}
   .co-msg .tick{width:64px;height:64px;margin:0 auto var(--s-5);border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb, var(--ice) 30%, transparent),color-mix(in srgb, var(--ice) 8%, transparent));display:grid;place-items:center}
   .co-msg .tick svg{width:30px;height:30px;stroke:var(--ice-ink);fill:none;stroke-width:2}
-  .co-msg h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);text-transform:uppercase;line-height:1;margin-bottom:var(--s-3)}
+  .co-msg h1{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin-bottom:var(--s-3)}
   .co-msg p{color:var(--ink-secondary);margin-bottom:var(--s-3)}
   .co-msg .ordno{font-family:var(--font-display);font-weight:700;color:var(--ink);letter-spacing:.05em}
   .co-msg .btn{margin-top:var(--s-4)}
@@ -107,6 +107,7 @@
   .co-ship ul{list-style:none;margin:0;padding:0}
   .co-ship b{color:var(--ink);font-weight:600}
 </style>
+<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
 </head>
 <body>
 <header class="co-head">
