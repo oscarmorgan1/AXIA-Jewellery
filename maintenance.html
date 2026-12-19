@@ -5,37 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- sent for every storefront URL while Site mode is Maintenance (server/static.js): resolve links from the root -->
 <base href="/">
-<title>AXIA is unavailable</title>
-<meta name="description" content="AXIA is down for maintenance. We'll be back shortly.">
+<title>Be right back | AXIA</title>
+<meta name="description" content="AXIA is having a quick polish. We'll be right back.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111315">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/tokens.css?v=20261218a">
-<link rel="stylesheet" href="assets/css/axia.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/tokens.css?v=20261219a">
+<link rel="stylesheet" href="assets/css/axia.css?v=20261219a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111315'/%3E%3Cg fill='%23F4F1EA'%3E%3Cpolygon points='16,5 6,27 9.5,27'/%3E%3Cpolygon points='16,5 22.5,27 26,27'/%3E%3Crect x='9' y='20.4' width='14' height='1.7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   html,body{height:100%}
-  body{background:var(--obsidian);color:var(--on-dark);margin:0}
-  .mt{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:clamp(var(--s-7),8vw,var(--s-9)) var(--gutter)}
-  .mt::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,rgba(174,180,188,.10),transparent 70%);pointer-events:none}
-  .mt__in{position:relative;max-width:40rem;margin-inline:auto;text-align:center}
-  .mt .nav__brand{display:inline-block;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--on-dark);margin-bottom:var(--s-8)}
-  .mt .eyebrow{display:block;margin-bottom:var(--s-4)}
-  .mt h1{font-family:var(--font-display);font-weight:700;font-size:var(--t-64);line-height:.95;margin:0 0 var(--s-5);text-wrap:balance}
-  .mt p{color:var(--on-dark-2);font-size:var(--t-body-l);max-width:40ch;margin:0 auto var(--s-6);text-wrap:pretty}
-  .mt a.link-u{color:var(--on-dark)}
+  body{margin:0;background:#FFFFFF;color:var(--ink)}
+  .br{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(2rem,8vw,5rem) var(--gutter);isolation:isolate}
+  /* a soft light drifting behind everything */
+  .br__glow{position:absolute;z-index:-2;width:min(90vw,820px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(199,234,247,.55),rgba(199,234,247,.18) 55%,transparent 72%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate(-8%,-6%) scale(1)}100%{transform:translate(8%,6%) scale(1.12)}}
+  /* a slowly turning faceted ring, like a stone seen from above */
+  .br__ring{position:absolute;z-index:-1;width:min(72vw,560px);aspect-ratio:1;opacity:.5;animation:turn 60s linear infinite}
+  .br__ring svg{width:100%;height:100%;fill:none;stroke:#D9DCE1;stroke-width:.5}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  /* tiny glints that twinkle around the copy */
+  .br__glint{position:absolute;z-index:-1;width:14px;height:14px;opacity:0;animation:twinkle 4.8s ease-in-out infinite}
+  .br__glint::before,.br__glint::after{content:"";position:absolute;left:50%;top:50%;background:#9FB7C2;border-radius:2px;transform:translate(-50%,-50%)}
+  .br__glint::before{width:1.5px;height:100%}.br__glint::after{width:100%;height:1.5px}
+  .br__glint:nth-of-type(1){left:22%;top:30%;animation-delay:.2s}
+  .br__glint:nth-of-type(2){left:76%;top:26%;animation-delay:1.4s;transform:scale(.8)}
+  .br__glint:nth-of-type(3){left:70%;top:70%;animation-delay:2.6s}
+  .br__glint:nth-of-type(4){left:28%;top:72%;animation-delay:3.6s;transform:scale(.7)}
+  @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.9;transform:scale(1) rotate(45deg)}60%{opacity:0;transform:scale(.6) rotate(90deg)}}
+  /* wordmark with a light sweeping across it */
+  .br__mark{position:relative;display:inline-block;margin-bottom:clamp(2rem,6vh,3.25rem);animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  .br__mark .wm-img{display:block;height:clamp(1.6rem,3.4vw,2.1rem);aspect-ratio:2000 / 404;width:auto;background-color:var(--ink);-webkit-mask:url("assets/img/axia-logo.png?v=20260801i") center/contain no-repeat;mask:url("assets/img/axia-logo.png?v=20260801i") center/contain no-repeat}
+  .br__mark::after{content:"";position:absolute;inset:-20% -10%;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.95) 50%,transparent 65%);transform:translateX(-120%);animation:sweep 3.6s ease-in-out 1s infinite;pointer-events:none}
+  @keyframes sweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
+  .br h1{font-family:var(--font-display);font-weight:700;font-size:clamp(3rem,9vw,6.25rem);line-height:.98;letter-spacing:-0.045em;margin:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) .15s both}
+  .br p{margin:1.1rem auto 0;max-width:36ch;color:var(--ink-secondary);font-size:clamp(1.05rem,1.6vw,1.25rem);line-height:1.55;animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s both}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  /* three dots breathing, so it reads as "working on it" */
+  .br__dots{display:inline-flex;gap:8px;margin-top:2rem;animation:rise .9s cubic-bezier(.2,.7,.2,1) .45s both}
+  .br__dots i{width:7px;height:7px;border-radius:50%;background:var(--ink);opacity:.2;animation:breathe 1.4s ease-in-out infinite}
+  .br__dots i:nth-child(2){animation-delay:.18s}.br__dots i:nth-child(3){animation-delay:.36s}
+  @keyframes breathe{0%,100%{opacity:.18;transform:translateY(0)}40%{opacity:.85;transform:translateY(-4px)}}
+  .br .br__help{margin-top:2.25rem;font-size:.9375rem;color:var(--ink-tertiary);animation:rise .9s cubic-bezier(.2,.7,.2,1) .6s both}
+  .br__help a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+  .br__help a:hover{text-decoration-color:var(--ink)}
+  @media(prefers-reduced-motion:reduce){.br *,.br *::before,.br *::after{animation:none!important}.br__glint{display:none}}
 </style>
-<link rel="stylesheet" href="assets/css/modern.css?v=20261218a">
+<link rel="stylesheet" href="assets/css/modern.css?v=20261219j">
 </head>
-<body class="chrome-dark">
-<main class="mt on-obsidian">
-  <div class="mt__in">
-    <span class="nav__brand" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></span>
-    <span class="eyebrow eyebrow--ice">Down for maintenance</span>
-    <h1>AXIA is unavailable</h1>
-    <p>We're making a few changes behind the scenes. The site will be back shortly, and your bag is saved for when it is.</p>
-    <a class="link-u" href="mailto:support@axiajewellery.com">support@axiajewellery.com</a>
-  </div>
+<body>
+<main class="br">
+  <div class="br__glow" aria-hidden="true"></div>
+  <div class="br__ring" aria-hidden="true"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/><polygon points="100,8 165,35 192,100 165,165 100,192 35,165 8,100 35,35"/><polygon points="100,40 142,58 160,100 142,142 100,160 58,142 40,100 58,58"/><path d="M100 8 100 40M165 35 142 58M192 100 160 100M165 165 142 142M100 192 100 160M35 165 58 142M8 100 40 100M35 35 58 58"/></svg></div>
+  <span class="br__glint" aria-hidden="true"></span><span class="br__glint" aria-hidden="true"></span><span class="br__glint" aria-hidden="true"></span><span class="br__glint" aria-hidden="true"></span>
+  <span class="br__mark" role="img" aria-label="AXIA"><span class="wm-img" aria-hidden="true"></span></span>
+  <h1>Be right back.</h1>
+  <p>We're giving the site a quick polish. Your bag is saved for when we're back.</p>
+  <span class="br__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  <p class="br__help">Need something now? <a href="mailto:support@axiajewellery.com">support@axiajewellery.com</a></p>
 </main>
 </body>
 </html>
