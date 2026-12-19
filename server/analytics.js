@@ -51,5 +51,5 @@ export function analyticsFor(page) {
 /** The one <script> tag the page needs (the server adds its nonce). */
 export function analyticsTag(c) {
   const attr = [c.ga && `data-ga="${c.ga}"`, c.clarity && `data-clarity="${c.clarity}"`, c.meta && `data-meta="${c.meta}"`, `data-consent="${c.consent}"`].filter(Boolean).join(' ');
-  return `<script src="/assets/js/analytics.js?v=20261219a" ${attr} defer></script>`;
+  return `<script src="/assets/js/analytics.js?v=20261219b" ${attr} defer></script>`;
 }
