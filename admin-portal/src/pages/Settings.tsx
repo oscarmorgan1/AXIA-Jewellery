@@ -26,15 +26,15 @@ const FIELDS: { key: keyof CostAssumptions; label: string; pct?: boolean; step: 
 type SiteMode = MaintenanceSettings['mode'];
 const SITE_MODES: { key: SiteMode; label: string; icon: React.ReactNode; chip: string; sub: string; confirm?: ConfirmOptions; toast: string }[] = [
   { key: 'production', label: 'Production', icon: <Rocket size={15} />, chip: 'chip--good',
-    sub: 'Production: the site is live as normal.',
+    sub: 'The site is live.',
     toast: 'Back in production. The site is live again within a few seconds.' },
   { key: 'maintenance', label: 'Maintenance', icon: <Construction size={15} />, chip: 'chip--warn',
-    sub: 'Maintenance: every page of the site shows “AXIA is unavailable, back shortly” and checkout is off. This portal still works.',
+    sub: 'Every page shows “Back shortly”. Checkout is off.',
     confirm: { title: 'Put the site into maintenance?', tone: 'warn', icon: <Construction size={20} />, word: 'MAINTENANCE', confirmLabel: 'Turn on maintenance',
       body: 'Every page of the site will show “AXIA is unavailable, back shortly” and nobody can check out until you switch back to production. This portal keeps working.' },
     toast: 'Maintenance on. Visitors see “AXIA is unavailable” within a few seconds.' },
   { key: 'offline', label: 'Offline', icon: <PowerOff size={15} />, chip: 'chip--bad',
-    sub: 'Offline: every page of the site just says “AXIA is offline”, with no promise of coming back soon. Checkout is off. This portal still works.',
+    sub: 'Every page shows “AXIA is offline”. Checkout is off.',
     confirm: { title: 'Take the site offline?', tone: 'danger', icon: <PowerOff size={20} />, word: 'OFFLINE', confirmLabel: 'Take site offline',
       body: 'Visitors will only see “AXIA is offline”, with no promise of coming back, and nobody can check out until you switch back to production. This portal keeps working.' },
     toast: 'Site offline. Visitors see “AXIA is offline” within a few seconds.' },
@@ -121,8 +121,8 @@ function ShopCard() {
       </div>
       <p className="card__lede">
         {data.open
-          ? 'Open: the main address shows the store, “Add to bag” and checkout work, and payments go through Stripe.'
-          : 'Closed: the main address shows the waitlist page (the store is still at /store), buttons say “Reserve your spot” and checkout is switched off.'}
+          ? 'Checkout is on.'
+          : 'Visitors see the waitlist. Checkout is off.'}
         {data.updatedAt ? ` Changed ${data.updatedAt.toDate().toLocaleString('en-AU')}.` : ''}
       </p>
       {error && <div className="notice notice--error">{error.message}</div>}
@@ -264,7 +264,7 @@ export default function Settings() {
       <div className="grid-2">
         <div className="settings-col">
         <form className="card" onSubmit={save}>
-          <div className="card__head"><div><h2>Cost assumptions</h2><div className="card__sub">Used to work out margins, contribution, break-even ROAS and max ad spend. Margins take GST off the retail price and add freight (in A$ at that exchange rate) to the factory cost, like the cost sheet.</div></div></div>
+          <div className="card__head"><div><h2>Cost assumptions</h2></div></div>
           <div className="form-grid">
             {FIELDS.map(f => (
               <label key={f.key} className="field">{f.label}
@@ -275,7 +275,7 @@ export default function Settings() {
           <div style={{ marginTop: 18 }}><button className="btn btn--primary">Save assumptions</button></div>
         </form>
         <div className="card">
-          <div className="card__head"><div><h2>Catalogue migration</h2><div className="card__sub">Temporary. Merges products sold in several widths into one, sets up sets, and imports the cost sheet. Preview first.</div></div></div>
+          <div className="card__head"><div><h2>Catalogue migration</h2></div></div>
           <Link className="btn" style={{ alignSelf: 'flex-start' }} to="/migration">Open the migration</Link>
         </div>
         <SystemStatusCard status={status} />
@@ -301,7 +301,7 @@ export default function Settings() {
                 onClick={() => { larp.set(larp.on ? 0 : 2); toast.show(larp.on ? 'Larp mode off. Back to reality.' : 'Larp mode on: Millionaire'); }} />
             </div>
             <p className="card__lede">
-              Makes the dashboard show made-up numbers. Pick how rich you want to look. Only on this browser, only on the dashboard. Real data and the public site are never touched.
+              Made-up dashboard numbers, on this browser only.
             </p>
             <div className="larp-levels" role="radiogroup" aria-label="Larp level">
               {LARP_LEVELS.map((l, i) => (

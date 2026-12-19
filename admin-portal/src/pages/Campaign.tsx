@@ -49,7 +49,6 @@ function Preview({ content }: { content: CampaignContent }) {
       <div className={`mk-frame mk-frame--${width}`}>
         {html ? <iframe title="Email preview" srcDoc={html} sandbox="allow-popups allow-popups-to-escape-sandbox" /> : <div className="skeleton" style={{ height: 600 }} />}
       </div>
-      <div className="card__sub">Shown as Alex would see it. Each person gets their own first name and unsubscribe link.</div>
     </div>
   );
 }
@@ -140,7 +139,7 @@ function Editor({ c, setC, audience }: { c: CampaignContent; setC: (p: Partial<C
       </div>
 
       <div className="card">
-        <div className="card__head"><div><h2>Pieces</h2><div className="card__sub">Up to 6, shown two to a row with their photo and from price.</div></div></div>
+        <div className="card__head"><div><h2>Pieces</h2></div></div>
         <div className="form-grid">
           <label className="field full">Title above them<input className="input" value={c.productsTitle} maxLength={60} onChange={e => setC({ productsTitle: e.target.value })} /></label>
         </div>
@@ -256,7 +255,6 @@ function Report({ d, tracking, setTracking, reload }: { d: Detail; tracking: Tra
             {bar('Opened', s.opened, s.sent)}
             {bar('Clicked', s.clicked, s.sent)}
           </div>
-          <div className="card__sub">Opens are a guide: Apple Mail opens every email to load images, and some apps block them. Clicks are exact. People who mark it as spam are unsubscribed automatically.</div>
           {d.syncedAt && <div className="card__sub">Last checked with Resend {dayTime(d.syncedAt)}.</div>}
         </div>
         <div className="card">
@@ -393,8 +391,7 @@ export default function Campaign() {
         {draft && <button className="btn" onClick={() => setTesting(true)}><Send size={15} /> Send a test</button>}
         {draft && <button className="btn btn--primary" onClick={() => review().catch(e => toast.show(e.message))}><Send size={15} /> Review and send</button>}
         {d.status === 'sending' && <button className="btn btn--primary" onClick={() => setSending({ start: false, expected: d.stats.recipients })}><Send size={15} /> Continue sending</button>}
-        <p className="lede">{draft ? 'Changes save as you go. Nothing is sent until you press Review and send.'
-          : `Sent ${dayTime(d.sentAt || d.sendStartedAt)} by ${d.sentBy || 'an admin'} to ${AUDIENCE_LABEL[c.audience]} · “${c.subject}”`}</p>
+        {!draft && <p className="lede">{`Sent ${dayTime(d.sentAt || d.sendStartedAt)} by ${d.sentBy || 'an admin'} to ${AUDIENCE_LABEL[c.audience]} · “${c.subject}”`}</p>}
       </div>
       {error && <div className="notice notice--error">{error}</div>}
       {d.status === 'sending' && <div className="notice notice--warn">{d.stats.sent} of {d.stats.recipients} sent so far. {d.lastError || 'The send was paused.'} Press Continue sending to finish.</div>}

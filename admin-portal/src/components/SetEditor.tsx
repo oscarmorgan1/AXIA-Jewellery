@@ -106,7 +106,6 @@ export default function SetEditor({ value, onChange, products, costs, assumption
         {e ? <><dt>Set cost (factory)</dt><dd>{aud(totalCost, 2)}</dd><dt>Gross margin</dt><dd>{pct(e.grossMarginPct)}</dd></>
           : <><dt>Gross margin</dt><dd className="muted" style={{ fontWeight: 400 }}>{allFixed ? 'Add the pieces’ costs' : 'Depends on the sizes picked'}</dd></>}
       </dl>
-      <p className="card__sub" style={{ margin: 0 }}>Returning one piece of a set refunds the set price less the full price of the piece kept.</p>
     </div>
   );
 }

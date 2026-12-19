@@ -165,7 +165,7 @@ export default function Margins() {
       {head}
       <div className="card">
         <div className="card__head">
-          <div><h2>Try a price</h2><div className="card__sub">See what a sale or a price change does to margin and profit before you run it. Nothing here changes real prices or promotions.</div></div>
+          <div><h2>Try a price</h2></div>
           <span className="spacer" />
           {changed && <button className="btn" onClick={reset}><RotateCcw size={15} /> Reset</button>}
         </div>
@@ -205,7 +205,7 @@ export default function Margins() {
 
       <div className="card">
         <div className="card__head">
-          <div><h2>Piece by piece</h2><div className="card__sub">Type a price in “Try at” to test one piece on its own. Prices round to the whole dollar like the store.</div></div>
+          <div><h2>Piece by piece</h2></div>
           <span className="spacer" />
           <label className="check"><input type="checkbox" checked={allSizes} onChange={e => setAllSizes(e.target.checked)} /> Every size</label>
           <label className="check"><input type="checkbox" checked={liveOnly} onChange={e => setLiveOnly(e.target.checked)} /> Live only</label>
@@ -267,7 +267,7 @@ export default function Margins() {
       </div>
       <div className="card">
         <div className="card__head">
-          <div><h2>Per-product economics</h2><div className="card__sub">One row per product at its main size, or every size with “Every size”. Margins take GST off the retail price and add freight, as set in Settings. Edit a factory cost and margins update instantly. To test other prices, open the <button className="link-btn" onClick={() => setMode('simulate')}>price simulator</button>.</div></div>
+          <div><h2>Per-product economics</h2></div>
           <span className="spacer" />
           <label className="check"><input type="checkbox" checked={allSizes} onChange={e => setAllSizes(e.target.checked)} /> Every size</label>
           <label className="check"><input type="checkbox" checked={liveOnly} onChange={e => setLiveOnly(e.target.checked)} /> Live only</label>

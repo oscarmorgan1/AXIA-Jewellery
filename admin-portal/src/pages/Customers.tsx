@@ -61,7 +61,7 @@ export default function Customers() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Customers</h1><p className="lede" style={{ margin: 0 }}>Everyone who has ordered or joined the waitlist, with their orders and history.</p></div>
+        <h1>Customers</h1>
         <span className="spacer" />
         <button className="btn" onClick={exportCsv} disabled={!shown.length}><Download size={16} /> Export CSV</button>
       </div>

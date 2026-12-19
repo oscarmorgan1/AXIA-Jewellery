@@ -4,26 +4,20 @@ import { siteUrl } from '../firebase';
 import { firstImage } from '../lib/catalogue';
 import type { Product } from '../types';
 
-interface Slide { name: string; caption: string; image: string }
+interface Slide { name: string; image: string }
 
 const SLIDE_MS = 5500;
 const MAX_SLIDES = 5;
 
 // Shown until the catalogue loads (or if it can't): photos that ship with the site.
 const FALLBACK: Slide[] = [
-  { name: 'Classic Cuban Bracelet', caption: 'Hand-set VVS moissanite in 925 sterling silver.', image: 'assets/img/products/classic-cuban-bracelet-10mm/silver/1.jpg' },
+  { name: 'Classic Cuban Bracelet', image: 'assets/img/products/classic-cuban-bracelet-10mm/silver/1.jpg' },
 ];
 
 /** Site photos have 1200px WebP copies next to them (npm run images); anything else is used as it is. */
 const large = (src: string) => {
   const m = /^\/?(assets\/img\/[^?#]+)\.(jpe?g|png)$/i.exec(src);
   return siteUrl(m ? `${m[1]}-1200.webp` : src);
-};
-
-const firstSentence = (s = '') => {
-  const t = s.replace(/\s+/g, ' ').trim();
-  const m = /^.{20,160}?[.!?](\s|$)/.exec(t);
-  return m ? m[0].trim() : t.length > 140 ? `${t.slice(0, 137).trimEnd()}…` : t;
 };
 
 function useSlides(): Slide[] {
@@ -36,7 +30,7 @@ function useSlides(): Slide[] {
         .filter(p => !p.archived && !p.hidden && !p.linkTo && firstImage(p))
         .sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999))
         .slice(0, MAX_SLIDES)
-        .map(p => ({ name: p.name, caption: firstSentence(p.desc) || 'Hand-set in 925 sterling silver.', image: firstImage(p)! }));
+        .map(p => ({ name: p.name, image: firstImage(p)! }));
       if (live && list.length) setSlides(list);
     }).catch(() => { /* keep the fallback */ });
     return () => { live = false; };
@@ -77,7 +71,6 @@ function Showcase() {
           </div>
         )}
         <h2 key={`h${i}`}>{slides[i].name}</h2>
-        <p key={`p${i}`}>{slides[i].caption}</p>
       </div>
     </aside>
   );

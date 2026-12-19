@@ -317,7 +317,7 @@ export default function ReturnDetail() {
           </div>
 
           <div className="card">
-            <div className="card__head"><div><h2>Emails</h2><div className="card__sub">Every email about this return, with its Resend ID.</div></div></div>
+            <div className="card__head"><div><h2>Emails</h2></div></div>
             {emails.length ? (
               <div className="table-wrap">
                 <table className="table">

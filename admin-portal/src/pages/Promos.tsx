@@ -69,9 +69,6 @@ function PromoForm({ promo, used, onClose, onSaved }: { promo?: PromoCode; used?
         <button className={f.kind === 'affiliate' ? 'on' : ''} onClick={() => set({ kind: 'affiliate' })}>Affiliate</button>
         <button className={f.kind === 'standard' ? 'on' : ''} onClick={() => set({ kind: 'standard' })}>Standard promo</button>
       </div>
-      <div className="card__sub" style={{ marginTop: -6 }}>
-        {f.kind === 'affiliate' ? 'For a creator or partner. Their sales are tallied under their name.' : 'A general code, e.g. for a launch or newsletter.'}
-      </div>
       <div className="form-grid">
         <label className="field">Code<input className="input" value={f.code} placeholder="JESS15" onChange={e => set({ code: e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '') })} /></label>
         <label className="field">Discount (% off)<input className="input" type="number" min={1} max={100} value={f.percentOff} onChange={e => set({ percentOff: e.target.value })} /></label>
@@ -82,14 +79,12 @@ function PromoForm({ promo, used, onClose, onSaved }: { promo?: PromoCode; used?
         <label className="field">Max uses (optional)<input className="input" type="number" min={1} value={f.maxRedemptions} placeholder="Unlimited" onChange={e => set({ maxRedemptions: e.target.value })} /></label>
         <label className="field">Ends on (optional)<input className="input" type="date" value={f.expiresAt} onChange={e => set({ expiresAt: e.target.value })} /></label>
       </div>
-      {promo ? (
-        replaces ? (
+      {promo && replaces && (
           <div className="notice notice--warn">
             Stripe can’t change a code’s text, discount, use limit or end date, so saving switches the old Stripe code off and makes a new one straight away.
             Its {used ? `${used} ${used === 1 ? 'order stays' : 'orders stay'}` : 'past orders stay'} counted here{f.maxRedemptions ? ', and earlier uses still count towards the max uses' : ''}.
           </div>
-        ) : <div className="card__sub">Name and affiliate details change in place. The code keeps working at checkout the whole time.</div>
-      ) : <div className="card__sub">The code is created in Stripe, so customers enter it on the Stripe checkout page. The discount comes off the items, not shipping. One use per checkout.</div>}
+      )}
     </Drawer>
   );
 }
@@ -181,7 +176,6 @@ export default function Promos() {
       <div className="page-head">
         <h1>Promo codes</h1><span className="spacer" />
         <button className="btn btn--primary" onClick={() => setCreating(true)}><Plus size={16} /> New code</button>
-        <p className="lede">Codes live in Stripe and work at checkout. Sales are counted from paid orders that used each code.</p>
       </div>
       {promos && !promos.some(p => p.code === WELCOME_CODE && p.active) && (
         <div className="notice notice--warn" style={{ marginBottom: 20 }}>
@@ -199,7 +193,7 @@ export default function Promos() {
 
       {affiliates.length > 0 && (
         <div className="card" style={{ marginBottom: 20 }}>
-          <div className="card__head"><div><h2>Affiliates</h2><div className="card__sub">What each affiliate’s codes have brought in.</div></div></div>
+          <div className="card__head"><div><h2>Affiliates</h2></div></div>
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th>Affiliate</th><th>Codes</th><th className="num">Orders</th><th className="num">Sales</th><th className="num">Discount given</th></tr></thead>

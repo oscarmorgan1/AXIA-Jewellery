@@ -62,20 +62,20 @@ export default function Website() {
   return (
     <>
       <div className="page-head">
-        <div><h1>Website</h1><p className="lede" style={{ margin: 0 }}>The site film and the launch countdown on the landing page, the Cuban and First Drop pages, and the bar across the shop.</p></div>
+        <h1>Website</h1>
         <span className="spacer" />
         <a className="btn" href={siteUrl('/')} target="_blank" rel="noreferrer">Open site <ArrowUpRight size={15} /></a>
       </div>
 
       <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <Tag size={18} />
-        <div style={{ flex: 1, minWidth: 220 }}><b>Sales and discounts</b><div className="card__sub">The store discount is now part of Promotions, with banners, countdowns and item picking.</div></div>
+        <div style={{ flex: 1, minWidth: 220 }}><b>Sales and discounts</b></div>
         <Link className="btn" to="/promotions">Open Promotions <ArrowRight size={15} /></Link>
       </div>
 
       <div className="card" style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
         <Gift size={18} />
-        <div style={{ flex: 1, minWidth: 220 }}><b>Giveaways</b><div className="card__sub">Prize, photo, how to enter and the countdown to when entries close.</div></div>
+        <div style={{ flex: 1, minWidth: 220 }}><b>Giveaways</b></div>
         <Link className="btn" to="/giveaways">Open Giveaways <ArrowRight size={15} /></Link>
       </div>
 

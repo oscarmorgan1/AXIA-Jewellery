@@ -271,7 +271,6 @@ export default function ProductEdit() {
                 <select className="select" value={draft.art ?? 'cuban'} onChange={e => set({ art: e.target.value })}>
                   <option value="cuban">Cuban</option><option value="tennis">Tennis</option><option value="cross">Cross</option><option value="none">None, photos only</option>
                 </select>
-                <span className="card__sub" style={{ marginTop: 4 }}>The drawing shown when a piece has no photo yet. Pick None for rings, earrings and anything that isn't a chain.</span>
               </label>
               <label className="field">Width<input className="input" value={draft.width ?? ''} placeholder="e.g. 15mm" onChange={e => set({ width: orNull(e.target.value) })} /></label>
               <label className="field">Construction<input className="input" value={draft.cons ?? ''} placeholder="e.g. prong, baguette" onChange={e => set({ cons: orNull(e.target.value) })} /></label>
@@ -299,7 +298,6 @@ export default function ProductEdit() {
                     <button type="button" className="btn btn--sm btn--ghost" onClick={() => setNewColl(null)}>Cancel</button>
                   </div>
                 )}
-                <div className="card__sub" style={{ marginTop: 6 }}>Collections are the shop's categories, like Cuban, Tennis or Rings. Add a cover photo and intro, or reorder the tabs, under <Link to="/collections">Collections</Link>.</div>
               </div>
             </div>
           </div>
@@ -312,7 +310,7 @@ export default function ProductEdit() {
           )}
           <div className="card">
             <div className="card__head">
-              <div><h2>{draft.set ? 'Set' : 'Pricing'}</h2><div className="card__sub">{draft.set ? 'The pieces in this set, which sizes the buyer picks, and its price.' : 'From-price is worked out from the cheapest size on sale when you save. Costs are private and never reach the storefront.'}</div></div>
+              <h2>{draft.set ? 'Set' : 'Pricing'}</h2>
               <span className="spacer" />
               <label className="check"><input type="checkbox" checked={!!draft.set} onChange={e => set({ set: e.target.checked ? ({ components: [], sharedWidth: false, pricing: { mode: 'fixed', priceAUD: draft.fromPriceAUD || 0 } } as SetConfig) : null })} /> This is a set</label>
               {!draft.set && (
@@ -387,7 +385,7 @@ export default function ProductEdit() {
           </div>
 
           <div className="card">
-            <div className="card__head"><div><h2>Photos</h2><div className="card__sub">The first photo is the cover. Uploads go to Firebase Storage.</div></div></div>
+            <div className="card__head"><div><h2>Photos</h2></div></div>
             <ImageList productId={id} images={draft.images || []} onChange={images => set({ images })} onError={setError} />
             {colourGroups.map(([colour, imgs]) => (
               <div key={colour} style={{ marginTop: 22 }}>
@@ -402,7 +400,7 @@ export default function ProductEdit() {
           </div>
 
           <div className="card">
-            <div className="card__head"><div><h2>Video</h2>{draft.widths?.length ? <div className="card__sub">Each width can have its own video (under Pricing, in its width). This one shows on widths without one.</div> : null}</div></div>
+            <div className="card__head"><div><h2>Video</h2>{draft.widths?.length ? <div className="card__sub">Default for widths without their own</div> : null}</div></div>
             <ProductVideo productId={id} video={draft.video} poster={draft.videoPoster} onError={setError} onChange={v => set({ video: v.video ?? undefined, videoPoster: v.videoPoster ?? undefined })} />
           </div>
 
@@ -410,7 +408,6 @@ export default function ProductEdit() {
             <summary style={{ cursor: 'pointer', fontWeight: 600 }} onClick={() => setJson(JSON.stringify((({ sort, updatedAt, ...r }) => r)(draft), null, 2))}>
               Advanced: edit raw JSON (bundles, colour photos…)
             </summary>
-            <p className="card__sub">Every field the storefront reads. Apply to load it into the form, then Save.</p>
             <textarea className="textarea textarea--code" aria-label="Product JSON" value={json} onChange={e => setJson(e.target.value)} spellCheck={false} />
             <div style={{ marginTop: 10 }}><button type="button" className="btn btn--sm" onClick={applyJson}>Apply JSON</button></div>
           </details>

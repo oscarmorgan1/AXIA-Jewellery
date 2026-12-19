@@ -186,8 +186,8 @@ export default function Dashboard() {
             </div>
           </div>
           <div className="card__sub" style={{ marginTop: -6 }}>
-            <b>{v.spanVisitors.toLocaleString('en-AU')}</b> unique visitor{v.spanVisitors === 1 ? '' : 's'} and <b>{v.spanSignups.toLocaleString('en-AU')}</b> new sign-up{v.spanSignups === 1 ? '' : 's'} in the last {range === 'daily' ? '14 days' : '8 weeks'}
-            {v.spanVisitors > 0 && <>, so <b>{Math.round((v.spanSignups / v.spanVisitors) * 1000) / 10}%</b> signed up</>}
+            <b>{v.spanVisitors.toLocaleString('en-AU')}</b> visitor{v.spanVisitors === 1 ? '' : 's'} · <b>{v.spanSignups.toLocaleString('en-AU')}</b> sign-up{v.spanSignups === 1 ? '' : 's'}
+            {v.spanVisitors > 0 && <> · <b>{Math.round((v.spanSignups / v.spanVisitors) * 1000) / 10}%</b> converted</>} · last {range === 'daily' ? '14 days' : '8 weeks'}
           </div>
           <BarChart key={range + metric} data={v.series} format={n => metric === 'visitors' ? `${tip(n)} visitor${n === 1 ? '' : 's'}` : `${tip(n)} sign-up${n === 1 ? '' : 's'}`} />
           {metric === 'visitors' && v.sources.length > 0 && (

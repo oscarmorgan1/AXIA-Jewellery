@@ -77,7 +77,6 @@ export default function Pieces() {
         <span className="spacer" />
         <button className="btn btn--primary" onClick={() => setEditing('new')}><Plus size={16} /> Add piece</button>
       </div>
-      <p className="card__sub" style={{ marginTop: -8 }}>Each physical piece and its serial, from ordering with the maker to shipping. On /genuine a serial shows only the product and the customer’s purchase date, and only once it’s in a paid order.</p>
       <div className="card">
         <div className="card__head">
           <div className="segmented">
